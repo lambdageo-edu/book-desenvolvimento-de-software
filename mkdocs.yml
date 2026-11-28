@@ -88,7 +88,7 @@ nav:
   - Apresentação: index.md
 
   - "Parte I: Fundamentos":
-    - "Cap 1: Introdução à Engenharia de Software":       capitulos/01_introducao_engenharia_software.md
+    - "Cap 1: Introdução ao Desenvolvimento de Software": capitulos/01_introducao_engenharia_software.md
     - "Cap 2: Processos: do Cascata ao Ágil e DevOps":    capitulos/02_processos_desenvolvimento.md
   - "Parte II: Requisitos e projeto":
     - "Cap 3: Especificação de Requisitos":               capitulos/03_especificacao_requisitos.md
