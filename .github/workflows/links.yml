@@ -47,6 +47,6 @@ jobs:
             --exclude "oreilly\.com/library/view/-/0131177052"
             --exclude "planalto\.gov\.br/ccivil_03/Leis/L9609"
             --exclude "ronjeffries\.com/xprog/articles/expcardconversationconfirmation"
-            --exclude "book-engenharia-de-software/(blob/)?main/"
+            --exclude "book-desenvolvimento-de-software/(blob/)?main/"
             "docs/**/*.md"
           fail: true

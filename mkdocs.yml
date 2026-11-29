@@ -4,11 +4,11 @@ site_description: >
   arquitetura, qualidade, testes, CI/CD e evolução.
 site_author: "Sergio Souza Costa"
 # Necessário para a página 404 encontrar o CSS e o JavaScript no GitHub Pages.
-site_url: https://lambdageo-edu.github.io/book-engenharia-de-software/
+site_url: https://lambdageo-edu.github.io/book-desenvolvimento-de-software/
 copyright: >
   © Sergio Souza Costa ·
   Texto: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a> ·
-  Código: <a href="https://github.com/lambdageo-edu/book-engenharia-de-software/blob/main/LICENSE-CODIGO">MIT</a>
+  Código: <a href="https://github.com/lambdageo-edu/book-desenvolvimento-de-software/blob/main/LICENSE-CODIGO">MIT</a>
 
 docs_dir: docs
 site_dir: site
