@@ -1,7 +1,7 @@
 # Desenvolvimento de Software
 
 !!! warning "Livro em construção e em revisão"
-    Este livro está sendo construído com **inteligência artificial** e está em **processo de revisão**. Pode conter erros, imprecisões ou informações desatualizadas: confira o que for importante nas fontes citadas.
+    Este livro está sendo construído com **inteligência artificial** e está em **processo de revisão pelo autor**. Pode conter erros, imprecisões ou informações desatualizadas: confira o que for importante nas fontes citadas.
 
 Este é um livro aberto sobre como construir, entregar e manter software. Em oito capítulos, ele reúne fundamentos clássicos da engenharia de software, consolidados por autores como Sommerville e Pressman, e as práticas atuais: métodos ágeis, arquitetura, testes automatizados e integração e entrega contínuas (CI/CD).
 
