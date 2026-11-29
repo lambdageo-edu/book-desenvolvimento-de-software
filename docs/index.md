@@ -60,7 +60,7 @@ As etiquetas são retratos do passado e não recebem correções posteriores. Pa
 © Sergio Souza Costa. O livro usa duas licenças:
 
 * **Texto**: [Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Você pode copiar e adaptar para fins não comerciais, desde que dê o crédito e distribua as adaptações sob a mesma licença.
-* **Código dos exemplos** (trechos de programas e de configuração escritos para o livro): [licença MIT](https://github.com/lambdageo-edu/book-engenharia-de-software/blob/main/LICENSE-CODIGO), a mesma do TaskFlow. Você pode usá-los em qualquer projeto, inclusive comercial, mantendo o aviso de autoria e a licença.
+* **Código dos exemplos** (trechos de programas e de configuração escritos para o livro): [licença MIT](https://github.com/lambdageo-edu/book-desenvolvimento-de-software/blob/main/LICENSE-CODIGO), a mesma do TaskFlow. Você pode usá-los em qualquer projeto, inclusive comercial, mantendo o aviso de autoria e a licença.
 
 Citações e trechos de terceiros continuam sob os termos de seus autores.
 
