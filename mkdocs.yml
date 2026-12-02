@@ -103,3 +103,4 @@ nav:
   - Apêndices:
     - "HTTP e APIs em poucas linhas": apendices/http_api.md
     - "Git e contêineres na prática": apendices/git_conteineres.md
+    - "O que os benchmarks dizem sobre IA": apendices/ia_benchmarks.md
