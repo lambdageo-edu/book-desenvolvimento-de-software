@@ -20,6 +20,12 @@ Essa natureza muda completamente a forma como o software "envelhece". Hardware s
 !!! tip "Por que isso importa"
     Se o software não se desgasta fisicamente, por que sistemas antigos ficam tão difíceis de manter? A resposta não está no material, mas na **estrutura**: cada mudança malfeita degrada a arquitetura, aumenta o acoplamento e cria débito técnico. Vamos voltar a esse ponto várias vezes ao longo do livro.
 
+### Essência e acidente
+
+Em "No Silver Bullet" (1986), Fred Brooks separa as dificuldades do software em duas. A **dificuldade essencial** é especificar, projetar e testar a estrutura conceitual: decidir o que o software deve ser e fazer. A **dificuldade acidental** é expressar essa estrutura em linguagens e máquinas. Segundo ele, a essência vem de quatro propriedades inerentes ao software: **complexidade** (as partes interagem de forma não linear), **conformidade** (precisa se ajustar a sistemas e interfaces criados por outras pessoas), **mutabilidade** (por ser fácil de mudar, vive sob pressão para mudar) e **invisibilidade** (não tem uma forma geométrica natural).
+
+Linguagens, ambientes e ferramentas atacam o lado acidental. O difícil, para Brooks, continua sendo decidir com precisão o que construir. Vale guardar essa distinção: ela volta quando se fala de requisitos (Capítulo 3), de projeto (Capítulo 4) e de IA, que reduz esforço de escrita mas não decide o que o sistema deve fazer.
+
 ## 🧩 Software não é apenas "escrever programas"
 
 Sommerville destaca uma diferença importante entre **escrever um programa** e **desenvolver software profissional**. Muitas pessoas escrevem programas — para automatizar uma tarefa do dia a dia, processar dados de um experimento, ou por hobby. O desenvolvimento de software profissional é diferente: é uma atividade de engenharia em que o software é construído para um propósito de negócio específico, será usado por pessoas além de quem o escreveu, é normalmente produzido por equipes (não indivíduos), e precisa ser mantido e evoluído durante toda a sua vida útil — que pode durar décadas.
@@ -140,6 +146,7 @@ Antes de adicionar uma dependência, confira a licença dela: as condições que
 
 * SOMMERVILLE, Ian. *Engenharia de Software*. 10. ed. — Capítulo 1.
 * PRESSMAN, Roger S.; MAXIM, Bruce R. *Engenharia de Software: Uma Abordagem Profissional*. 9. ed. AMGH, 2021. — Capítulo 1.
+* BROOKS, Frederick P. *No Silver Bullet: Essence and Accident in Software Engineering*. IEEE Computer, 20(4), 1987 (apresentado em 1986).
 * NAUR, Peter; RANDELL, Brian (eds.). *Software Engineering: Report on a conference sponsored by the NATO Science Committee*, Garmisch, 7–11 out. 1968. NATO, 1969 — disponível em [homepages.cs.ncl.ac.uk/brian.randell/NATO](http://homepages.cs.ncl.ac.uk/brian.randell/NATO/).
 * SBC. *Código de Ética e Conduta Profissional* (Resolução nº 2/2024) — [sbc.org.br](https://www.sbc.org.br/wp-content/uploads/2024/07/C-digo-de-tica-e-Conduta-Profissional_Resolucao_002-2024.pdf)
 * BRASIL. *Lei nº 9.609/1998* (programas de computador) — [planalto.gov.br](https://planalto.gov.br/ccivil_03/Leis/L9609.htm)
