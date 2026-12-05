@@ -612,7 +612,9 @@ Para escolher, pergunte: quantas versões precisam de correção ao mesmo tempo?
 * PERRY, Neil; SRIVASTAVA, Megha; KUMAR, Deepak; BONEH, Dan. *Do Users Write More Insecure Code with AI Assistants?* ACM CCS, 2023 — [arxiv.org/abs/2211.03622](https://arxiv.org/abs/2211.03622)
 * SPRACKLEN, Joseph et al. *We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs*. USENIX Security, 2025 — [usenix.org](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen)
 * Guia de código semântico de commits — [conventionalcommits.org](https://www.conventionalcommits.org/pt-br/)
-* HUNT, Andrew; THOMAS, David. *The Pragmatic Programmer*. Addison-Wesley, 1999.
+* HUNT, Andrew; THOMAS, David. *The Pragmatic Programmer*. Addison-Wesley, 1999. Há uma edição de 20 anos, de 2019.
+* McCONNELL, Steve. *Code Complete*. 2. ed. Microsoft Press, 2004 (consulta por capítulos).
+* LONG, Tom. *Good Code, Bad Code*. Manning, 2021.
 * BACCHELLI, Alberto; BIRD, Christian. *Expectations, Outcomes, and Challenges of Modern Code Review*. ICSE, 2013 — [microsoft.com/research](https://www.microsoft.com/en-us/research/?p=164195)
 * MCCABE, Thomas J. *A Complexity Measure*. IEEE Transactions on Software Engineering, 1976 — [doi.org](https://doi.org/10.1109/TSE.1976.233837)
 * ORLANSKI, Gabriel et al. *SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon Iterative Tasks*. 2026, não revisado por pares — [arxiv.org/abs/2603.24755](https://arxiv.org/abs/2603.24755)
