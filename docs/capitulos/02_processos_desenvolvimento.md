@@ -266,6 +266,7 @@ A maioria das organizações de produto digital hoje adota variantes ágeis com 
 * FORSGREN, Nicole; HUMBLE, Jez; KIM, Gene. *Accelerate: The Science of Lean Software and DevOps*. IT Revolution, 2018.
 * Relatórios anuais da DORA (Google Cloud): *State of DevOps* até 2024 e *State of AI-assisted Software Development* em 2025 — [dora.dev](https://dora.dev/).
 * BROOKS, Frederick P. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975 (edição de aniversário, 1995) — capítulos 2 e 4.
+* RICCOMINI, Chris; RYABOY, Dmitriy. *The Missing README: A Guide for the New Software Engineer*. No Starch Press, 2021 (o dia a dia profissional: planejamento ágil, revisão de código, plantão e carreira).
 * ROYCE, Winston W. *Managing the Development of Large Software Systems*. Proceedings of IEEE WESCON, 1970.
 * ANDERSON, David J. *Kanban: Successful Evolutionary Change for Your Technology Business*. Blue Hole Press, 2010.
 * SINGER, Ryan. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019 — [basecamp.com/shapeup](https://basecamp.com/shapeup)
