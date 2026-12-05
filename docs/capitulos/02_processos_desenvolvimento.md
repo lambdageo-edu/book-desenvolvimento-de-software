@@ -76,6 +76,9 @@ Scrum é o framework ágil mais adotado no mercado. Organiza o trabalho em **spr
 | *Scrum Master* | A eficácia do time: ajuda a entender o Scrum e a remover impedimentos |
 | *Developers* | Criar o incremento: planejam a *sprint*, cuidam da qualidade e ajustam o plano a cada dia |
 
+!!! quote "Uma pessoa, não um comitê"
+    Por que o *Product Owner* é uma pessoa? Fred Brooks, em *The Mythical Man-Month* (capítulo 4), defende a **integridade conceitual**: um sistema coerente reflete uma única linha de ideias de projeto, e para isso poucas mentes devem decidir. Isso não dispensa ouvir a equipe e os usuários: separa quem ouve de quem fecha a decisão. Registrar a decisão e o motivo (como nos ADRs do Capítulo 4) é o que impede que ela dependa da memória de alguém. No mesmo livro, a chamada **lei de Brooks** afirma que acrescentar pessoas a um projeto atrasado o atrasa ainda mais, porque o custo de comunicação cresce com o tamanho da equipe.
+
 São cinco eventos. A própria *sprint* contém os outros quatro:
 
 | Evento | Para quê | Duração máxima, em *sprint* de um mês |
@@ -262,6 +265,7 @@ A maioria das organizações de produto digital hoje adota variantes ágeis com 
 * Agile Alliance, glossário: *Extreme Programming* — [agilealliance.org](https://agilealliance.org/?p=8031229)
 * FORSGREN, Nicole; HUMBLE, Jez; KIM, Gene. *Accelerate: The Science of Lean Software and DevOps*. IT Revolution, 2018.
 * Relatórios anuais da DORA (Google Cloud): *State of DevOps* até 2024 e *State of AI-assisted Software Development* em 2025 — [dora.dev](https://dora.dev/).
+* BROOKS, Frederick P. *The Mythical Man-Month: Essays on Software Engineering*. Addison-Wesley, 1975 (edição de aniversário, 1995) — capítulos 2 e 4.
 * ROYCE, Winston W. *Managing the Development of Large Software Systems*. Proceedings of IEEE WESCON, 1970.
 * ANDERSON, David J. *Kanban: Successful Evolutionary Change for Your Technology Business*. Blue Hole Press, 2010.
 * SINGER, Ryan. *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp, 2019 — [basecamp.com/shapeup](https://basecamp.com/shapeup)

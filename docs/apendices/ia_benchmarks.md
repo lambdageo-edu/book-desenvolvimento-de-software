@@ -35,6 +35,7 @@ Um experimento controlado da [METR](https://metr.org/blog/2025-07-10-early-2025-
 
 * O trabalho se desloca de escrever cada passo para **especificar, conferir e responsabilizar-se**. Quanto melhor o ambiente verifica (testes, CI, análise estática), mais se pode delegar.
 * O que a IA não resolve sozinha concentra-se em requisitos, decisões de projeto, segurança e coordenação, que são o centro dos Capítulos 3, 4 e 2.
+* Brooks já distinguia, em 1986, a dificuldade **acidental** (expressar o sistema em código) da **essencial** (decidir o que construir). A IA atua sobretudo na primeira; a segunda continua sendo de quem tem a visão do produto (Capítulo 1).
 * Se você não consegue dizer **como saberia que está errado**, não delegue.
 
 ## 📚 Para saber mais
@@ -45,4 +46,5 @@ Um experimento controlado da [METR](https://metr.org/blog/2025-07-10-early-2025-
 * HOU, X. et al. *Large language models for software engineering: a systematic literature review.* ACM TOSEM, v. 33, n. 8, 2024.
 * CEMRI, M. et al. *Why do multi-agent LLM systems fail?* NeurIPS, 2025.
 * BEAN, A. M. et al. *Measuring what matters: construct validity in large language model benchmarks.* NeurIPS, 2025.
+* BROOKS, F. P. *No silver bullet: essence and accident in software engineering.* IEEE Computer, 1987.
 * BECKER, J. et al. *Measuring the impact of early-2025 AI on experienced open-source developer productivity.* METR, 2025.
