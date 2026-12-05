@@ -482,6 +482,9 @@ Há modelos mais detalhados, como o [**MADR**](https://adr.github.io/madr/), que
 * Modelo C4 — [c4model.com](https://c4model.com/)
 * MADR, *Markdown Architectural Decision Records* — [adr.github.io/madr](https://adr.github.io/madr/)
 * arc42, visão geral do modelo — [arc42.org](https://arc42.org/overview)
+* BROWN, Simon. *Software Architecture for Developers*. Leanpub (modelo C4 e documentação leve de arquitetura).
+* FAIRBANKS, George. *Just Enough Software Architecture: A Risk-Driven Approach*. Marshall & Brainerd, 2010.
+* RICHARDS, Mark; FORD, Neal. *Fundamentals of Software Architecture*. O'Reilly, 2020.
 * NEWMAN, Sam. *Building Microservices*. 2. ed. O'Reilly, 2021.
 * IEEE Std 1471-2000. *Recommended Practice for Architectural Description of Software-Intensive Systems* (substituído pela ISO/IEC/IEEE 42010).
 * MARTIN, Robert C. *Agile Software Development: Principles, Patterns, and Practices*. Prentice Hall, 2002 (princípios SOLID).
