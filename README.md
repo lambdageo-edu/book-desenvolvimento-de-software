@@ -4,9 +4,9 @@ Livro aberto sobre como construir, entregar e manter software, da Coleção Lamb
 
 **Leia online:** [lambdageo-edu.github.io/book-desenvolvimento-de-software](https://lambdageo-edu.github.io/book-desenvolvimento-de-software/)
 
-> **Livro em construção e em revisão.** Está sendo construído com inteligência artificial e está em
-> processo de revisão pelo autor. Pode conter erros, imprecisões ou informações desatualizadas:
-> confira o que for importante nas fontes citadas.
+> **Livro em construção e em revisão.** Está sendo construído com inteligência artificial, a partir de
+> alguns materiais do autor, e está em processo de revisão pelo autor. Pode conter erros, imprecisões
+> ou informações desatualizadas: confira o que for importante nas fontes citadas.
 
 ## Conteúdo
 
