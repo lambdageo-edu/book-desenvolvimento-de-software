@@ -140,6 +140,12 @@ Uma técnica simples de priorização é a **MoSCoW**, associada ao método DSDM
 
 A última linha é tão importante quanto a primeira: registra o que foi **recusado agora**, e evita que volte pela porta dos fundos. Se quase tudo virou *Must*, a priorização ainda não aconteceu.
 
+### Não objetivos
+
+O *Won't have* vale para uma entrega. Alguns limites valem para o produto inteiro: são os **não objetivos**, o que o sistema decidiu **não ser**. Um aplicativo de estudo com recursos sociais pode declarar que não será uma rede social: não mostra contagem de seguidores, não ordena pessoas por desempenho e não envia notificações para trazer a pessoa de volta.
+
+Escritos no início da especificação, os não objetivos ajudam a dizer não a pedidos que parecem razoáveis um por um, mas que, juntos, mudariam a natureza do produto. Cada pedido novo passa por uma pergunta simples: isto nos aproxima do que decidimos não ser?
+
 ## 🧭 Modelando o comportamento
 
 Um modelo é uma visão simplificada, feita para responder a uma pergunta. Aqui, a pergunta é o que o sistema faz e para quem. Os diagramas seguem a notação da UML (OMG, 2017) e imaginam a evolução da API de tarefas para uma **equipe**, com projetos, membros e donos. A API dos Capítulos 6 e 7 ainda não tem usuários; quem implementa este modelo é o [TaskFlow](https://github.com/lambdageo-edu/taskflow), o [projeto condutor](../index.md) do livro.
@@ -450,6 +456,18 @@ Três fontes ajudam a descobrir esses requisitos:
 * **A lei**: a LGPD (Lei 13.709/2018) exige que as medidas de segurança para dados pessoais sejam observadas desde a concepção do produto (art. 46, § 2º) e que o tratamento se limite aos dados necessários à finalidade (princípio da necessidade, art. 6º, III). Não coletar um dado é a forma mais barata de protegê-lo.
 * **Catálogos**: o [OWASP ASVS](https://owasp.org/ASVS/) (*Application Security Verification Standard*) reúne requisitos de segurança verificáveis para aplicações, e serve de lista de conferência.
 
+### Privacidade por padrão
+
+A LGPD pede proteção de dados desde a concepção (art. 46, § 2º). Na especificação, isso vira requisitos sobre o **estado inicial** de cada dado:
+
+| Vago | Verificável |
+|---|---|
+| O usuário controla a privacidade. | Todo conteúdo novo nasce privado. Só o autor vê, até marcá-lo como público. |
+| O perfil pode ser compartilhado. | Uma conta nova não aparece na busca de pessoas até a própria pessoa ativar essa opção. |
+| Os recursos sociais são opcionais. | Com os recursos sociais desligados na configuração, nenhuma rota social responde e nenhum dado é exposto a outras contas. |
+
+O padrão importa porque a maioria das pessoas nunca muda as configurações: o que vem ligado é, na prática, o que vale para quase todos. Mostrar deve ser uma escolha da pessoa, nunca uma surpresa. Cada um desses requisitos também vira teste: uma conta nova não aparece na busca, e um item privado responde 404 para outra pessoa.
+
 ### Histórias de abuso
 
 Uma história de usuário descreve o que alguém quer fazer com o sistema. Uma **história de abuso** descreve o que não pode acontecer, do ponto de vista de quem tenta se aproveitar dele. A pergunta é: como esta funcionalidade pode ser usada de um jeito que não prevíamos?
@@ -533,6 +551,7 @@ Ferramentas modernas de gestão de produto (Jira, Linear, Azure Boards) e de doc
 12. Escolha as três tarefas mais frequentes de um aplicativo que você usa todo dia e conte os passos de cada uma. Qual princípio (Fitts, Hick, revelação progressiva) explicaria o passo que você cortaria?
 13. Faça uma avaliação heurística de uma tela com um colega, cada um sozinho, dando gravidade de 0 a 4 a cada problema. Depois, juntem as listas: quantos problemas só um dos dois encontrou?
 14. Examine as mensagens de erro da API do TaskFlow (ou de outra API) e reescreva duas seguindo "o que houve e o que fazer".
+15. Escreva três não objetivos para o aplicativo de biblioteca do item 1 e três requisitos de privacidade por padrão, no formato verificável da tabela. Como cada um seria testado?
 
 ## 📚 Para saber mais
 
