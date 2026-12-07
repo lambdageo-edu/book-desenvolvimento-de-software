@@ -388,7 +388,7 @@ Numa **avaliação heurística**, de preferência feita por três a cinco avalia
 Outros métodos complementam as heurísticas:
 
 - **Análise de tarefas**: liste as tarefas mais frequentes e conte os passos (cliques, toques, telas) de cada uma. A tarefa do dia a dia que pede cinco passos é candidata a encurtar.
-- **Teste com usuários**: peça uma tarefa concreta, peça para a pessoa pensar em voz alta, não ajude e anote onde ela hesita. Testes pequenos e repetidos, com cerca de **cinco pessoas** por rodada, já revelam a maior parte dos problemas graves (Nielsen, 2000).
+- **Teste com usuários**: peça uma tarefa concreta, peça para a pessoa pensar em voz alta, não ajude e anote onde ela hesita. Testes pequenos e repetidos, com cerca de **cinco pessoas** por rodada, já revelam a maior parte dos problemas graves (Nielsen, 2000). Como planejar, conduzir e analisar esse teste está no [Capítulo 6](06_testes_validacao.md#teste-de-usabilidade).
 - **Questionário SUS** (*System Usability Scale*): dez afirmações respondidas de 1 a 5 depois do uso, que dão uma nota de 0 a 100 para comparar versões.
 - **Verificação automática**: ferramentas (e pequenos scripts) medem contraste, tamanho de alvos e rótulos faltando. Pegam só parte dos problemas, mas pegam sempre, e podem rodar no pipeline.
 
