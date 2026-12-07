@@ -814,6 +814,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#o-adr-ao-longo-do-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        O ADR ao longo do tempo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1536,6 +1547,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#o-adr-ao-longo-do-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        O ADR ao longo do tempo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2060,7 +2082,41 @@
 <a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>Token assinado (JWT): dispensa a consulta, mas revogar antes de expirar exigiria uma
 <a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>lista de tokens revogados.
 </code></pre></div>
-<p>Repare que o registro diz também o que se perde. Guarde os ADRs numerados no repositório (por exemplo, em <code>docs/adr/</code>). Quando uma decisão mudar, não reescreva a antiga: marque-a como substituída e escreva outra.</p>
+<p>Repare que o registro diz também o que se perde. Guarde os ADRs numerados no repositório (por exemplo, em <code>docs/adr/</code>).</p>
+<h3 id="o-adr-ao-longo-do-tempo">O ADR ao longo do tempo<a class="headerlink" href="#o-adr-ao-longo-do-tempo" title="Permanent link">&para;</a></h3>
+<p>ADRs não se reescrevem, mas mudam de <strong>situação</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proposta</strong></td>
+<td>Em discussão, ainda não vale</td>
+</tr>
+<tr>
+<td><strong>Aceita</strong></td>
+<td>Vale e está no código</td>
+</tr>
+<tr>
+<td><strong>Rejeitada</strong></td>
+<td>Foi considerada e recusada. Guardá-la evita repetir a mesma discussão</td>
+</tr>
+<tr>
+<td><strong>Substituída pelo ADR N</strong></td>
+<td>Outra decisão tomou o lugar. O ADR N diz "substitui o ADR M"</td>
+</tr>
+<tr>
+<td><strong>Obsoleta</strong></td>
+<td>Deixou de valer sem substituta, por exemplo quando a funcionalidade foi removida</td>
+</tr>
+</tbody>
+</table>
+<p>Nem toda mudança pede um ADR novo. Se a decisão continua, mas um detalhe mudou ou uma consequência apareceu na prática, acrescente um <strong>adendo</strong> datado ao fim do ADR. Se a decisão em si mudou, escreva outro e marque o antigo como substituído.</p>
+<p>Um índice em <code>docs/adr/README.md</code>, com uma linha por decisão e a sua situação, permite ver o histórico de relance. E ADR não é só para tecnologia: decisões de produto e de interface também envelhecem e são questionadas, como "os dados de cada pessoa são privados até ela decidir mostrar" ou "rótulos em palavras em vez de ícones".</p>
 <p>Há modelos mais detalhados, como o <a href="https://adr.github.io/madr/"><strong>MADR</strong></a>, que dá mais espaço às opções e aos critérios de escolha. Para descrever a arquitetura inteira, e não uma decisão, o <a href="https://arc42.org/overview"><strong>arc42</strong></a> oferece um roteiro de 12 seções, que inclui contexto, decisões, riscos e requisitos de qualidade. Use as seções que respondem a perguntas de alguém: documento preenchido por obrigação envelhece sem leitor.</p>
 <hr />
 <h2 id="atividades">🎯 Atividades<a class="headerlink" href="#atividades" title="Permanent link">&para;</a></h2>
@@ -2073,6 +2129,7 @@
 <li>Inclua no diagrama de estados uma tarefa cancelada. De quais estados se chega a ela? É possível reativá-la? Escreva os testes que essas respostas sugerem.</li>
 <li>Acrescente o formato CSV ao exemplo de exportação, primeiro na versão com <code>if</code> e depois na versão com Strategy. Em cada uma, o que precisou mudar? Escreva um teste que valha para todos os formatos.</li>
 <li>Acrescente etiquetas às tarefas: uma tarefa pode ter várias, e uma etiqueta serve a várias tarefas. Que tabelas surgem, com quais chaves e restrições?</li>
+<li>Suponha que o TaskFlow troque a sessão no servidor por JWT. Escreva o ADR novo e mostre como fica a situação do ADR 1. Que mudança menor caberia em um adendo, em vez de um ADR novo?</li>
 </ol>
 <h2 id="para-saber-mais">📚 Para saber mais<a class="headerlink" href="#para-saber-mais" title="Permanent link">&para;</a></h2>
 <ul>

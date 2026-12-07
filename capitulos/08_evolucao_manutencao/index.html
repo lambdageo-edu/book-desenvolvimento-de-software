@@ -822,6 +822,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#remover-funcionalidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✂️ Remover funcionalidades
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sistemas-legados" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -890,6 +901,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="🗃️ Evoluindo o banco de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#migracoes-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Migrações de dados
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1208,6 +1236,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#remover-funcionalidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✂️ Remover funcionalidades
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sistemas-legados" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1276,6 +1315,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="🗃️ Evoluindo o banco de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#migracoes-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Migrações de dados
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1456,6 +1512,25 @@
 <li><strong>Acoplamento excessivo</strong> entre módulos que deveriam ser independentes;</li>
 <li><strong>Comentários que compensam código confuso</strong>, em vez de explicar decisões não óbvias.</li>
 </ul>
+<h2 id="remover-funcionalidades">✂️ Remover funcionalidades<a class="headerlink" href="#remover-funcionalidades" title="Permanent link">&para;</a></h2>
+<p>Manutenção também é tirar. Cada funcionalidade tem um custo que continua depois de pronta: testes que precisam passar, dependências para atualizar, documentação, uma rota a mais para um atacante explorar e uma opção a mais na tela para quem usa. Uma funcionalidade que pouca gente usa continua com todos esses custos.</p>
+<p>Sinais de que algo é candidato a sair:</p>
+<ul>
+<li><strong>pouco uso</strong>, medido ou perguntado, e não suposto;</li>
+<li><strong>fora do propósito</strong>: o sistema cresceu em uma direção que a funcionalidade não acompanha;</li>
+<li><strong>custo ou risco maior que o valor</strong>, como uma integração que exige credenciais poderosas para pouca coisa;</li>
+<li><strong>ninguém quer mantê-la</strong>: ela só continua porque removê-la dá trabalho.</li>
+</ul>
+<p>Remover bem tem etapas:</p>
+<ol>
+<li><strong>Decidir e registrar.</strong> Escreva o motivo em um ADR que substitui a decisão que criou a funcionalidade (<a href="../04_projeto_arquitetura/">Capítulo 4</a>). Daqui a um ano, alguém vai perguntar por que ela sumiu.</li>
+<li><strong>Avisar antes, se há quem dependa.</strong> Em uma interface, um aviso com data. Em uma API, a documentação e os cabeçalhos <a href="https://www.rfc-editor.org/rfc/rfc9745"><code>Deprecation</code></a> e <a href="https://www.rfc-editor.org/rfc/rfc8594"><code>Sunset</code></a>, que dizem a cada cliente desde quando o recurso está descontinuado e quando deixará de responder.</li>
+<li><strong>Desligar antes de apagar.</strong> Uma chave de funcionalidade (<a href="../07_integracao_entrega_continua/">Capítulo 7</a>) permite desligar e observar por um tempo, com volta fácil.</li>
+<li><strong>Decidir o destino dos dados.</strong> Oferecer exportação, migrar para outro formato ou apagar. Dados pessoais que perderam a finalidade devem ser eliminados (LGPD, art. 16).</li>
+<li><strong>Apagar por inteiro.</strong> Rotas, telas, testes, dependências, configurações, variáveis de ambiente, tabelas e documentação. Código morto que fica para trás confunde quem lê e ainda pode ser explorado.</li>
+<li><strong>Guardar a referência.</strong> O histórico do Git já preserva o código; um ramo ou etiqueta com nome claro facilita voltar a ele.</li>
+</ol>
+<p>Por exemplo, imagine que o TaskFlow tivesse ganhado um <em>token</em> pessoal para que um assistente externo lesse as tarefas, e quase ninguém o usasse. Removê-lo eliminaria uma tabela, uma forma de autenticação e uma porta de entrada, além dos testes e da documentação correspondentes. Contar o que saiu (linhas, dependências, rotas) ajuda a mostrar o ganho.</p>
 <h2 id="sistemas-legados">🏚️ Sistemas legados<a class="headerlink" href="#sistemas-legados" title="Permanent link">&para;</a></h2>
 <p>Chama-se <strong>legado</strong> o sistema antigo que continua necessário e é difícil de mudar: quem o escreveu saiu, a tecnologia envelheceu, a documentação não acompanha. Michael Feathers (2004) concentra o problema em um ponto: sem testes, não há como saber se uma mudança quebrou algo.</p>
 <p>Antes de mexer, escreva <strong>testes de caracterização</strong>, que registram o que o código <a href="https://www.infoq.com/news/2007/03/characterization-testing">faz hoje</a>, e não o que deveria fazer:</p>
@@ -1573,32 +1648,50 @@
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>            <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PRAGMA user_version = </span><span class="si">{</span><span class="n">numero</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <p>A função supõe uma conexão aberta com <code>isolation_level=None</code>, como a do TaskFlow. Migrações já aplicadas não se editam: corrige-se com uma nova. Faça cópia de segurança antes e teste a migração sobre um banco com dados. Ferramentas como o <a href="https://alembic.sqlalchemy.org/">Alembic</a> assumem esse controle em projetos que usam SQLAlchemy.</p>
+<h3 id="migracoes-de-dados">Migrações de dados<a class="headerlink" href="#migracoes-de-dados" title="Permanent link">&para;</a></h3>
+<p>A migração acima muda o <strong>esquema</strong>: acrescenta uma coluna vazia. Às vezes é o <strong>conteúdo</strong> que precisa mudar. Suponha que, antes de existir um campo próprio, as pessoas marcassem tarefas urgentes escrevendo <code>URGENTE:</code> no começo do título. A nova versão cria o campo e precisa converter o que já existe:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">MIGRACOES</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"ALTER TABLE tarefas ADD COLUMN prazo TEXT"</span><span class="p">,</span>  <span class="c1"># versão 1</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="s2">"ALTER TABLE tarefas ADD COLUMN urgente INTEGER NOT NULL DEFAULT 0"</span><span class="p">,</span>  <span class="c1"># versão 2</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="c1"># versão 3: converte a marcação antiga, escrita à mão no título</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="s2">"UPDATE tarefas SET urgente = 1, titulo = trim(substr(titulo, 9)) "</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="s2">"WHERE titulo LIKE 'URGENTE:%'"</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">]</span>
+</code></pre></div>
+<p>Migrar dados pede cuidados que a migração de esquema não pede:</p>
+<ul>
+<li><strong>Texto escrito à mão varia.</strong> Haverá <code>Urgente -</code>, <code>URGENTE!</code> e <code>[urgente]</code>. Procure as variações no banco real antes de escrever a regra e decida o que fazer com as que não casam: em geral, deixar como estão e listá-las.</li>
+<li><strong>Conte antes e depois.</strong> Quantas linhas deveriam mudar e quantas mudaram. Uma diferença inesperada é sinal para parar.</li>
+<li><strong>Pense na volta.</strong> Remover o prefixo apaga informação; se a migração precisar ser desfeita, será possível reconstruí-la? Quando não for, a cópia de segurança é a única volta.</li>
+<li><strong>Teste sobre uma cópia do banco real</strong>, e não só sobre dados inventados.</li>
+<li><strong>Cuidado com versões convivendo.</strong> Se a versão antiga e a nova rodam ao mesmo tempo (durante um deploy gradual, por exemplo), mude em duas etapas: primeiro <strong>expanda</strong> (acrescente o campo novo, mantenha o antigo funcionando), depois de todos migrarem, <strong>contraia</strong> (remova o antigo).</li>
+</ul>
 <h2 id="copias-de-seguranca-e-restauracao">💾 Cópias de segurança e restauração<a class="headerlink" href="#copias-de-seguranca-e-restauracao" title="Permanent link">&para;</a></h2>
 <p>Um volume preserva os dados quando o contêiner é recriado, mas não os protege de um <code>down -v</code>, de um disco com defeito, de uma migração errada ou de um invasor. Para isso há as <strong>cópias de segurança</strong>.</p>
 <p>Copiar o arquivo do SQLite com o sistema gravando pode gerar uma cópia corrompida. Use a <a href="https://sqlite.org/backup.html">API de <em>backup</em></a>, disponível no Python, que produz um retrato consistente com o banco em uso. Com o <code>compose.yaml</code> do <a href="../07_integracao_entrega_continua/">Capítulo 7</a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>api<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s2">import sqlite3</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s2">origem = sqlite3.connect('/dados/tarefas.db')</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="s2">copia = sqlite3.connect('/dados/copia.db')</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="s2">origem.backup(copia)</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="s2">copia.close()</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="s2">origem.close()</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="s2">"</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>docker<span class="w"> </span>compose<span class="w"> </span>cp<span class="w"> </span>api:/dados/copia.db<span class="w"> </span>./copia.db
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>api<span class="w"> </span>rm<span class="w"> </span>/dados/copia.db
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>api<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">import sqlite3</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s2">origem = sqlite3.connect('/dados/tarefas.db')</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="s2">copia = sqlite3.connect('/dados/copia.db')</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="s2">origem.backup(copia)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="s2">copia.close()</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="s2">origem.close()</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="s2">"</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>docker<span class="w"> </span>compose<span class="w"> </span>cp<span class="w"> </span>api:/dados/copia.db<span class="w"> </span>./copia.db
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>api<span class="w"> </span>rm<span class="w"> </span>/dados/copia.db
 </code></pre></div>
 <p><strong>Cópia que nunca foi restaurada é só uma esperança.</strong> Para restaurar, pare a API, para que ninguém grave durante a troca, e faça o caminho inverso:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>api
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-T<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/copia.db:/tmp/copia.db:ro"</span><span class="w"> </span>api<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s2">import sqlite3</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="s2">copia = sqlite3.connect('/tmp/copia.db')</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="s2">banco = sqlite3.connect('/dados/tarefas.db')</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="s2">copia.backup(banco)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="s2">print(banco.execute('PRAGMA integrity_check').fetchone()[0])</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="s2">banco.close()</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="s2">copia.close()</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="s2">"</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w"> </span>api
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>api
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-T<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/copia.db:/tmp/copia.db:ro"</span><span class="w"> </span>api<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="s2">import sqlite3</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="s2">copia = sqlite3.connect('/tmp/copia.db')</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="s2">banco = sqlite3.connect('/dados/tarefas.db')</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="s2">copia.backup(banco)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="s2">print(banco.execute('PRAGMA integrity_check').fetchone()[0])</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="s2">banco.close()</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="s2">copia.close()</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="s2">"</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w"> </span>api
 </code></pre></div>
 <p>Para ler a cópia, o contêiner usa o usuário sem privilégios da imagem, que pode não ser o dono do arquivo no servidor. Por isso, restrinja o acesso pela <strong>pasta</strong> que guarda a cópia (<code>chmod 700</code>), mantendo no arquivo a permissão de leitura (<code>chmod 644</code>), e troque no comando <code>$PWD/copia.db</code> pelo caminho completo da cópia. Com <code>chmod 600</code> no arquivo, a restauração pode falhar com <code>unable to open database file</code>, já com a API parada.</p>
 <p>O que foi gravado depois da cópia se perde. Sessões encerradas depois dela voltam a existir; se isso importar, apague as linhas da tabela <code>sessoes</code> antes de religar a API.</p>
@@ -1669,11 +1762,11 @@
 <li>erros e a inicialização e parada da aplicação.</li>
 </ul>
 <p>Cada registro precisa dizer <strong>quando, quem, o quê, sobre qual recurso e com que resultado</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">seguranca</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"seguranca"</span><span class="p">)</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">seguranca</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"acesso negado usuario=</span><span class="si">%s</span><span class="s2"> projeto=</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">usuario_id</span><span class="p">,</span> <span class="n">projeto_id</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">seguranca</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"seguranca"</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">seguranca</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"acesso negado usuario=</span><span class="si">%s</span><span class="s2"> projeto=</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">usuario_id</span><span class="p">,</span> <span class="n">projeto_id</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Nunca registre</strong> senhas, <em>tokens</em>, chaves ou <em>strings</em> de conexão, e evite dados pessoais: o <em>log</em> costuma ter muito mais leitores que o banco. Cuidado também ao copiar texto do usuário para o registro, que pode conter quebras de linha e forjar entradas.</p>
 <p>Guardar não basta: alguém precisa ser avisado. Comece com poucos alertas que peçam ação, como muitas falhas de <em>login</em> seguidas. Proteja os registros contra alteração e defina por quanto tempo ficam.</p>
@@ -1691,6 +1784,8 @@
 <li>No TaskFlow, registre os acessos negados e escreva um teste que confira o registro e garanta que nenhum <em>token</em> aparece nele.</li>
 <li>Escolha uma função sua sem testes, escreva testes de caracterização e só então a refatore.</li>
 <li>Faça uma cópia do banco do TaskFlow, cadastre um usuário, restaure e confira o que sumiu. Quanto tempo levou?</li>
+<li>Escolha uma funcionalidade de um sistema que você conhece que poderia ser removida. Escreva o ADR da remoção e liste tudo o que precisaria sair: rotas, telas, testes, dependências, dados e documentação.</li>
+<li>No TaskFlow, escreva a migração da marcação <code>URGENTE:</code> e um teste que a aplique sobre um banco com títulos variados, inclusive os que não devem mudar.</li>
 </ol>
 <h2 id="para-saber-mais">📚 Para saber mais<a class="headerlink" href="#para-saber-mais" title="Permanent link">&para;</a></h2>
 <ul>
