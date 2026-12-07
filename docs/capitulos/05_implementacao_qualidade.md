@@ -141,6 +141,47 @@ O TaskFlow não tem interface: aceita esse título e o devolve em JSON, o que so
 
 No **CSRF** (*cross-site request forgery*), uma página maliciosa faz o navegador da vítima enviar um pedido a um sistema em que ela está conectada. Isso funciona quando a credencial é enviada automaticamente, como um *cookie* de sessão. A [folha da OWASP sobre CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) recomenda um *token* anti-CSRF, com o atributo `SameSite` do *cookie* como camada adicional, e lembra que um XSS derruba essas defesas. No TaskFlow, o *token* vai no cabeçalho `Authorization`, que o navegador não acrescenta sozinho a um pedido vindo de outra página. Para um *cookie* de sessão, use também `HttpOnly`, que impede a leitura por JavaScript, e `Secure`, que o restringe ao HTTPS.
 
+### SSRF: o servidor buscando o que o usuário pede
+
+Algumas funcionalidades fazem o **servidor** buscar um endereço informado pelo usuário: mostrar a prévia de um link anexado a uma tarefa, importar uma imagem por URL, chamar um *webhook*. No **SSRF** (*server-side request forgery*), o atacante informa um endereço que só o servidor alcança:
+
+* `http://localhost:8000/admin`, uma rota interna sem autenticação;
+* `http://10.0.0.5/`, outro serviço da rede interna;
+* `http://169.254.169.254/latest/meta-data/`, o serviço de metadados de nuvens como a AWS, que pode devolver credenciais da máquina.
+
+O servidor faz o pedido com os privilégios e o acesso de rede que tem, e o atacante lê a resposta (ou deduz algo pelo tempo e pelo erro). Por isso a edição 2025 do OWASP Top 10 incluiu o SSRF em A01, controle de acesso.
+
+As defesas, da [folha da OWASP sobre SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html), começam pela mais forte:
+
+* **lista de destinos permitidos**, quando os destinos são conhecidos (por exemplo, só o domínio de um parceiro);
+* quando qualquer site pode ser buscado: **só `http` e `https`**, e **só endereços públicos**, conferidos **depois de resolver o nome**, porque `localhost` ou um domínio do atacante podem apontar para a rede interna;
+* **não seguir redirecionamentos automaticamente**, ou conferir cada destino, porque um site público pode redirecionar para um endereço interno;
+* **tempo e tamanho máximos** para a resposta, e não devolver ao usuário a resposta bruta nem a mensagem de erro detalhada;
+* **barreira de rede**: o servidor que faz as buscas não deve alcançar a rede interna nem o serviço de metadados.
+
+Uma conferência de endereço em Python:
+
+```python
+import ipaddress
+import socket
+from urllib.parse import urlsplit
+
+
+def destino_publico(url: str) -> bool:
+    """Aceita só http(s) para nomes que resolvem apenas em endereços públicos."""
+    partes = urlsplit(url)
+    if partes.scheme not in ("http", "https") or not partes.hostname:
+        return False
+    try:
+        porta = partes.port or (443 if partes.scheme == "https" else 80)
+        enderecos = socket.getaddrinfo(partes.hostname, porta)
+    except (ValueError, socket.gaierror):
+        return False
+    return all(ipaddress.ip_address(info[4][0]).is_global for info in enderecos)
+```
+
+Ela recusa `localhost`, `127.0.0.1`, `10.0.0.5`, `169.254.169.254`, `file:///etc/passwd` e até `http://2130706433/`, que é `127.0.0.1` escrito como número. Ainda assim, não basta sozinha: entre conferir e buscar, o nome pode passar a apontar para outro lugar (*DNS rebinding*). A solução completa é conectar ao endereço já conferido, ou deixar as buscas para um *proxy* de saída que aplique a regra, além da barreira de rede.
+
 ### Segredos fora do código
 
 Senhas, tokens e chaves não pertencem ao repositório, nem à imagem de contêiner. A aplicação os recebe do ambiente, por exemplo por variáveis de ambiente ou por um cofre de segredos:
@@ -582,6 +623,7 @@ Para escolher, pergunte: quantas versões precisam de correção ao mesmo tempo?
 11. Em um sistema seu, desative um usuário que está com a sessão aberta. Quanto tempo ele ainda consegue usar o sistema? Escreva o teste que expressa o prazo que você considera aceitável.
 12. Em um projeto seu com interface, procure `innerHTML`, `dangerouslySetInnerHTML` ou o filtro `safe`. Para cada uso, de onde vem o dado? Em um ambiente local, teste com o título do exemplo de XSS.
 13. Descubra o fluxo usado em um projeto que você conhece (ou em um repositório público): que *branches* existem e há quanto tempo? Ele combina com a forma como o projeto é entregue?
+14. Escreva testes para `destino_publico` com endereços internos, públicos e malformados. Depois, descreva um caso que a função aceita e que ainda leva à rede interna.
 
 ## 📚 Para saber mais
 

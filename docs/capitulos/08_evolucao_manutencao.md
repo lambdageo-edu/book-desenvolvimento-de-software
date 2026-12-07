@@ -58,6 +58,28 @@ Sinais comuns de que um trecho de código pede refatoração (os chamados *code 
 * **Acoplamento excessivo** entre módulos que deveriam ser independentes;
 * **Comentários que compensam código confuso**, em vez de explicar decisões não óbvias.
 
+## ✂️ Remover funcionalidades
+
+Manutenção também é tirar. Cada funcionalidade tem um custo que continua depois de pronta: testes que precisam passar, dependências para atualizar, documentação, uma rota a mais para um atacante explorar e uma opção a mais na tela para quem usa. Uma funcionalidade que pouca gente usa continua com todos esses custos.
+
+Sinais de que algo é candidato a sair:
+
+* **pouco uso**, medido ou perguntado, e não suposto;
+* **fora do propósito**: o sistema cresceu em uma direção que a funcionalidade não acompanha;
+* **custo ou risco maior que o valor**, como uma integração que exige credenciais poderosas para pouca coisa;
+* **ninguém quer mantê-la**: ela só continua porque removê-la dá trabalho.
+
+Remover bem tem etapas:
+
+1. **Decidir e registrar.** Escreva o motivo em um ADR que substitui a decisão que criou a funcionalidade ([Capítulo 4](04_projeto_arquitetura.md)). Daqui a um ano, alguém vai perguntar por que ela sumiu.
+2. **Avisar antes, se há quem dependa.** Em uma interface, um aviso com data. Em uma API, a documentação e os cabeçalhos [`Deprecation`](https://www.rfc-editor.org/rfc/rfc9745) e [`Sunset`](https://www.rfc-editor.org/rfc/rfc8594), que dizem a cada cliente desde quando o recurso está descontinuado e quando deixará de responder.
+3. **Desligar antes de apagar.** Uma chave de funcionalidade ([Capítulo 7](07_integracao_entrega_continua.md)) permite desligar e observar por um tempo, com volta fácil.
+4. **Decidir o destino dos dados.** Oferecer exportação, migrar para outro formato ou apagar. Dados pessoais que perderam a finalidade devem ser eliminados (LGPD, art. 16).
+5. **Apagar por inteiro.** Rotas, telas, testes, dependências, configurações, variáveis de ambiente, tabelas e documentação. Código morto que fica para trás confunde quem lê e ainda pode ser explorado.
+6. **Guardar a referência.** O histórico do Git já preserva o código; um ramo ou etiqueta com nome claro facilita voltar a ele.
+
+Por exemplo, imagine que o TaskFlow tivesse ganhado um *token* pessoal para que um assistente externo lesse as tarefas, e quase ninguém o usasse. Removê-lo eliminaria uma tabela, uma forma de autenticação e uma porta de entrada, além dos testes e da documentação correspondentes. Contar o que saiu (linhas, dependências, rotas) ajuda a mostrar o ganho.
+
 ## 🏚️ Sistemas legados
 
 Chama-se **legado** o sistema antigo que continua necessário e é difícil de mudar: quem o escreveu saiu, a tecnologia envelheceu, a documentação não acompanha. Michael Feathers (2004) concentra o problema em um ponto: sem testes, não há como saber se uma mudança quebrou algo.
@@ -173,6 +195,29 @@ def migrar(con):
 ```
 
 A função supõe uma conexão aberta com `isolation_level=None`, como a do TaskFlow. Migrações já aplicadas não se editam: corrige-se com uma nova. Faça cópia de segurança antes e teste a migração sobre um banco com dados. Ferramentas como o [Alembic](https://alembic.sqlalchemy.org/) assumem esse controle em projetos que usam SQLAlchemy.
+
+### Migrações de dados
+
+A migração acima muda o **esquema**: acrescenta uma coluna vazia. Às vezes é o **conteúdo** que precisa mudar. Suponha que, antes de existir um campo próprio, as pessoas marcassem tarefas urgentes escrevendo `URGENTE:` no começo do título. A nova versão cria o campo e precisa converter o que já existe:
+
+```python
+MIGRACOES = [
+    "ALTER TABLE tarefas ADD COLUMN prazo TEXT",  # versão 1
+    "ALTER TABLE tarefas ADD COLUMN urgente INTEGER NOT NULL DEFAULT 0",  # versão 2
+    # versão 3: converte a marcação antiga, escrita à mão no título
+    "UPDATE tarefas SET urgente = 1, titulo = trim(substr(titulo, 9)) "
+    "WHERE titulo LIKE 'URGENTE:%'",
+]
+```
+
+Migrar dados pede cuidados que a migração de esquema não pede:
+
+* **Texto escrito à mão varia.** Haverá `Urgente -`, `URGENTE!` e `[urgente]`. Procure as variações no banco real antes de escrever a regra e decida o que fazer com as que não casam: em geral, deixar como estão e listá-las.
+* **Conte antes e depois.** Quantas linhas deveriam mudar e quantas mudaram. Uma diferença inesperada é sinal para parar.
+* **Pense na volta.** Remover o prefixo apaga informação; se a migração precisar ser desfeita, será possível reconstruí-la? Quando não for, a cópia de segurança é a única volta.
+* **Teste sobre uma cópia do banco real**, e não só sobre dados inventados.
+* **Cuidado com versões convivendo.** Se a versão antiga e a nova rodam ao mesmo tempo (durante um deploy gradual, por exemplo), mude em duas etapas: primeiro **expanda** (acrescente o campo novo, mantenha o antigo funcionando), depois de todos migrarem, **contraia** (remova o antigo).
+
 
 ## 💾 Cópias de segurança e restauração
 
@@ -292,6 +337,8 @@ O [TaskFlow](https://github.com/lambdageo-edu/taskflow) ainda não faz esse regi
 8. No TaskFlow, registre os acessos negados e escreva um teste que confira o registro e garanta que nenhum *token* aparece nele.
 9. Escolha uma função sua sem testes, escreva testes de caracterização e só então a refatore.
 10. Faça uma cópia do banco do TaskFlow, cadastre um usuário, restaure e confira o que sumiu. Quanto tempo levou?
+11. Escolha uma funcionalidade de um sistema que você conhece que poderia ser removida. Escreva o ADR da remoção e liste tudo o que precisaria sair: rotas, telas, testes, dependências, dados e documentação.
+12. No TaskFlow, escreva a migração da marcação `URGENTE:` e um teste que a aplique sobre um banco com títulos variados, inclusive os que não devem mudar.
 
 ## 📚 Para saber mais
 

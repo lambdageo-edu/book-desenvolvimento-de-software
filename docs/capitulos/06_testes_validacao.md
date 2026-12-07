@@ -58,6 +58,8 @@ Além da divisão por escopo, testes também se distinguem por **quem** os execu
     * **Teste beta**: uma versão é liberada a um grupo maior de usuários reais, em seu próprio ambiente, coletando feedback antes do lançamento geral.
     * **Teste de aceitação**: o cliente (ou seu representante) valida formalmente que o sistema atende aos requisitos acordados — muitas vezes usando os próprios critérios de aceitação escritos junto com os requisitos (Capítulo 3).
 
+**Teste de aceitação** e **teste de usabilidade** respondem a perguntas diferentes. O primeiro confere se o sistema faz o que foi combinado. O segundo confere se as pessoas conseguem fazer isso sem ajuda. O teste de usabilidade é tratado no fim deste capítulo.
+
 ### De critério de aceitação a teste
 
 O formato *Dado/Quando/Então* (Gherkin), visto no Capítulo 3, descreve um cenário que pode ser automatizado. Para a API de tarefas usada neste capítulo:
@@ -419,6 +421,132 @@ Cada código de erro responde a uma pergunta diferente, e cada um tem os seus te
 
 Vale procurar também o caminho indireto: `test_nao_alcanca_tarefa_por_outro_projeto` confere que Davi, dono do próprio projeto, não alcança a tarefa de Ana trocando o número na URL.
 
+## 👀 Teste de usabilidade
+
+Os testes automatizados verificam o que o software faz. Eles não dizem se uma pessoa consegue usá-lo. Uma tela pode passar em todos os testes e ainda assim fazer quem chega pela primeira vez desistir. O **teste de usabilidade** é a validação feita com gente: pessoas do público real recebem tarefas concretas, e a equipe observa onde elas conseguem, hesitam ou desistem.
+
+O [Capítulo 3](03_especificacao_requisitos.md) mostra como avaliar uma interface **sem** usuários, com heurísticas. As duas avaliações se completam: as heurísticas são baratas e encontram problemas cedo; o teste com pessoas encontra o que a equipe, por conhecer o sistema, não consegue mais enxergar.
+
+### Quando e com quem
+
+- **Cedo e repetido.** Dá para testar um protótipo de papel, um protótipo navegável ou o sistema pronto. Quanto mais cedo, mais barata a correção.
+- **Cerca de cinco pessoas por rodada.** Em testes qualitativos, as primeiras pessoas já revelam a maior parte dos problemas graves. Depois vale corrigir e fazer outra rodada, em vez de chamar vinte pessoas para ver os mesmos problemas (Nielsen, 2000). Para **comparar números** entre versões com alguma confiança, são precisas mais pessoas, perto de vinte.
+- **Do público real.** Colegas do projeto já sabem onde fica cada coisa. Uma pessoa que nunca usou o sistema mostra o que ele comunica sozinho. Guarde um cadastro simples dos participantes (perfil, contato, experiência com sistemas parecidos) para formar as próximas rodadas e para ler os resultados.
+- **Retribua o tempo.** Um teste toma cerca de uma hora da pessoa. É comum oferecer algo em troca, como um brinde, um período de uso gratuito ou o custo do transporte.
+
+### Formatos e objetivos
+
+Três escolhas definem o formato do teste:
+
+| Escolha | Opções | Quando usar |
+|---|---|---|
+| **Supervisão** | **Moderado**: alguém conduz e observa ao vivo. **Não moderado**: a pessoa faz sozinha, guiada por uma plataforma que registra tela e respostas | O moderado rende mais: dá para ouvir o raciocínio e perguntar depois. O não moderado é mais rápido e alcança mais gente |
+| **Local** | **Presencial** ou **remoto** (por videochamada, com a pessoa compartilhando a tela) | O remoto alcança pessoas de qualquer lugar, mas pede ambiente silencioso, boa conexão, câmera e microfone. O presencial cria mais vínculo e controla melhor o ambiente, mas limita a quem está perto |
+| **Objetivo** | **Exploratório**: entender como as pessoas pensam o problema, cedo, muitas vezes com protótipo de baixa fidelidade. **Avaliativo**: verificar se as pessoas conseguem fazer tarefas em um desenho já definido. **Comparativo**: escolher entre duas soluções | O avaliativo é o mais comum. No comparativo, duas alternativas bastam; mais que isso confunde a análise |
+
+O **teste A/B** é uma forma de teste comparativo feita em produção: parte das pessoas vê a versão A, parte vê a B, e se mede qual leva mais gente a concluir a tarefa. Ele mostra **o que** acontece em grande escala, mas não **por que**. O teste moderado mostra o porquê com poucas pessoas. Os dois se complementam.
+
+### O que testar
+
+Não é preciso testar tudo. Um login comum, que as pessoas fazem todo dia, raramente revela algo. Para cada tarefa candidata, pergunte: **por que quero testar isto?** Três respostas costumam justificar a tarefa:
+
+- **A equipe não tem certeza** de que o caminho é claro. Mesmo uma dúvida pequena merece ir para o teste.
+- **Há mais de um caminho** para o mesmo objetivo. Por exemplo, criar uma tarefa pelo botão "Nova tarefa" ou clicando direto na coluna do quadro. O teste mostra qual caminho as pessoas procuram primeiro.
+- **Algo mudou** e é preciso saber se ficou melhor que a versão anterior ou que a de um concorrente.
+
+A resposta vira o **objetivo** da tarefa, que guia o que observar e como medir.
+
+### Planejar
+
+Escreva o roteiro antes, para não improvisar na hora. Para cada tarefa, registre:
+
+| Campo | Exemplo |
+|---|---|
+| **Objetivo** | Saber se as pessoas encontram como atribuir uma tarefa a alguém |
+| **Cenário** (o que se diz à pessoa) | "A Bia vai cuidar do cartaz do evento. Deixe isso registrado no sistema." |
+| **Critério de sucesso** | A tarefa aparece atribuída à Bia, sem ajuda |
+| **Tempo de referência** | O tempo que alguém da equipe leva, com calma, cronometrado: por exemplo, 1 min 30 s |
+| **Complexidade esperada** | Simples, moderada ou complexa (algo próprio deste sistema, que a pessoa não conhece de outros) |
+| **Ponto de partida** | A tela ou o link do protótipo onde a tarefa começa |
+
+O **cenário** conta uma situação e não entrega a resposta. "Clique em Atribuir e escolha a Bia" testa se a pessoa sabe ler. "Deixe registrado que a Bia vai cuidar do cartaz" testa se a interface mostra o caminho. Evite usar no cenário as mesmas palavras dos botões.
+
+Comece por uma tarefa simples, de aquecimento, para a pessoa se acostumar. Em seguida venham as tarefas que mais importam, enquanto ela está atenta. As tarefas complexas são as que mais interessam testar.
+
+Se o teste for com um protótipo, prepare o caminho completo, com os campos já preenchidos quando a ferramenta não deixa digitar, e avise a pessoa dessas limitações no início. Antes da primeira sessão, faça um **teste piloto** com um colega para achar telas faltando, cenários ambíguos e falhas de gravação.
+
+### Conduzir
+
+Uma sessão moderada costuma ter quatro momentos:
+
+1. **Acolher.** Uma conversa breve para a pessoa ficar à vontade. Explique a dinâmica e diga com clareza: **"estamos testando o sistema, não você; não existe resposta errada."** Peça o consentimento para gravar.
+2. **Pedir que pense em voz alta.** Durante as tarefas, a pessoa fala o que procura, o que espera e o que estranha. Frases como "acho que é aqui... talvez" revelam dúvidas que o resultado final esconde.
+3. **Não ajudar.** Quem conduz não dá dicas, não explica a tela e controla as próprias reações: um suspiro ou um sorriso já dizem se o caminho está certo. Se a pessoa perguntar "é aqui?", devolva: "o que você acha?". Se ela empacar de vez, registre a tarefa como não concluída e siga para a próxima.
+4. **Perguntar no fim de cada tarefa** se ela acha que concluiu, **sem confirmar**. Uma pessoa que termina mas não tem certeza de que deu certo indica falta de retorno da interface. A falta de uma mensagem de confirmação, por exemplo, costuma aparecer assim.
+
+Enquanto isso, um **observador** anota hesitações, erros, caminhos inesperados e expressões de surpresa ou frustração. A **gravação** (tela, voz e, se possível, rosto) evita depender da memória depois de cinco sessões e permite rever trechos com a equipe.
+
+Ao final, faça a **conversa pós-teste**: pergunte o que a pessoa achou, o que mudaria e o que motivou momentos observados ("você parou um pouco nesta tela; o que estava procurando?"). Só então vale contar o que se queria testar e mostrar os caminhos que ela não usou. Conclua com um questionário curto, como o SUS.
+
+Muitas vezes a pessoa segue um caminho que a equipe não previu, porque traz o hábito de outro sistema que usa. Isso não é um erro dela. É a **lei de Jakob** ([Capítulo 3](03_especificacao_requisitos.md)) em ação, e um bom motivo para oferecer esse caminho também.
+
+### Medir
+
+Registre cada combinação de pessoa e tarefa: quem conduziu, quem participou, a data e as medidas.
+
+| Medida | O que indica |
+|---|---|
+| **Sucesso** (concluiu sem ajuda?) | Eficácia. A taxa por tarefa é a medida mais importante |
+| **Tempo** comparado ao de referência | Eficiência. Um tempo muito acima aponta onde a pessoa se perdeu |
+| **Erros e caminhos desviados** | Onde a interface induz ao engano |
+| **Certeza de ter concluído** | Se a interface dá retorno suficiente |
+| **Cliques ou teclado** | Como a pessoa navega; quem usa Tab e Enter precisa que o teclado funcione |
+| **Satisfação** | Como a pessoa se sentiu: uma escala simples por tarefa e o SUS no fim |
+
+O **SUS** tem dez afirmações respondidas de 1 (discordo totalmente) a 5 (concordo totalmente), alternando positivas e negativas. Para calcular a nota: em cada item ímpar, subtraia 1 da resposta; em cada item par, subtraia a resposta de 5; some tudo e multiplique por 2,5. A nota vai de 0 a 100 e **não é uma porcentagem**. A média observada em muitos estudos fica perto de 68, e a nota serve sobretudo para comparar duas versões do mesmo sistema.
+
+Ao lado dos números, guarde **citações literais** e observações. "Vou em Projetos, né? Talvez..." diz mais sobre um rótulo ambíguo do que um tempo de 49 segundos.
+
+### Analisar
+
+1. **Junte as observações por problema**, não por pessoa. "Três de cinco procuraram 'Atribuir' dentro do menu ⋯" é um problema; cinco anotações soltas não são.
+2. **Dê uma gravidade** a cada problema, com a mesma escala de 0 a 4 da avaliação heurística ([Capítulo 3](03_especificacao_requisitos.md)). Considere quantas pessoas foram afetadas e se o problema impediu a tarefa.
+3. **Corrija primeiro o que impediu tarefas**, depois o que atrasou, e por fim o que é cosmético.
+4. **Faça outra rodada** com pessoas novas para confirmar que a correção resolveu sem criar outro problema.
+
+Um problema visto em uma única pessoa não deve ser descartado, mas merece atenção na rodada seguinte. Elogios também contam: mostram o que não deve ser mexido.
+
+!!! warning "Ética e dados pessoais"
+    Explique o objetivo do teste, peça **consentimento por escrito** para gravar e diga que a pessoa pode parar quando quiser. Gravações e cadastros são dados pessoais: guarde-os com acesso restrito, use-os só para o estudo e apague-os quando não forem mais necessários, como pede a LGPD. Se os resultados forem para uma **pesquisa acadêmica** publicada, verifique se o estudo precisa passar por um Comitê de Ética em Pesquisa (Resolução CNS nº 510/2016).
+
+### Teste de usabilidade de uma API
+
+O TaskFlow não tem tela, mas tem usuários: as pessoas que desenvolvem clientes para ele. A mesma técnica vale para a **experiência de desenvolvedor**. Dê a alguém que não conhece a API só a documentação e um cenário:
+
+> "Usando apenas a documentação, crie um projeto, adicione uma tarefa e atribua essa tarefa a outra pessoa."
+
+Peça que pense em voz alta e observe:
+
+- o **tempo até a primeira chamada bem-sucedida**;
+- onde a documentação faltou ou confundiu;
+- quais mensagens de erro ajudaram a corrigir o pedido e quais não ajudaram (um `422` que aponta o campo errado ajuda; um `400` sem explicação, não).
+
+A análise segue igual: agrupar problemas, dar gravidade e corrigir a documentação, os nomes ou as mensagens antes da próxima rodada.
+
+### Modelo de roteiro
+
+Um roteiro de uma página ajuda a manter todas as sessões iguais:
+
+| Parte | Conteúdo |
+|---|---|
+| **Objetivo do teste** | O que se quer descobrir nesta rodada |
+| **Participantes** | Perfil procurado, quantas pessoas, como foram convidadas e o que recebem em troca |
+| **Formato** | Moderado ou não; presencial ou remoto; protótipo ou sistema; o que será gravado |
+| **Abertura** | Apresentação, "testamos o sistema, não você", pensar em voz alta, consentimento |
+| **Tarefas** | Para cada uma: cenário, critério de sucesso, tempo de referência, ponto de partida |
+| **Fechamento** | Perguntas pós-teste, SUS, agradecimento |
+| **Registro** | Planilha com uma linha por pessoa e tarefa: sucesso, tempo, erros, certeza, satisfação e observações |
+
 ---
 
 ## 🎯 Atividades
@@ -430,6 +558,9 @@ Vale procurar também o caminho indireto: `test_nao_alcanca_tarefa_por_outro_pro
 5. Um cadastro exige senha de 15 a 128 caracteres. Liste as classes de equivalência e os valores-limite e escreva o teste parametrizado.
 6. Escreva um teste para as doze combinações de estado e ação do TaskFlow. Quantas devem responder 409?
 7. Dê um exemplo, de um sistema que você conhece, que passaria na verificação e falharia na validação.
+8. Escolha um sistema que você usa e escreva o roteiro de um teste de usabilidade com três tarefas. Para cada uma, responda "por que quero testar isto?" e escreva um cenário que não use as palavras dos botões.
+9. Aplique esse roteiro com duas pessoas que nunca usaram o sistema, uma conduzindo e outra observando. Junte os problemas encontrados e dê uma gravidade a cada um.
+10. Faça o teste de experiência de desenvolvedor com a API do TaskFlow: uma pessoa de outro grupo tenta criar um projeto e atribuir uma tarefa usando só a documentação. Meça o tempo até a primeira chamada bem-sucedida e liste o que precisa mudar na documentação ou nas mensagens de erro.
 
 ## 📚 Para saber mais
 
@@ -442,4 +573,11 @@ Vale procurar também o caminho indireto: `test_nao_alcanca_tarefa_por_outro_pro
 * MESZAROS, Gerard. *xUnit Test Patterns*. Addison-Wesley, 2007.
 * VOCKE, Ham. *The Practical Test Pyramid* — [martinfowler.com](https://martinfowler.com/articles/practical-test-pyramid.html)
 * Documentação oficial: [pytest](https://docs.pytest.org/), [FastAPI Testing](https://fastapi.tiangolo.com/tutorial/testing/)
+* KRUG, Steve. *Rocket Surgery Made Easy: The Do-It-Yourself Guide to Finding and Fixing Usability Problems*. New Riders, 2010.
+* RUBIN, Jeffrey; CHISNELL, Dana. *Handbook of Usability Testing*. 2. ed. Wiley, 2008.
+* NIELSEN, Jakob. *Why You Only Need to Test with 5 Users*, 2000 — [nngroup.com](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
+* NIELSEN, Jakob. *Thinking Aloud: The #1 Usability Tool*, 2012 — [nngroup.com](https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/)
+* BROOKE, John. *SUS: A quick and dirty usability scale*, 1996.
+* SAURO, Jeff; LEWIS, James R. *Quantifying the User Experience*. 2. ed. Morgan Kaufmann, 2016.
+* BRASIL. Conselho Nacional de Saúde. *Resolução nº 510, de 7 de abril de 2016* (ética em pesquisa nas Ciências Humanas e Sociais).
 * AVIZIENIS, Algirdas; LAPRIE, Jean-Claude; RANDELL, Brian; LANDWEHR, Carl. *Basic Concepts and Taxonomy of Dependable and Secure Computing*. IEEE Transactions on Dependable and Secure Computing, 1(1), 2004.

@@ -140,6 +140,12 @@ Uma técnica simples de priorização é a **MoSCoW**, associada ao método DSDM
 
 A última linha é tão importante quanto a primeira: registra o que foi **recusado agora**, e evita que volte pela porta dos fundos. Se quase tudo virou *Must*, a priorização ainda não aconteceu.
 
+### Não objetivos
+
+O *Won't have* vale para uma entrega. Alguns limites valem para o produto inteiro: são os **não objetivos**, o que o sistema decidiu **não ser**. Um aplicativo de estudo com recursos sociais pode declarar que não será uma rede social: não mostra contagem de seguidores, não ordena pessoas por desempenho e não envia notificações para trazer a pessoa de volta.
+
+Escritos no início da especificação, os não objetivos ajudam a dizer não a pedidos que parecem razoáveis um por um, mas que, juntos, mudariam a natureza do produto. Cada pedido novo passa por uma pergunta simples: isto nos aproxima do que decidimos não ser?
+
 ## 🧭 Modelando o comportamento
 
 Um modelo é uma visão simplificada, feita para responder a uma pergunta. Aqui, a pergunta é o que o sistema faz e para quem. Os diagramas seguem a notação da UML (OMG, 2017) e imaginam a evolução da API de tarefas para uma **equipe**, com projetos, membros e donos. A API dos Capítulos 6 e 7 ainda não tem usuários; quem implementa este modelo é o [TaskFlow](https://github.com/lambdageo-edu/taskflow), o [projeto condutor](../index.md) do livro.
@@ -317,7 +323,9 @@ Um critério útil e amplamente usado para avaliar requisitos, especialmente em 
 
 ## ♿ Usabilidade e acessibilidade
 
-**Usabilidade** é o quanto as pessoas conseguem fazer o que querem, com acerto e sem esforço desnecessário. Um ***wireframe*** é o lugar barato para começar a cuidar disso: mostra o que há em cada tela e para onde se vai, sem aparência final. Um quadro de tarefas, se o TaskFlow ganhasse uma interface:
+**Usabilidade** é o quanto pessoas específicas conseguem cumprir objetivos específicos com **eficácia** (conseguem?), **eficiência** (com quanto esforço?) e **satisfação**, num contexto de uso (ISO 9241-11). **Experiência do usuário** (UX) é mais amplo: tudo o que a pessoa percebe antes, durante e depois do uso. E **interface** (UI) é só a parte visível. Uma tela bonita pode ter má usabilidade, e uma API sem tela nenhuma pode ter boa experiência.
+
+O jeito de cuidar disso é um ciclo, o **projeto centrado no usuário** (ISO 9241-210): entender quem usa e em que contexto, especificar o que precisa, propor uma solução e avaliá-la com pessoas, repetindo até ficar bom. Um ***wireframe*** é o lugar barato para começar: mostra o que há em cada tela e para onde se vai, sem aparência final. Um quadro de tarefas, se o TaskFlow ganhasse uma interface:
 
 ```text
 +--------------------------------------------------------+
@@ -330,6 +338,33 @@ Um critério útil e amplamente usado para avaliar requisitos, especialmente em 
 |                  | [Concluir]       |                  |
 +------------------+------------------+------------------+
 ```
+
+### Princípios que orientam o desenho
+
+Algumas regras, com nome e evidência, ajudam a decidir antes de testar:
+
+| Princípio | O que diz | No quadro de tarefas |
+|---|---|---|
+| **Lei de Fitts** | Quanto menor e mais distante o alvo, mais tempo e mais erros para acertá-lo | "+ Nova tarefa" grande e perto de onde a mão está; ações destrutivas longe das frequentes |
+| **Lei de Hick** | O tempo de escolha cresce com o número de opções apresentadas juntas | Mostrar três ações no cartão, não dez; o resto num menu "⋯" |
+| **Lei de Jakob** | As pessoas passam a maior parte do tempo em *outros* sistemas e esperam que o seu funcione igual | Arrastar entre colunas, como em outros quadros que a pessoa já usa |
+| **Hierarquia visual** | Uma ação principal por tela, destacada; as demais, discretas | "Concluir" em destaque; "Reabrir" como link |
+| **Revelação progressiva** | Mostrar primeiro o essencial; o raro fica a um toque | Data, anexos e histórico dentro da tarefa, não no cartão |
+| ***Affordance* e significante** | O elemento precisa parecer o que faz (Norman) | Um botão parece botão; texto azul sublinhado parece link |
+| **Consistência** | A mesma coisa, sempre com o mesmo nome, lugar e aparência | "Concluir" em todas as telas, nunca "Finalizar" numa e "Fechar" noutra |
+
+Toda tela também tem **estados**, e o que costuma ser esquecido não é o caminho feliz: **vazio** (nenhuma tarefa ainda: o que fazer agora?), **carregando**, **erro** (o que houve e como resolver) e **sucesso** (deu certo?). Um estado vazio que só diz "Nenhum item" desperdiça a chance de ensinar o próximo passo.
+
+### Linguagem da interface
+
+Os textos de botões, rótulos e mensagens (às vezes chamados de *microcopy*) fazem parte do projeto:
+
+- **Termos de quem usa**, não do código nem do banco: "responsável", não `assignee_id`; "Concluída", não `status=3`.
+- **Um vocabulário só**: decidido uma vez, numa lista curta, e seguido em todas as telas.
+- **Mensagens de erro úteis**: o que houve, em linguagem simples, e o que fazer. "Data no passado: escolha hoje ou uma data futura" em vez de "Valor inválido".
+- **Tom que não culpa**: mostrar o que foi feito ("3 de 4 concluídas") ajuda mais do que ressaltar o que faltou.
+
+### Avaliando a usabilidade
 
 Para avaliar um desenho ou um sistema pronto, uma referência muito usada são as [dez heurísticas de usabilidade](https://nngroup.com/articles/ten-usability-heuristics/) de Nielsen, desenvolvidas com Rolf Molich em 1990 e refinadas em 1994:
 
@@ -346,7 +381,26 @@ Para avaliar um desenho ou um sistema pronto, uma referência muito usada são a
 | Ajudar a reconhecer e corrigir erros | A mensagem diz o que houve e o que fazer? |
 | Ajuda e documentação | Quando for preciso, a ajuda é fácil de achar? |
 
-Heurísticas encontram problemas cedo, mas não substituem observar pessoas usando: peça uma tarefa concreta, não ajude e anote onde elas hesitam.
+Numa **avaliação heurística**, de preferência feita por três a cinco avaliadores independentes, cada problema encontrado recebe a heurística que viola e uma **gravidade**, para virar prioridade:
+
+| Gravidade | Significado | Exemplo |
+|---|---|---|
+| 0 | Não é problema de usabilidade | — |
+| 1 | Cosmético: corrigir se sobrar tempo | Ícones com espessuras diferentes |
+| 2 | Menor: atrapalha, prioridade baixa | Rótulo ambíguo que a pessoa entende na segunda tentativa |
+| 3 | Maior: prioridade alta | "Concluir" sem confirmação visível, levando a concluir duas vezes |
+| 4 | Catástrofe: corrigir antes de lançar | Não há como reabrir uma tarefa concluída por engano |
+
+Outros métodos complementam as heurísticas:
+
+- **Análise de tarefas**: liste as tarefas mais frequentes e conte os passos (cliques, toques, telas) de cada uma. A tarefa do dia a dia que pede cinco passos é candidata a encurtar.
+- **Teste com usuários**: peça uma tarefa concreta, peça para a pessoa pensar em voz alta, não ajude e anote onde ela hesita. Testes pequenos e repetidos, com cerca de **cinco pessoas** por rodada, já revelam a maior parte dos problemas graves (Nielsen, 2000). Como planejar, conduzir e analisar esse teste está no [Capítulo 6](06_testes_validacao.md#teste-de-usabilidade).
+- **Questionário SUS** (*System Usability Scale*): dez afirmações respondidas de 1 a 5 depois do uso, que dão uma nota de 0 a 100 para comparar versões.
+- **Verificação automática**: ferramentas (e pequenos scripts) medem contraste, tamanho de alvos e rótulos faltando. Pegam só parte dos problemas, mas pegam sempre, e podem rodar no pipeline.
+
+Heurísticas encontram problemas cedo, mas não substituem observar pessoas usando.
+
+### Acessibilidade
 
 **Acessibilidade** é permitir o uso também por pessoas com deficiência, por exemplo quem usa leitor de tela, navega só pelo teclado ou enxerga pouco contraste. As [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) (versão 2.2), do W3C, organizam o tema em quatro princípios, com critérios em três níveis de conformidade (A, AA e AAA):
 
@@ -357,7 +411,34 @@ Heurísticas encontram problemas cedo, mas não substituem observar pessoas usan
 | **Compreensível** | Campos têm rótulo, e os erros são explicados em texto |
 | **Robusto** | A marcação é interpretada corretamente por tecnologias assistivas |
 
-No Brasil, a Lei Brasileira de Inclusão (Lei 13.146/2015, art. 63) torna obrigatória a acessibilidade nos sítios mantidos por empresas com sede ou representação comercial no País ou por órgãos de governo. Trate-a como requisito não funcional desde o início, com critérios verificáveis. Ferramentas automáticas ajudam, mas encontram só parte dos problemas.
+Alguns critérios verificáveis, que valem como requisito não funcional:
+
+| Critério (WCAG 2.2) | Nível | O que exige |
+|---|---|---|
+| 1.4.3 Contraste (mínimo) | AA | Texto com contraste de pelo menos 4,5:1 com o fundo (3:1 para texto grande) |
+| 1.4.11 Contraste não textual | AA | Ícones, bordas de campos e outros componentes com pelo menos 3:1 |
+| 1.4.1 Uso de cor | A | Nada informado só pela cor: estado com texto, ícone ou forma junto |
+| 2.5.8 Tamanho do alvo (mínimo) | AA | Alvos de toque ou clique com pelo menos 24 × 24 px (com exceções) |
+| 4.1.2 Nome, função, valor | A | Todo controle com nome acessível, inclusive botões que só têm ícone |
+
+No celular, os guias das plataformas recomendam alvos maiores do que o mínimo da WCAG: **44 × 44 pontos** (Apple) e **48 × 48 dp** (Android). E ícones de traço muito claros ou transparentes são a forma mais comum de falhar no contraste não textual sem perceber.
+
+No Brasil, a Lei Brasileira de Inclusão (Lei 13.146/2015, art. 63) torna obrigatória a acessibilidade nos sítios mantidos por empresas com sede ou representação comercial no País ou por órgãos de governo. Trate-a como requisito não funcional desde o início, com critérios verificáveis como os da tabela.
+
+!!! warning "Engajamento não é o mesmo que boa experiência"
+    Padrões enganosos (*dark patterns*) levam a pessoa a fazer o que não queria: cancelar escondido, opção pré-marcada, culpa no texto do botão ("Não, prefiro perder o desconto"). Mecânicas de jogo, como sequências de dias e rankings, motivam, mas também podem pressionar ou incentivar números inflados. Pergunte: a pessoa faria a mesma escolha se entendesse tudo?
+
+### Usabilidade de uma API
+
+O TaskFlow não tem tela, mas tem usuários: quem programa contra ele. Os mesmos princípios valem para essa **experiência do desenvolvedor**:
+
+| Princípio | Na API |
+|---|---|
+| Consistência | Mesmos nomes e formatos em todos os recursos (`/projetos/{id}/tarefas`, sempre no plural; datas sempre em ISO 8601) |
+| Correspondência com o mundo real | Campos com nomes do domínio (`responsavel`, `prazo`), não da tabela |
+| Ajudar a corrigir erros | Status HTTP certo e corpo que diz o que fazer: `422` com o campo e o motivo, não `500` |
+| Prevenção de erros | Validar na entrada e rejeitar transições impossíveis (concluir tarefa de projeto arquivado) |
+| Ajuda e documentação | A documentação gerada (OpenAPI) com exemplos de requisição e resposta |
 
 ## 🔐 Requisitos de segurança
 
@@ -374,6 +455,18 @@ Três fontes ajudam a descobrir esses requisitos:
 * **O próprio domínio**: quem pode ver e alterar cada informação? O que acontece se a pessoa errada fizer isso?
 * **A lei**: a LGPD (Lei 13.709/2018) exige que as medidas de segurança para dados pessoais sejam observadas desde a concepção do produto (art. 46, § 2º) e que o tratamento se limite aos dados necessários à finalidade (princípio da necessidade, art. 6º, III). Não coletar um dado é a forma mais barata de protegê-lo.
 * **Catálogos**: o [OWASP ASVS](https://owasp.org/ASVS/) (*Application Security Verification Standard*) reúne requisitos de segurança verificáveis para aplicações, e serve de lista de conferência.
+
+### Privacidade por padrão
+
+A LGPD pede proteção de dados desde a concepção (art. 46, § 2º). Na especificação, isso vira requisitos sobre o **estado inicial** de cada dado:
+
+| Vago | Verificável |
+|---|---|
+| O usuário controla a privacidade. | Todo conteúdo novo nasce privado. Só o autor vê, até marcá-lo como público. |
+| O perfil pode ser compartilhado. | Uma conta nova não aparece na busca de pessoas até a própria pessoa ativar essa opção. |
+| Os recursos sociais são opcionais. | Com os recursos sociais desligados na configuração, nenhuma rota social responde e nenhum dado é exposto a outras contas. |
+
+O padrão importa porque a maioria das pessoas nunca muda as configurações: o que vem ligado é, na prática, o que vale para quase todos. Mostrar deve ser uma escolha da pessoa, nunca uma surpresa. Cada um desses requisitos também vira teste: uma conta nova não aparece na busca, e um item privado responde 404 para outra pessoa.
 
 ### Histórias de abuso
 
@@ -455,6 +548,10 @@ Ferramentas modernas de gestão de produto (Jira, Linear, Azure Boards) e de doc
 9. Para o mesmo aplicativo, identifique as classes de análise e justifique dois candidatos que você rejeitou.
 10. Avalie uma tela de um sistema que você usa com três das heurísticas e tente cumprir a mesma tarefa só com o teclado. Escreva um requisito de acessibilidade verificável para o que falhou.
 11. Desenhe o diagrama de sequência do caso de uso que você descreveu no item 6, com fronteira, controle e entidades, incluindo uma alternativa. Alguma mensagem revelou uma responsabilidade que faltava nas classes do item 9?
+12. Escolha as três tarefas mais frequentes de um aplicativo que você usa todo dia e conte os passos de cada uma. Qual princípio (Fitts, Hick, revelação progressiva) explicaria o passo que você cortaria?
+13. Faça uma avaliação heurística de uma tela com um colega, cada um sozinho, dando gravidade de 0 a 4 a cada problema. Depois, juntem as listas: quantos problemas só um dos dois encontrou?
+14. Examine as mensagens de erro da API do TaskFlow (ou de outra API) e reescreva duas seguindo "o que houve e o que fazer".
+15. Escreva três não objetivos para o aplicativo de biblioteca do item 1 e três requisitos de privacidade por padrão, no formato verificável da tabela. Como cada um seria testado?
 
 ## 📚 Para saber mais
 
@@ -463,6 +560,15 @@ Ferramentas modernas de gestão de produto (Jira, Linear, Azure Boards) e de doc
 * SOMMERVILLE, Ian. *Engenharia de Software*. 10. ed. — Capítulo 2 (prototipação).
 * NIELSEN, Jakob. *10 Usability Heuristics for User Interface Design* — [nngroup.com](https://nngroup.com/articles/ten-usability-heuristics/)
 * W3C. *Web Content Accessibility Guidelines (WCAG) 2 Overview* — [w3.org](https://www.w3.org/WAI/standards-guidelines/wcag/)
+* W3C. *Understanding WCAG 2.2* (explicação de cada critério) — [w3.org](https://www.w3.org/WAI/WCAG22/Understanding/)
+* ISO 9241-11:2018. *Ergonomics of human-system interaction — Usability: Definitions and concepts*.
+* ISO 9241-210:2019. *Ergonomics of human-system interaction — Human-centred design for interactive systems*.
+* NORMAN, Don. *O design do dia a dia*. Rocco (tradução de *The Design of Everyday Things*, ed. revista, 2013).
+* NIELSEN, Jakob. *Severity Ratings for Usability Problems* — [nngroup.com](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/)
+* NIELSEN, Jakob. *Why You Only Need to Test with 5 Users*, 2000 — [nngroup.com](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
+* BROOKE, John. *SUS: A quick and dirty usability scale*, 1996.
+* YABLONSKI, Jon. *Laws of UX* — [lawsofux.com](https://lawsofux.com/)
+* BRIGNULL, Harry. *Deceptive Patterns* — [deceptive.design](https://www.deceptive.design/)
 * BRASIL. *Lei nº 13.146/2015* (Lei Brasileira de Inclusão); ver a [legislação de acessibilidade](https://www.gov.br/governodigital/pt-br/legislacao/acessibilidade) no portal Governo Digital.
 * NIELSEN, Jakob. *Usability Engineering*. Academic Press, 1993 (protótipos horizontais e verticais).
 * OWASP *Application Security Verification Standard* — [owasp.org/ASVS](https://owasp.org/ASVS/)

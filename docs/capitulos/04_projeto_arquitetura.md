@@ -447,7 +447,23 @@ Token assinado (JWT): dispensa a consulta, mas revogar antes de expirar exigiria
 lista de tokens revogados.
 ```
 
-Repare que o registro diz também o que se perde. Guarde os ADRs numerados no repositório (por exemplo, em `docs/adr/`). Quando uma decisão mudar, não reescreva a antiga: marque-a como substituída e escreva outra.
+Repare que o registro diz também o que se perde. Guarde os ADRs numerados no repositório (por exemplo, em `docs/adr/`).
+
+### O ADR ao longo do tempo
+
+ADRs não se reescrevem, mas mudam de **situação**:
+
+| Situação | Significado |
+|---|---|
+| **Proposta** | Em discussão, ainda não vale |
+| **Aceita** | Vale e está no código |
+| **Rejeitada** | Foi considerada e recusada. Guardá-la evita repetir a mesma discussão |
+| **Substituída pelo ADR N** | Outra decisão tomou o lugar. O ADR N diz "substitui o ADR M" |
+| **Obsoleta** | Deixou de valer sem substituta, por exemplo quando a funcionalidade foi removida |
+
+Nem toda mudança pede um ADR novo. Se a decisão continua, mas um detalhe mudou ou uma consequência apareceu na prática, acrescente um **adendo** datado ao fim do ADR. Se a decisão em si mudou, escreva outro e marque o antigo como substituído.
+
+Um índice em `docs/adr/README.md`, com uma linha por decisão e a sua situação, permite ver o histórico de relance. E ADR não é só para tecnologia: decisões de produto e de interface também envelhecem e são questionadas, como "os dados de cada pessoa são privados até ela decidir mostrar" ou "rótulos em palavras em vez de ícones".
 
 Há modelos mais detalhados, como o [**MADR**](https://adr.github.io/madr/), que dá mais espaço às opções e aos critérios de escolha. Para descrever a arquitetura inteira, e não uma decisão, o [**arc42**](https://arc42.org/overview) oferece um roteiro de 12 seções, que inclui contexto, decisões, riscos e requisitos de qualidade. Use as seções que respondem a perguntas de alguém: documento preenchido por obrigação envelhece sem leitor.
 
@@ -463,6 +479,7 @@ Há modelos mais detalhados, como o [**MADR**](https://adr.github.io/madr/), que
 6. Inclua no diagrama de estados uma tarefa cancelada. De quais estados se chega a ela? É possível reativá-la? Escreva os testes que essas respostas sugerem.
 7. Acrescente o formato CSV ao exemplo de exportação, primeiro na versão com `if` e depois na versão com Strategy. Em cada uma, o que precisou mudar? Escreva um teste que valha para todos os formatos.
 8. Acrescente etiquetas às tarefas: uma tarefa pode ter várias, e uma etiqueta serve a várias tarefas. Que tabelas surgem, com quais chaves e restrições?
+9. Suponha que o TaskFlow troque a sessão no servidor por JWT. Escreva o ADR novo e mostre como fica a situação do ADR 1. Que mudança menor caberia em um adendo, em vez de um ADR novo?
 
 ## 📚 Para saber mais
 
