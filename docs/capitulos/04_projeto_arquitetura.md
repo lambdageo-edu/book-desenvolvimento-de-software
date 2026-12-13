@@ -27,7 +27,7 @@ SOLID, padrões de projeto e diagramas de classes pressupõem alguns conceitos:
 * **Herança** ("é um") e **composição** ("tem um"): duas formas de reaproveitar comportamento;
 * **Polimorfismo**: objetos diferentes respondem à mesma mensagem, cada um a seu modo.
 
-Para revisar com calma, o livro [Paradigmas de Programação](https://lambdageo-edu.github.io/book-paradigmas-de-programacao/unidade2/01_classes_objetos/) trata de [classes e objetos](https://lambdageo-edu.github.io/book-paradigmas-de-programacao/unidade2/01_classes_objetos/), [relações e herança](https://lambdageo-edu.github.io/book-paradigmas-de-programacao/unidade2/02_relacoes/), [polimorfismo](https://lambdageo-edu.github.io/book-paradigmas-de-programacao/unidade2/03_polimorfismo/) e [interfaces](https://lambdageo-edu.github.io/book-paradigmas-de-programacao/unidade2/04_classes_abstratas_interfaces/). Os exemplos de lá são em Java: os conceitos são os mesmos, a forma muda. Em Python, por exemplo, o encapsulamento é uma convenção (nomes iniciados por `_`), e não é preciso declarar que uma classe implementa um `Protocol`.
+Para revisar com calma, o capítulo sobre [classes do tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/classes.html) trata de objetos, herança e da forma que esses conceitos tomam na linguagem. Em Python, por exemplo, o encapsulamento é uma convenção (nomes iniciados por `_`), e não é preciso declarar que uma classe implementa um `Protocol`.
 
 ## 📏 SOLID na prática
 
