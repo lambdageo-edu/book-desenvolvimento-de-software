@@ -1,0 +1,1663 @@
+
+
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Livro aberto sobre desenvolvimento de software: processos, requisitos, arquitetura, qualidade, testes, CI&#x2f;CD e evolução.
+">
+      
+      
+        <meta name="author" content="Sergio Souza Costa">
+      
+      
+        <link rel="canonical" href="https://lambdageo-edu.github.io/book-desenvolvimento-de-software/apendices/roteiro_seguranca_lgpd/">
+      
+      
+      
+      
+        <link rel="prev" href="../../capitulos/08_evolucao_manutencao/">
+      
+      
+        <link rel="next" href="../http_api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Roteiro pronto para produção: segurança e LGPD - Desenvolvimento de Software</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lambdageo.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Ir para o conteúdo
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <strong>⚠️ Em revisão pelo autor:</strong> este livro está sendo construído com inteligência artificial e pode conter erros.
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Desenvolvimento de Software" class="md-header__button md-logo" aria-label="Desenvolvimento de Software" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navegação</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Desenvolvimento de Software
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Roteiro pronto para produção: segurança e LGPD
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Alternar para modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Alternar para modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Alternar para modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Alternar para modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Pesquisar</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Pesquisar">
+  <button type="button" class="md-search__button">
+    Pesquisar
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Desenvolvimento de Software" class="md-nav__button md-logo" aria-label="Desenvolvimento de Software" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Desenvolvimento de Software
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://lambdageo.github.io/ebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ⇦ Coleção LambdaGeo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Apresentação
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parte I: Fundamentos
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Parte I: Fundamentos
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/01_introducao_engenharia_software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cap 1: Introdução ao Desenvolvimento de Software
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/02_processos_desenvolvimento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cap 2: Processos: do Cascata ao Ágil e DevOps
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parte II: Requisitos e projeto
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Parte II: Requisitos e projeto
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/03_especificacao_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cap 3: Especificação de Requisitos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/04_projeto_arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cap 4: Projeto e Arquitetura de Software
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parte III: Construção
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Parte III: Construção
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/05_implementacao_qualidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cap 5: Implementação e Qualidade de Código
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/06_testes_validacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cap 6: Testes e Validação
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parte IV: Entrega e evolução
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Parte IV: Entrega e evolução
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/07_integracao_entrega_continua/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cap 7: Integração e Entrega Contínua (CI/CD)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/08_evolucao_manutencao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cap 8: Evolução, Manutenção e Débito Técnico
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Apêndices
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Apêndices
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Roteiro pronto para produção: segurança e LGPD
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Roteiro pronto para produção: segurança e LGPD
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#como-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Como usar
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-por-etapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✅ Checklist por etapa
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ Checklist por etapa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-concepcao-e-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Concepção e requisitos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Design
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Desenvolvimento
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-testes-e-revisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Testes e revisão
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Deploy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-operacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Operação
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#porta-de-saida" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚪 Porta de saída
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modelo-de-inventario-de-dados-pessoais" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📋 Modelo de inventário de dados pessoais
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lgpd-em-uma-pagina" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⚖️ LGPD em uma página
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚖️ LGPD em uma página">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#incidentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Incidentes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quando-fazer-um-ripd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quando fazer um RIPD
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-combinar-com-a-area-de-ti" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏛️ O que combinar com a área de TI
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Atividades
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-saber-mais" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📚 Para saber mais
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP e APIs em poucas linhas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git_conteineres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Git e contêineres na prática
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ia_benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  O que os benchmarks dizem sobre IA
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#como-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Como usar
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-por-etapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✅ Checklist por etapa
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ Checklist por etapa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-concepcao-e-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Concepção e requisitos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Design
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Desenvolvimento
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-testes-e-revisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Testes e revisão
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Deploy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-operacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Operação
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#porta-de-saida" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚪 Porta de saída
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modelo-de-inventario-de-dados-pessoais" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📋 Modelo de inventário de dados pessoais
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lgpd-em-uma-pagina" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⚖️ LGPD em uma página
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚖️ LGPD em uma página">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#incidentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Incidentes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quando-fazer-um-ripd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quando fazer um RIPD
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-combinar-com-a-area-de-ti" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏛️ O que combinar com a área de TI
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Atividades
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-saber-mais" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📚 Para saber mais
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="apendice-roteiro-pronto-para-producao-seguranca-e-lgpd">Apêndice: roteiro pronto para produção (segurança e LGPD)<a class="headerlink" href="#apendice-roteiro-pronto-para-producao-seguranca-e-lgpd" title="Permanent link">&para;</a></h1>
+<p>Os capítulos explicam cada prática de segurança no momento em que ela aparece no ciclo de vida (<a href="../../capitulos/02_processos_desenvolvimento/#ciclo-de-vida-e-devsecops">Capítulo 2</a>). Este apêndice junta tudo numa lista de conferência para usar num projeto real: cada entrega passa pelo checklist, e o sistema só vai ao ar publicamente depois de passar pela <a href="#porta-de-saida">porta de saída</a>. Cada item diz, em uma linha, por que importa, e aponta para a seção do livro que o explica.</p>
+<h2 id="como-usar">🧭 Como usar<a class="headerlink" href="#como-usar" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Quem marca:</strong> a equipe do projeto, a cada entrega, com um link de evidência por item (<em>commit</em>, <em>issue</em>, print ou documento).</li>
+<li><strong>Quem confere:</strong> quem orienta ou revisa o projeto. Item não marcado vira tarefa da entrega seguinte.</li>
+<li><strong>Onde guardar:</strong> copie este roteiro para o repositório (por exemplo, <code>docs/seguranca-lgpd.md</code>) e o inventário de dados para <code>docs/inventario-dados.md</code>, e atualize-os no mesmo <em>pull request</em> que muda o comportamento (<a href="../../capitulos/08_evolucao_manutencao/#documentacao-de-software">Capítulo 8</a>).</li>
+<li><strong>Régua técnica:</strong> o OWASP Top 10:2025 para os riscos (<a href="../../capitulos/05_implementacao_qualidade/#codigo-seguro">Capítulo 5</a>) e o nível 1 do OWASP ASVS para a revisão (<a href="../../capitulos/03_especificacao_requisitos/#requisitos-de-seguranca">Capítulo 3</a>). Os códigos A01 a A10 nos itens apontam para o Top 10.</li>
+<li><strong>Régua legal:</strong> a LGPD pede segurança "desde a concepção do produto ou serviço até a sua execução" (art. 46, § 2º). Por isso o checklist começa antes do código.</li>
+</ul>
+<h2 id="checklist-por-etapa">✅ Checklist por etapa<a class="headerlink" href="#checklist-por-etapa" title="Permanent link">&para;</a></h2>
+<p>São seis etapas. A maior parte do trabalho fica nas duas primeiras, onde mudar é barato.</p>
+<h3 id="1-concepcao-e-requisitos">1. Concepção e requisitos<a class="headerlink" href="#1-concepcao-e-requisitos" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Inventário de dados pessoais preenchido</strong> (<a href="#modelo-de-inventario-de-dados-pessoais">modelo</a>). Sem saber o que o sistema coleta, não dá para proteger nem justificar.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Cada dado tem uma finalidade escrita e é necessário a ela.</strong> Dado que não se coleta não vaza (<a href="../../capitulos/03_especificacao_requisitos/#requisitos-de-seguranca">Capítulo 3</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Base legal escolhida para cada finalidade</strong> (<a href="#lgpd-em-uma-pagina">LGPD em uma página</a>). Num órgão público, o consentimento é exceção.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Verificado se há dados sensíveis, de crianças, adolescentes ou idosos, ou em larga escala.</strong> Esses casos elevam o risco e costumam pedir RIPD.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Decidido se o projeto precisa de RIPD</strong> (<a href="#quando-fazer-um-ripd">critérios</a>). Feito no começo, evita redesenhar o sistema no fim.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Definido se o projeto é institucional ou pessoal.</strong> Isso decide quem é o controlador, quem responde como encarregado e onde o sistema pode ficar. Projeto pessoal que vira institucional refaz este passo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Unidade responsável e local de hospedagem definidos.</strong> Num projeto institucional, a instituição é a controladora, e a hospedagem precisa ser combinada com a área de TI cedo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Se a pesquisa envolve pessoas, verificado se precisa de aprovação de um comitê de ética.</strong> O parecer pode limitar o que o sistema coleta (<a href="../../capitulos/06_testes_validacao/#analisar">Capítulo 6</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Requisitos de segurança escritos como <em>issues</em>, de forma verificável, incluindo histórias de abuso.</strong> Requisito fora do <em>backlog</em> não é implementado (<a href="../../capitulos/03_especificacao_requisitos/#historias-de-abuso">Capítulo 3</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Decidido quem pode criar uma conta.</strong> Com cadastro aberto, "só usuários autenticados" quer dizer "qualquer pessoa" (<a href="../../capitulos/03_especificacao_requisitos/#quem-pode-criar-uma-conta">Capítulo 3</a>).</li>
+</ul>
+<h3 id="2-design">2. Design<a class="headerlink" href="#2-design" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Perfis e permissões desenhados, negando acesso por padrão.</strong> Controle de acesso quebrado é o risco A01 (<a href="../../capitulos/04_projeto_arquitetura/#seguranca-desde-o-projeto">Capítulo 4</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Modelagem de ameaças feita e guardada no repositório</strong>, com o que ficou em aberto. Falha de projeto não se corrige com código (A06) (<a href="../../capitulos/04_projeto_arquitetura/#modelagem-de-ameacas">Capítulo 4</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Privacidade por padrão:</strong> conteúdo novo nasce privado, campos opcionais desligados, dados pseudonimizados ou anonimizados no que vai para análise ou publicação (<a href="../../capitulos/03_especificacao_requisitos/#privacidade-por-padrao">Capítulo 3</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Autenticação de uma biblioteca madura, do <em>framework</em> ou de um provedor de identidade (como o login institucional).</strong> O TaskFlow escreve a sua para ensinar; num sistema real, login caseiro é fonte frequente de falha (A07) (<a href="../../capitulos/05_implementacao_qualidade/#senhas-e-sessoes">Capítulo 5</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Idade mínima definida e checada no cadastro.</strong> Se o sistema não é para menores, o cadastro pede a confirmação de idade. Se é, dados de crianças pedem consentimento específico de um dos pais (art. 14).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prazo de retenção de cada dado definido</strong> (quando apagar ou anonimizar). A LGPD prevê o fim do tratamento quando a finalidade se cumpre (arts. 15 e 16).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Plano de <em>logs</em>:</strong> quem fez o quê e quando, sem dados pessoais em texto aberto (A09) (<a href="../../capitulos/08_evolucao_manutencao/#registrar-e-monitorar-para-a-seguranca">Capítulo 8</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Plataformas externas</strong> (coleta de campo, formulários, nuvem): conferido onde guardam os dados e se o projeto está privado. A plataforma também trata os dados e entra no inventário.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Exportar e apagar os dados de uma pessoa é possível.</strong> Sem isso o sistema não atende os direitos do titular (art. 18).</li>
+</ul>
+<h3 id="3-desenvolvimento">3. Desenvolvimento<a class="headerlink" href="#3-desenvolvimento" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Segredos fora do código</strong>: <code>.env</code> no <code>.gitignore</code> e no <code>.dockerignore</code>, nenhuma senha, <em>token</em> ou chave no repositório (<a href="../../capitulos/05_implementacao_qualidade/#segredos-fora-do-codigo">Capítulo 5</a>). Se vazar, siga o <a href="../git_conteineres/#commitei-um-segredo-e-agora">apêndice de Git</a>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Varredura de segredos ativa</strong> (Gitleaks ou o <em>secret scanning</em> do GitHub), no histórico inteiro (<a href="../../capitulos/07_integracao_entrega_continua/#seguranca-no-pipeline">Capítulo 7</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Dependências fixadas e monitoradas</strong> (Dependabot, <code>pip-audit</code>, <code>npm audit</code>). A cadeia de suprimentos é o risco A03 (<a href="../../capitulos/08_evolucao_manutencao/#dependencias-e-vulnerabilidades">Capítulo 8</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Banco acessado só por ORM ou consultas parametrizadas</strong> (A05) (<a href="../../capitulos/05_implementacao_qualidade/#separar-comando-de-dado">Capítulo 5</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Toda entrada validada no servidor.</strong> O cliente pode ser contornado (<a href="../../capitulos/05_implementacao_qualidade/#validar-a-entrada-na-fronteira">Capítulo 5</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Autorização conferida no servidor em cada rota e em cada objeto.</strong> Esconder um botão não impede a chamada direta à API (A01) (<a href="../../capitulos/04_projeto_arquitetura/#modelagem-de-ameacas">Capítulo 4</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Senhas com um <em>hash</em> próprio para senhas</strong> (Argon2id ou o do <em>framework</em>), nunca reversível (A04) (<a href="../../capitulos/05_implementacao_qualidade/#senhas-e-sessoes">Capítulo 5</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Limite de tentativas de <em>login</em> e de requisições</strong> (<a href="../../capitulos/05_implementacao_qualidade/#limite-de-tentativas">Capítulo 5</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Erros tratados sem mostrar detalhes ao usuário, com o modo de depuração desligado em produção</strong> (A10, A02) (<a href="../../capitulos/05_implementacao_qualidade/#tratamento-de-erros">Capítulo 5</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Painéis de dados com acesso protegido e sem planilhas com dados pessoais na pasta do sistema.</strong> Painel aberto mostra os dados a qualquer um com o link.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong><em>Logs</em> sem CPF, e-mail, senha, <em>token</em> ou conteúdo de formulário</strong> (<a href="../../capitulos/08_evolucao_manutencao/#registrar-e-monitorar-para-a-seguranca">Capítulo 8</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Nenhum dado pessoal real ou segredo colado em ferramentas de IA; código gerado revisado como qualquer outro</strong> (<a href="../../capitulos/05_implementacao_qualidade/#o-que-nao-entregar-a-ferramenta">Capítulo 5</a>).</li>
+</ul>
+<h3 id="4-testes-e-revisao">4. Testes e revisão<a class="headerlink" href="#4-testes-e-revisao" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Teste automatizado de autorização:</strong> a pessoa A não lê nem altera dados da pessoa B, nem por outro caminho (<a href="../../capitulos/06_testes_validacao/#testes-com-banco-e-permissoes-o-taskflow">Capítulo 6</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Cada história de abuso virou teste</strong> (<a href="../../capitulos/06_testes_validacao/#da-historia-de-abuso-ao-teste">Capítulo 6</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Análise estática e de dependências rodando no <em>pipeline</em></strong> (Bandit, <code>pip-audit</code>, Trivy) (<a href="../../capitulos/07_integracao_entrega_continua/#seguranca-no-pipeline">Capítulo 7</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Revisão de segurança no <em>pull request</em>, usando o ASVS nível 1 como lista</strong> (<a href="../../capitulos/05_implementacao_qualidade/#revisao-de-codigo-code-review">Capítulo 5</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Varredura dinâmica (ZAP) num ambiente de teste, nunca em produção</strong> (<a href="../../capitulos/07_integracao_entrega_continua/#testar-a-aplicacao-em-execucao-dast-e-teste-de-invasao">Capítulo 7</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Dados de teste fictícios</strong>, nunca cópia da base real. A exceção é ensaiar uma migração, num ambiente com a mesma proteção da produção, apagando a cópia depois (<a href="../../capitulos/08_evolucao_manutencao/#migracoes-de-dados">Capítulo 8</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Verificação de implantação do <em>framework</em>, se houver</strong> (no Django, <code>python manage.py check --deploy</code> sem alertas).</li>
+</ul>
+<h3 id="5-deploy">5. Deploy<a class="headerlink" href="#5-deploy" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Hospedagem combinada por escrito</strong>, incluindo quem administra o servidor, o domínio e o <em>backup</em> (<a href="#o-que-combinar-com-a-area-de-ti">o que combinar</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>HTTPS com certificado válido, HTTP redirecionando e HSTS ligado</strong> (A04) (<a href="../../capitulos/07_integracao_entrega_continua/#do-conteiner-ao-servidor">Capítulo 7</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Só as portas necessárias abertas; banco e painel de administração fora da internet aberta</strong> (VPN, Tailscale ou restrição de IP) (A02).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>A proteção está ligada na configuração que de fato é implantada:</strong> pedidos além do limite são recusados, a porta da API não responde de fora (<a href="../../capitulos/07_integracao_entrega_continua/#a-protecao-esta-ligada">Capítulo 7</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Cadastro fechado enquanto o sistema roda em rede restrita</strong>, com contas criadas à mão até a porta de saída.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Senhas padrão trocadas e usuário do banco com privilégio mínimo.</strong></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Contêiner ou servidor atualizado, com a aplicação rodando sem <em>root</em></strong> (<a href="../../capitulos/07_integracao_entrega_continua/#empacotando-em-um-conteiner-dockerfile">Capítulo 7</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Segredos de produção diferentes dos de desenvolvimento</strong>, inclusive chave da aplicação, <em>tokens</em> de API e chaves de notificação (como as VAPID).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Aviso de privacidade no sistema:</strong> quais dados, para quê, base legal, retenção e contato do encarregado (arts. 6º e 9º).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Cópia de segurança configurada e uma restauração testada antes de abrir</strong> (<a href="../../capitulos/08_evolucao_manutencao/#copias-de-seguranca-e-restauracao">Capítulo 8</a>).</li>
+</ul>
+<h3 id="6-operacao">6. Operação<a class="headerlink" href="#6-operacao" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Responsável pela manutenção nomeado para depois que a equipe sair.</strong> Sistema sem dono para de receber atualização.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Atualizações de segurança com rotina fixa e alertas tratados</strong> (<a href="../../capitulos/08_evolucao_manutencao/#quando-uma-vulnerabilidade-aparece">Capítulo 8</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Canal para relatar falhas</strong> (<code>SECURITY.md</code>) (<a href="../../capitulos/08_evolucao_manutencao/#documentacao-de-software">Capítulo 8</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Monitoramento de disponibilidade, erros e falhas de <em>login</em>, com alguém avisado</strong> (<a href="../../capitulos/08_evolucao_manutencao/#registrar-e-monitorar-para-a-seguranca">Capítulo 8</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Plano de incidente de uma página</strong>, com os contatos de quem decide, da equipe de resposta a incidentes da instituição e do encarregado (<a href="../../capitulos/08_evolucao_manutencao/#resposta-a-incidentes">Capítulo 8</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Pedidos de titulares (acesso, correção, exclusão) encaminhados ao encarregado e atendidos no sistema</strong> (art. 18).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Revisão anual:</strong> inventário atualizado, acessos de quem saiu removidos, dados vencidos apagados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Encerramento planejado:</strong> ao fim do projeto, dados apagados ou anonimizados e servidor desligado (<a href="../../capitulos/08_evolucao_manutencao/#remover-funcionalidades">Capítulo 8</a>).</li>
+</ul>
+<h2 id="porta-de-saida">🚪 Porta de saída<a class="headerlink" href="#porta-de-saida" title="Permanent link">&para;</a></h2>
+<p>Se qualquer resposta for não, o sistema não vai ao ar publicamente. Ele pode rodar numa rede restrita (Tailscale ou VPN) e com dados fictícios até tudo virar sim.</p>
+<ol>
+<li>O inventário de dados está preenchido e revisado, e nenhum dado está sem finalidade.</li>
+<li>A base legal está registrada, e o RIPD foi feito se os critérios pedem.</li>
+<li>O controlador está definido. Se for a instituição, a hospedagem foi acordada com a área de TI e a unidade responsável está ciente.</li>
+<li>A varredura de segredos está limpa e o modo de depuração está desligado.</li>
+<li>O HTTPS está ativo, e o banco e o painel de administração não estão abertos à internet.</li>
+<li>O teste de autorização passa: uma pessoa não vê nem altera dados de outra.</li>
+<li>Não há dependência com vulnerabilidade alta ou crítica conhecida.</li>
+<li>A cópia de segurança existe e uma restauração foi testada.</li>
+<li>O aviso de privacidade está no ar com o contato do encarregado.</li>
+<li>Há um responsável pela operação e um plano de incidente com os contatos certos.</li>
+</ol>
+<h2 id="modelo-de-inventario-de-dados-pessoais">📋 Modelo de inventário de dados pessoais<a class="headerlink" href="#modelo-de-inventario-de-dados-pessoais" title="Permanent link">&para;</a></h2>
+<p>Uma linha por dado pessoal que o sistema coleta, gera ou recebe. As três primeiras linhas são exemplos de um sistema de coleta de campo; apague-as ao preencher.</p>
+<p><strong>Cabeçalho:</strong> nome do sistema · unidade responsável · responsável técnico · orientador ou revisor · data da última revisão.</p>
+<table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Tipo</th>
+<th>Finalidade</th>
+<th>Base legal</th>
+<th>Onde fica</th>
+<th>Quem acessa</th>
+<th>Retenção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exemplo: nome e e-mail de quem coleta</td>
+<td>Comum</td>
+<td><em>Login</em> e autoria de cada registro</td>
+<td>Estudo por órgão de pesquisa (art. 7º, IV)</td>
+<td>Banco do sistema</td>
+<td>Coordenação e administrador</td>
+<td>Enquanto durar o projeto; depois apagado</td>
+</tr>
+<tr>
+<td>Exemplo: localização GPS de cada registro</td>
+<td>Comum, mas revela a rotina de quem coleta</td>
+<td>Análise espacial</td>
+<td>Estudo por órgão de pesquisa (art. 7º, IV)</td>
+<td>Plataforma de coleta e banco do sistema</td>
+<td>Equipe do projeto</td>
+<td>Publicada só agregada ou sem vínculo com quem coletou</td>
+</tr>
+<tr>
+<td>Exemplo: foto do local</td>
+<td>Pode conter rostos de terceiros</td>
+<td>Evidência da coleta</td>
+<td>Estudo por órgão de pesquisa (art. 7º, IV)</td>
+<td>Armazenamento de arquivos do servidor</td>
+<td>Equipe do projeto</td>
+<td>Rostos borrados antes de qualquer publicação</td>
+</tr>
+</tbody>
+</table>
+<p>Como preencher cada coluna:</p>
+<ul>
+<li><strong>Tipo:</strong> comum, sensível (saúde, origem racial, religião, biometria e os demais do art. 5º, II) ou de criança, adolescente ou idoso. Os dois últimos pedem cuidado extra e podem exigir RIPD.</li>
+<li><strong>Finalidade:</strong> para que o dado serve, numa frase. Se não houver resposta, o dado sai do sistema.</li>
+<li><strong>Base legal:</strong> a hipótese do art. 7º (ou do art. 11, para dados sensíveis). Na dúvida, consulte o encarregado.</li>
+<li><strong>Onde fica:</strong> banco, arquivos, planilha, plataforma externa ou serviço de nuvem. Serviço externo entra também na lista de compartilhamento.</li>
+<li><strong>Quem acessa:</strong> perfis do sistema e pessoas da equipe, nunca "todos".</li>
+<li><strong>Retenção:</strong> prazo ou evento que encerra o uso, e o que acontece depois (apagar ou anonimizar).</li>
+</ul>
+<p>Abaixo da tabela, registre também com quem os dados são compartilhados e por quê, se algum dado sai do Brasil (um serviço de nuvem no exterior, por exemplo) e se os critérios de RIPD foram atingidos, com o lugar do relatório.</p>
+<h2 id="lgpd-em-uma-pagina">⚖️ LGPD em uma página<a class="headerlink" href="#lgpd-em-uma-pagina" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Quem é quem:</strong> titular é a pessoa a quem o dado se refere. Controlador é quem decide sobre o tratamento: num projeto institucional, a instituição. Professores, servidores e alunos agem sob a direção dela e, segundo a ANPD, não são controladores nem operadores. Operador é quem trata dados por conta do controlador, como um serviço contratado.</li>
+<li><strong>Encarregado:</strong> o canal entre o controlador, os titulares e a ANPD. Seu nome e contato devem estar publicados e atualizados (Resolução CD/ANPD nº 18/2024).</li>
+<li><strong>Princípios que mais pesam no código</strong> (art. 6º): finalidade, necessidade (coletar o mínimo), transparência, segurança, prevenção e responsabilização.</li>
+<li><strong>Bases legais usuais numa universidade pública</strong> (art. 7º): execução de políticas públicas (III), cumprimento de obrigação legal (II) e estudos por órgão de pesquisa (IV), com anonimização sempre que possível. Para dados sensíveis, o equivalente de pesquisa está no art. 11, II, c.</li>
+<li><strong>Consentimento no setor público:</strong> só quando a pessoa pode recusar de verdade, sem perder um serviço ou direito. O legítimo interesse deve ser evitado (Guia da ANPD para o Poder Público, v2.0).</li>
+<li><strong>Pesquisa:</strong> para estudos em saúde pública, o art. 13 pede ambiente controlado e seguro, anonimização ou pseudonimização quando possível, nenhuma transferência a terceiros e resultados que não revelem dados pessoais. É uma boa régua para qualquer pesquisa com dados de pessoas.</li>
+<li><strong>Direitos do titular</strong> (art. 18): confirmar se há tratamento, acessar, corrigir, anonimizar, bloquear ou eliminar dados desnecessários, portabilidade, saber com quem foram compartilhados e revogar o consentimento. O sistema precisa permitir que a equipe atenda esses pedidos.</li>
+<li><strong>Segurança</strong> (art. 46): medidas técnicas e administrativas, da concepção à execução do sistema.</li>
+</ul>
+<h3 id="incidentes">Incidentes<a class="headerlink" href="#incidentes" title="Permanent link">&para;</a></h3>
+<p>O roteiro de resposta está no <a href="../../capitulos/08_evolucao_manutencao/#resposta-a-incidentes">Capítulo 8</a>. Do lado legal:</p>
+<ul>
+<li>o controlador comunica a ANPD e os titulares em <strong>três dias úteis</strong> quando o incidente pode trazer risco ou dano relevante (Resolução CD/ANPD nº 15/2024, arts. 6º e 9º);</li>
+<li>o risco é relevante quando o incidente pode afetar significativamente os titulares e envolve dados sensíveis, de crianças, adolescentes ou idosos, financeiros, de autenticação, protegidos por sigilo ou em larga escala (art. 5º);</li>
+<li>todo incidente fica registrado por <strong>pelo menos cinco anos</strong>, inclusive os que não foram comunicados (art. 10);</li>
+<li>quem comunica é o controlador. O papel da equipe é avisar quem decide, a equipe de resposta a incidentes e o encarregado assim que souber, porque o prazo corre a partir do conhecimento.</li>
+</ul>
+<h3 id="quando-fazer-um-ripd">Quando fazer um RIPD<a class="headerlink" href="#quando-fazer-um-ripd" title="Permanent link">&para;</a></h3>
+<p>O Relatório de Impacto à Proteção de Dados Pessoais descreve os riscos do tratamento e as salvaguardas. O guia da SGD/MGI (julho de 2026), apoiado na Resolução CD/ANPD nº 2/2022, usa esta regra:</p>
+<ul>
+<li><strong>obrigatório</strong> quando há ao mesmo tempo um critério geral (larga escala, ou efeito significativo sobre direitos dos titulares) e um específico (tecnologia emergente, vigilância de área acessível ao público, decisão só automatizada ou criação de perfis, dados sensíveis ou de crianças, adolescentes ou idosos);</li>
+<li><strong>recomendado</strong> quando há dois ou mais critérios específicos, mesmo sem um geral;</li>
+<li><strong>feito no início do planejamento</strong>, para as salvaguardas estarem prontas antes do <em>deploy</em>.</li>
+</ul>
+<p>Um sistema de câmeras com visão computacional que monitora pessoas num local de trabalho junta tecnologia emergente e vigilância, e merece um RIPD já na concepção.</p>
+<h2 id="o-que-combinar-com-a-area-de-ti">🏛️ O que combinar com a área de TI<a class="headerlink" href="#o-que-combinar-com-a-area-de-ti" title="Permanent link">&para;</a></h2>
+<p>Num projeto institucional, os dados pertencem à instituição, e as normas internas costumam centralizar os serviços de TI e o <em>backup</em> numa unidade própria. Antes do <em>deploy</em>, combine por escrito com essa área:</p>
+<ul>
+<li>onde o sistema roda (servidor da instituição, máquina virtual ou nuvem) e quem administra o sistema operacional e as atualizações;</li>
+<li>domínio e certificado HTTPS;</li>
+<li>plano de <em>backup</em> formal, com retenção e teste de restauração;</li>
+<li>quem da equipe acessa o servidor e até quando (bolsistas saem);</li>
+<li>o contato da equipe de resposta a incidentes;</li>
+<li>quem é o encarregado e qual é o canal para pedidos de titulares;</li>
+<li>se um servidor próprio do grupo ou uma nuvem externa é aceito, e em que condições.</li>
+</ul>
+<p>Procure também as normas da sua instituição sobre segurança da informação, governança de TI, <em>backup</em> e proteção de dados: elas podem pedir passos além deste roteiro.</p>
+<h2 id="atividades">🎯 Atividades<a class="headerlink" href="#atividades" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Preencha o inventário de dados de um projeto seu. Que dado ficou sem finalidade, e o que acontece se ele sair?</li>
+<li>Passe um projeto seu pela porta de saída. Para cada "não", escreva a <em>issue</em> que o transforma em "sim".</li>
+<li>Com os critérios do RIPD, decida se um aplicativo de frequência por reconhecimento facial numa sala de aula precisa de relatório, e por quê.</li>
+</ol>
+<h2 id="para-saber-mais">📚 Para saber mais<a class="headerlink" href="#para-saber-mais" title="Permanent link">&para;</a></h2>
+<p>Páginas consultadas em dezembro de 2026.</p>
+<ul>
+<li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei 13.709/2018 (LGPD)</a></li>
+<li>ANPD, <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis">comunicação de incidente de segurança</a> (Resolução CD/ANPD nº 15/2024)</li>
+<li>ANPD, <a href="https://privacidade.unicamp.br/arquivo/uploads/guia-poder-publico-anpd-versao-final/">Guia Orientativo sobre tratamento de dados pelo Poder Público, v2.0</a></li>
+<li>SGD/MGI, <a href="https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/ppsi-2.0/arquivos/guia-para-elaboracao-de-ripds-v0-1-31072026.pdf">Guia para elaboração de RIPD</a> (julho de 2026)</li>
+<li><a href="https://owasp.org/Top10/2025/0x00_2025-Introduction/">OWASP Top 10:2025</a> e <a href="https://owasp.org/ASVS/">OWASP ASVS</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © Sergio Souza Costa · Texto: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a> · Código: <a href="https://github.com/lambdageo-edu/book-desenvolvimento-de-software/blob/main/LICENSE-CODIGO">MIT</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.tracking","navigation.sections","navigation.expand","navigation.top","search.highlight","search.share","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","toc.follow"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado para área de transferência","clipboard.copy":"Copiar para área de transferência","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Mais 1 nesta página","search.result.more.other":"Mais # nesta página","search.result.none":"Nenhum resultado encontrado","search.result.one":"1 resultado encontrado","search.result.other":"# resultados encontrados","search.result.placeholder":"Digite para iniciar a busca","search.result.term.missing":"Ausente","select.version":"Selecione a versão"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>

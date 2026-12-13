@@ -23,7 +23,7 @@
         <link rel="prev" href="../07_integracao_entrega_continua/">
       
       
-        <link rel="next" href="../../apendices/http_api/">
+        <link rel="next" href="../../apendices/roteiro_seguranca_lgpd/">
       
       
         
@@ -1070,6 +1070,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../apendices/roteiro_seguranca_lgpd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Roteiro pronto para produção: segurança e LGPD
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../apendices/http_api/" class="md-nav__link">
         
   
@@ -1629,7 +1656,7 @@
 <p>Durante o incidente, anote horários e ações: a memória falha, e o registro será necessário depois. Evite apagar a máquina ou os <em>logs</em> antes de entender o que houve. O <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61</a> (revisão 3, 2025) trata a resposta a incidentes como parte da gestão de riscos, e não como um evento isolado.</p>
 <div class="admonition warning">
 <p class="admonition-title">Dados pessoais trazem obrigação legal</p>
-<p>Pela LGPD, um incidente com dados pessoais que possa causar risco ou dano relevante aos titulares deve ser comunicado à ANPD e a eles. O <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis">regulamento da ANPD</a> (Resolução CD/ANPD nº 15/2024) fixa, em regra, três dias úteis. Envolva quem responde pela proteção de dados desde o início.</p>
+<p>Pela LGPD, um incidente com dados pessoais que possa causar risco ou dano relevante aos titulares deve ser comunicado à ANPD e a eles. O <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis">regulamento da ANPD</a> (Resolução CD/ANPD nº 15/2024) fixa, em regra, três dias úteis. Envolva quem responde pela proteção de dados desde o início. O <a href="../../apendices/roteiro_seguranca_lgpd/#incidentes">apêndice</a> resume quando o risco é relevante e o que precisa ficar registrado.</p>
 </div>
 <h2 id="evoluindo-o-banco-de-dados">🗃️ Evoluindo o banco de dados<a class="headerlink" href="#evoluindo-o-banco-de-dados" title="Permanent link">&para;</a></h2>
 <p>Código antigo se substitui; dados antigos precisam continuar valendo. O <a href="https://github.com/lambdageo-edu/taskflow">TaskFlow</a> cria as tabelas na inicialização com <a href="https://www.sqlite.org/lang_createtable.html"><code>CREATE TABLE IF NOT EXISTS</code></a>. Isso funciona em um banco vazio, mas, se uma versão nova acrescentar uma coluna ao comando, um banco que já tem a tabela <strong>não muda</strong>, e a aplicação falha quando tentar usar a coluna.</p>
@@ -1663,7 +1690,7 @@
 <li><strong>Texto escrito à mão varia.</strong> Haverá <code>Urgente -</code>, <code>URGENTE!</code> e <code>[urgente]</code>. Procure as variações no banco real antes de escrever a regra e decida o que fazer com as que não casam: em geral, deixar como estão e listá-las.</li>
 <li><strong>Conte antes e depois.</strong> Quantas linhas deveriam mudar e quantas mudaram. Uma diferença inesperada é sinal para parar.</li>
 <li><strong>Pense na volta.</strong> Remover o prefixo apaga informação; se a migração precisar ser desfeita, será possível reconstruí-la? Quando não for, a cópia de segurança é a única volta.</li>
-<li><strong>Teste sobre uma cópia do banco real</strong>, e não só sobre dados inventados.</li>
+<li><strong>Teste sobre uma cópia do banco real</strong>, e não só sobre dados inventados. A cópia tem os dados pessoais da produção: use-a num ambiente com a mesma proteção, nunca na máquina de quem desenvolve nem em ferramentas de IA, e apague-a ao terminar.</li>
 <li><strong>Cuidado com versões convivendo.</strong> Se a versão antiga e a nova rodam ao mesmo tempo (durante um deploy gradual, por exemplo), mude em duas etapas: primeiro <strong>expanda</strong> (acrescente o campo novo, mantenha o antigo funcionando), depois de todos migrarem, <strong>contraia</strong> (remova o antigo).</li>
 </ul>
 <h2 id="copias-de-seguranca-e-restauracao">💾 Cópias de segurança e restauração<a class="headerlink" href="#copias-de-seguranca-e-restauracao" title="Permanent link">&para;</a></h2>
