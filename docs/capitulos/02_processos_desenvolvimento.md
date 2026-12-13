@@ -227,6 +227,8 @@ O NIST observa que poucos modelos de ciclo de vida tratam a segurança em detalh
 
 Rodar um verificador no pipeline não basta para fazer DevSecOps: alguém precisa ler o alerta, decidir e corrigir, e essa responsabilidade é do time inteiro.
 
+Para conferir um projeto real antes de publicá-lo, o [roteiro pronto para produção](../apendices/roteiro_seguranca_lgpd.md) junta essas práticas numa lista por etapa, com as obrigações da LGPD e uma porta de saída.
+
 ## 📊 Escolhendo um processo
 
 Não existe processo universalmente superior — a escolha depende de fatores como:

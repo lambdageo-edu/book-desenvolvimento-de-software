@@ -30,7 +30,7 @@ Código legível e seguro, tratamento de erros, concorrência, depuração, revi
 Pipelines de integração e entrega contínuas, contêineres, testes de segurança, versionamento, implantação com HTTPS e a vida do software em produção: manutenção, dependências, resposta a incidentes, débito técnico, sistemas legados, cópias de segurança e observabilidade.
 
 ### 🧰 Apêndices
-O vocabulário de [HTTP e APIs](apendices/http_api.md) e os comandos de [Git e contêineres](apendices/git_conteineres.md) usados ao longo do livro.
+Um [roteiro pronto para produção](apendices/roteiro_seguranca_lgpd.md), que junta as práticas de segurança e as obrigações da LGPD numa lista de conferência, o vocabulário de [HTTP e APIs](apendices/http_api.md) e os comandos de [Git e contêineres](apendices/git_conteineres.md) usados ao longo do livro.
 
 ---
 
