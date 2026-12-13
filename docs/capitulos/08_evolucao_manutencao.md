@@ -171,7 +171,7 @@ Uma vulnerabilidade é uma porta que pode ser aberta. Um **incidente** é quando
 Durante o incidente, anote horários e ações: a memória falha, e o registro será necessário depois. Evite apagar a máquina ou os *logs* antes de entender o que houve. O [NIST SP 800-61](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (revisão 3, 2025) trata a resposta a incidentes como parte da gestão de riscos, e não como um evento isolado.
 
 !!! warning "Dados pessoais trazem obrigação legal"
-    Pela LGPD, um incidente com dados pessoais que possa causar risco ou dano relevante aos titulares deve ser comunicado à ANPD e a eles. O [regulamento da ANPD](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis) (Resolução CD/ANPD nº 15/2024) fixa, em regra, três dias úteis. Envolva quem responde pela proteção de dados desde o início.
+    Pela LGPD, um incidente com dados pessoais que possa causar risco ou dano relevante aos titulares deve ser comunicado à ANPD e a eles. O [regulamento da ANPD](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis) (Resolução CD/ANPD nº 15/2024) fixa, em regra, três dias úteis. Envolva quem responde pela proteção de dados desde o início. O [apêndice](../apendices/roteiro_seguranca_lgpd.md#incidentes) resume quando o risco é relevante e o que precisa ficar registrado.
 
 ## 🗃️ Evoluindo o banco de dados
 
@@ -215,7 +215,7 @@ Migrar dados pede cuidados que a migração de esquema não pede:
 * **Texto escrito à mão varia.** Haverá `Urgente -`, `URGENTE!` e `[urgente]`. Procure as variações no banco real antes de escrever a regra e decida o que fazer com as que não casam: em geral, deixar como estão e listá-las.
 * **Conte antes e depois.** Quantas linhas deveriam mudar e quantas mudaram. Uma diferença inesperada é sinal para parar.
 * **Pense na volta.** Remover o prefixo apaga informação; se a migração precisar ser desfeita, será possível reconstruí-la? Quando não for, a cópia de segurança é a única volta.
-* **Teste sobre uma cópia do banco real**, e não só sobre dados inventados.
+* **Teste sobre uma cópia do banco real**, e não só sobre dados inventados. A cópia tem os dados pessoais da produção: use-a num ambiente com a mesma proteção, nunca na máquina de quem desenvolve nem em ferramentas de IA, e apague-a ao terminar.
 * **Cuidado com versões convivendo.** Se a versão antiga e a nova rodam ao mesmo tempo (durante um deploy gradual, por exemplo), mude em duas etapas: primeiro **expanda** (acrescente o campo novo, mantenha o antigo funcionando), depois de todos migrarem, **contraia** (remova o antigo).
 
 

@@ -453,7 +453,7 @@ O TaskFlow não tem tela, mas tem usuários: quem programa contra ele. Os mesmos
 Três fontes ajudam a descobrir esses requisitos:
 
 * **O próprio domínio**: quem pode ver e alterar cada informação? O que acontece se a pessoa errada fizer isso?
-* **A lei**: a LGPD (Lei 13.709/2018) exige que as medidas de segurança para dados pessoais sejam observadas desde a concepção do produto (art. 46, § 2º) e que o tratamento se limite aos dados necessários à finalidade (princípio da necessidade, art. 6º, III). Não coletar um dado é a forma mais barata de protegê-lo.
+* **A lei**: a LGPD (Lei 13.709/2018) exige que as medidas de segurança para dados pessoais sejam observadas desde a concepção do produto (art. 46, § 2º) e que o tratamento se limite aos dados necessários à finalidade (princípio da necessidade, art. 6º, III). Não coletar um dado é a forma mais barata de protegê-lo. Um [inventário de dados pessoais](../apendices/roteiro_seguranca_lgpd.md#modelo-de-inventario-de-dados-pessoais), com finalidade, base legal e retenção de cada dado, torna essa pergunta concreta.
 * **Catálogos**: o [OWASP ASVS](https://owasp.org/ASVS/) (*Application Security Verification Standard*) reúne requisitos de segurança verificáveis para aplicações, e serve de lista de conferência.
 
 ### Privacidade por padrão
