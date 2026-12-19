@@ -94,7 +94,7 @@ No final da década de 1960, computadores se tornaram mais acessíveis a grandes
 
 Um marco histórico dessa época foi a **Conferência da OTAN sobre Engenharia de Software** (NATO Software Engineering Conference), realizada em outubro de 1968 em Garmisch, Alemanha. O encontro reuniu cientistas da computação para discutir como tornar o desenvolvimento de software tão rigoroso quanto as demais engenharias, e é considerado hoje o marco de nascimento da disciplina. O relatório produzido, com mais de 130 páginas, defendia que o software deveria ser construído sobre princípios práticos e teóricos sólidos — não apenas sobre a habilidade individual de bons programadores.
 
-De acordo com a definição do IEEE (padrão 610.12-1990, hoje substituído), engenharia de software é a aplicação de uma abordagem:
+De acordo com a definição do IEEE (padrão 610.12-1990, hoje substituído pelo vocabulário ISO/IEC/IEEE 24765), engenharia de software é a aplicação de uma abordagem:
 
 * **sistemática** — existe um processo definido, com atividades explícitas;
 * **disciplinada** — os processos definidos são de fato seguidos;
@@ -151,4 +151,4 @@ Antes de adicionar uma dependência, confira a licença dela: as condições que
 * SBC. *Código de Ética e Conduta Profissional* (Resolução nº 2/2024) — [sbc.org.br](https://www.sbc.org.br/wp-content/uploads/2024/07/C-digo-de-tica-e-Conduta-Profissional_Resolucao_002-2024.pdf)
 * BRASIL. *Lei nº 9.609/1998* (programas de computador) — [planalto.gov.br](https://planalto.gov.br/ccivil_03/Leis/L9609.htm)
 * GitHub, *Choose a License* — [choosealicense.com](https://choosealicense.com/licenses/)
-* IEEE Std 610.12-1990. *IEEE Standard Glossary of Software Engineering Terminology* (substituído) — [standards.ieee.org](https://standards.ieee.org/standard/610_12-1990.html)
+* IEEE Std 610.12-1990. *IEEE Standard Glossary of Software Engineering Terminology* (substituído pela ISO/IEC/IEEE 24765, *Systems and software engineering: Vocabulary*) — [standards.ieee.org](https://standards.ieee.org/standard/610_12-1990.html)

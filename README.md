@@ -16,7 +16,7 @@ Livro aberto sobre como construir, entregar e manter software, da Coleção Lamb
 | II. Requisitos e projeto | 3. Especificação de requisitos; 4. Projeto e arquitetura de software |
 | III. Construção | 5. Implementação e qualidade de código; 6. Testes e validação |
 | IV. Entrega e evolução | 7. Integração e entrega contínua (CI/CD); 8. Evolução, manutenção e débito técnico |
-| Apêndices | HTTP e APIs; Git e contêineres; o que os benchmarks dizem sobre IA |
+| Apêndices | Roteiro pronto para produção (segurança e LGPD); HTTP e APIs; Git e contêineres; o que os benchmarks dizem sobre IA |
 
 Os exemplos usam Python (pytest, FastAPI) e GitHub Actions. O projeto de exemplo é o
 [TaskFlow](https://github.com/lambdageo-edu/taskflow).
@@ -32,6 +32,14 @@ pip install -r requirements.txt
 
 zensical serve              # pré-visualização em http://localhost:8000
 zensical build --strict     # build completo; avisos interrompem o processo
+```
+
+Os diagramas são imagens SVG em `docs/capitulos/diagramas/`, geradas do código Mermaid que
+aparece logo abaixo de cada uma. Depois de mudar um diagrama, refaça as imagens (requer Node.js e
+`npm install -g @mermaid-js/mermaid-cli`):
+
+```bash
+python scripts/gerar_diagramas.py
 ```
 
 A publicação acontece pelo GitHub Actions a cada mudança na branch `main`. Em pull requests, o

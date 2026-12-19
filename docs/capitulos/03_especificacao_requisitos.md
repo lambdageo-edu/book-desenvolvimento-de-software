@@ -221,6 +221,8 @@ O **diagrama de atividades** mostra a ordem dos passos e as decisões de um proc
         marca --> ok([Devolve a tarefa])
     ```
 
+Os elementos são poucos: um **nó inicial**, onde o processo começa; **ações**, os passos; **decisões**, os losangos, com uma **condição de guarda** em cada saída (aqui, "sim" e "não"); e **nós finais**, onde ele termina. Na UML, o nó inicial é um círculo cheio, o final é um círculo com borda, e a guarda vem entre colchetes, como `[não participa]`. Quando dois caminhos correm ao mesmo tempo, uma barra (*fork*) os separa e outra (*join*) os junta; e **raias** (*swimlanes*) mostram quem executa cada ação.
+
 !!! tip "Quando vale a pena"
     Casos de uso ajudam a delimitar o escopo e a conversar com quem não programa. Um diagrama de atividades compensa quando há várias decisões ou vários participantes. Para um cadastro simples, uma história de usuário com critérios de aceitação basta.
 

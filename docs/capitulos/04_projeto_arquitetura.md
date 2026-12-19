@@ -234,6 +234,8 @@ Na primeira API, a tarefa tem apenas o campo `concluida`. Na versão em equipe, 
         state "Concluída" as Concluida
     ```
 
+Cada caixa é um **estado**; cada seta, uma **transição**, rotulada com o **evento** que a dispara (*iniciar*, *concluir*). O ponto preto é o **estado inicial**; quando o objeto deixa de existir, usa-se um **estado final**, um círculo com borda. Uma transição pode ter também uma **condição de guarda**, entre colchetes, que precisa ser verdadeira para ela ocorrer: num pedido de compra, `cancelar [antes do envio]`.
+
 O que **não** está desenhado também é regra: uma tarefa pendente não pode ser concluída direto. Cada transição ausente pode virar um teste; no TaskFlow, essa recebe a resposta 409.
 
 !!! tip "Quando vale a pena"
