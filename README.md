@@ -42,6 +42,9 @@ aparece logo abaixo de cada uma. Depois de mudar um diagrama, refaça as imagens
 python scripts/gerar_diagramas.py
 ```
 
+A figura de casos de uso em notação UML vem do PlantUML: para refazê-la, defina `PLANTUML_JAR` com o
+caminho do `plantuml.jar` (requer Java).
+
 A publicação acontece pelo GitHub Actions a cada mudança na branch `main`. Em pull requests, o
 workflow só faz o build em modo estrito e confere os links.
 

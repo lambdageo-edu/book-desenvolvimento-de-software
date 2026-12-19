@@ -180,7 +180,35 @@ Um **ator** é um papel externo ao sistema (uma pessoa ou outro sistema), e um *
         dono -- é um --> membro
     ```
 
-As linhas ligam cada ator aos seus objetivos. A seta "é um" representa a **generalização**: o dono do projeto faz tudo o que o membro faz e mais. O desenho acima é um fluxograma que imita a notação: na UML, os atores são bonecos e a generalização é uma linha com triângulo vazado.
+As linhas ligam cada ator aos seus objetivos. A seta "é um" representa a **generalização**: o dono do projeto faz tudo o que o membro faz e mais. O desenho acima é um fluxograma do Mermaid que imita a notação. Na UML, os atores são bonecos, cada caso de uso é uma elipse dentro do retângulo que delimita o sistema, e a generalização é uma linha com triângulo vazado que aponta para o ator mais geral:
+
+![O mesmo diagrama de casos de uso na notação da UML. Os atores Membro e Dono do projeto são bonecos; os casos de uso são elipses dentro do retângulo API de tarefas; uma linha com triângulo vazado vai do Dono do projeto ao Membro.](diagramas/03-casos-de-uso-uml.svg){ .diagrama }
+
+??? note "Código PlantUML do diagrama"
+    ```text
+    @startuml
+    left to right direction
+    actor "Membro" as membro
+    actor "Dono do projeto" as dono
+    rectangle "API de tarefas" {
+      usecase "Criar tarefa" as criar
+      usecase "Listar tarefas" as listar
+      usecase "Assumir tarefa" as assumir
+      usecase "Iniciar tarefa" as iniciar
+      usecase "Concluir tarefa" as concluir
+      usecase "Adicionar membro" as convidar
+      usecase "Atribuir responsável" as atribuir
+    }
+    membro -- criar
+    membro -- listar
+    membro -- assumir
+    membro -- iniciar
+    membro -- concluir
+    dono -- convidar
+    dono -- atribuir
+    membro <|-- dono
+    @enduml
+    ```
 
 *Assumir* é o membro tomar para si uma tarefa sem responsável; *atribuir*, o dono escolher quem responde por ela. Só se conclui uma tarefa que foi iniciada. Devolver e reabrir ficaram de fora para não carregar o desenho.
 

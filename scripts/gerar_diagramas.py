@@ -16,6 +16,10 @@ O código é a fonte; a imagem é gerada. Depois de mudar um diagrama, rode:
 
 Requer o Node.js e o Mermaid CLI (`npm install -g @mermaid-js/mermaid-cli`), ou
 a variável MMDC com o caminho do executável `mmdc`.
+
+Os diagramas na notação da UML usam o PlantUML, com o código numa caixa
+"Código PlantUML do diagrama". Para gerá-los, defina PLANTUML_JAR com o caminho
+do plantuml.jar (requer Java); sem ela, esses diagramas ficam como estão.
 """
 
 import json
@@ -37,6 +41,15 @@ PADRAO = re.compile(
     r"    ```text\n(?P<codigo>.*?)\n    ```",
     re.S,
 )
+
+PADRAO_PLANTUML = re.compile(
+    r"!\[[^\]]*\]\((?P<svg>[^)\s]+\.svg)\)\{ \.diagrama \}\n\n"
+    r'\?\?\? note "Código PlantUML do diagrama"\n'
+    r"    ```text\n(?P<codigo>.*?)\n    ```",
+    re.S,
+)
+
+ESTILO_PLANTUML = RAIZ / "scripts" / "estilo-plantuml.cfg"
 
 CONFIG = {
     "theme": "default",
@@ -90,6 +103,22 @@ def main() -> None:
                     check=True,
                 )
                 tamanho_fixo(destino)
+                total += 1
+                print(destino.relative_to(RAIZ))
+        jar = os.environ.get("PLANTUML_JAR")
+        for md in sorted(DOCS.rglob("*.md")):
+            for achado in PADRAO_PLANTUML.finditer(md.read_text(encoding="utf-8")):
+                destino = (md.parent / achado["svg"]).resolve()
+                if not jar:
+                    print(f"{destino.relative_to(RAIZ)}: defina PLANTUML_JAR para gerar")
+                    continue
+                svg = subprocess.run(
+                    ["java", "-jar", jar, "-tsvg", "-pipe", "-charset", "UTF-8",
+                     "-config", str(ESTILO_PLANTUML)],
+                    input=textwrap.dedent(achado["codigo"]) + "\n",
+                    capture_output=True, text=True, check=True,
+                ).stdout
+                destino.write_text(svg, encoding="utf-8")
                 total += 1
                 print(destino.relative_to(RAIZ))
         print(f"{total} diagramas gerados.")
