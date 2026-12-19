@@ -1465,39 +1465,39 @@
 
 <h1 id="processos-de-desenvolvimento-do-cascata-ao-agil-e-devops">Processos de Desenvolvimento: do Cascata ao Ágil e DevOps<a class="headerlink" href="#processos-de-desenvolvimento-do-cascata-ao-agil-e-devops" title="Permanent link">&para;</a></h1>
 <h2 id="o-que-e-um-processo-de-software">🔄 O que é um processo de software<a class="headerlink" href="#o-que-e-um-processo-de-software" title="Permanent link">&para;</a></h2>
-<p>Segundo Sommerville, um <strong>processo de software</strong> é um conjunto de atividades relacionadas que levam à produção de um produto de software — seja um sistema construído do zero, seja a extensão de um sistema já existente. Pressman define de forma similar: um processo é uma coleção de atividades, ações e tarefas executadas sempre que algum produto de trabalho é criado.</p>
+<p>Segundo Sommerville, um <strong>processo de software</strong> é um conjunto de atividades relacionadas que levam à produção de um produto de software, seja um sistema construído do zero, seja a extensão de um sistema já existente. Pressman define de forma similar: um processo é uma coleção de atividades, ações e tarefas executadas sempre que algum produto de trabalho é criado.</p>
 <p>Todo processo de software, independente de qual modelo segue, inclui quatro atividades fundamentais:</p>
 <ol>
-<li><strong>Especificação</strong> — definir a funcionalidade do software e as restrições ao seu funcionamento.</li>
-<li><strong>Projeto e implementação</strong> — produzir o software que atenda às especificações.</li>
-<li><strong>Validação</strong> — garantir que o software atenda de fato às necessidades do cliente.</li>
-<li><strong>Evolução</strong> — fazer o software evoluir para acompanhar as mudanças dessas necessidades.</li>
+<li><strong>Especificação</strong>: definir a funcionalidade do software e as restrições ao seu funcionamento.</li>
+<li><strong>Projeto e implementação</strong>: produzir o software que atenda às especificações.</li>
+<li><strong>Validação</strong>: garantir que o software atenda de fato às necessidades do cliente.</li>
+<li><strong>Evolução</strong>: fazer o software evoluir para acompanhar as mudanças dessas necessidades.</li>
 </ol>
-<p>Além das atividades, todo processo envolve <strong>produtos</strong> (os resultados de cada atividade, como um documento de requisitos ou um modelo de arquitetura), <strong>papéis</strong> (as responsabilidades das pessoas envolvidas — gerente de projeto, desenvolvedor, QA) e <strong>pré/pós-condições</strong> (afirmações que devem ser verdadeiras antes e depois de uma atividade).</p>
-<p>Não existe um processo "ideal" universal: cada organização aprende e adapta o seu, considerando a natureza do sistema. O desenvolvimento de um aplicativo de agenda pessoal é bem diferente do desenvolvimento do software de controle de uma usina nuclear — e essa diferença de risco e criticidade é o que leva a processos mais rígidos ou mais leves.</p>
+<p>Além das atividades, todo processo envolve <strong>produtos</strong> (os resultados de cada atividade, como um documento de requisitos ou um modelo de arquitetura), <strong>papéis</strong> (as responsabilidades das pessoas envolvidas, como gerente de projeto, desenvolvedor e QA) e <strong>pré/pós-condições</strong> (afirmações que devem ser verdadeiras antes e depois de uma atividade).</p>
+<p>Não existe um processo "ideal" universal: cada organização aprende e adapta o seu, considerando a natureza do sistema. O desenvolvimento de um aplicativo de agenda pessoal é bem diferente do desenvolvimento do software de controle de uma usina nuclear, e essa diferença de risco e criticidade é o que leva a processos mais rígidos ou mais leves.</p>
 <h2 id="duas-grandes-categorias-de-processo">⚖️ Duas grandes categorias de processo<a class="headerlink" href="#duas-grandes-categorias-de-processo" title="Permanent link">&para;</a></h2>
 <p>Sommerville categoriza os processos de software em duas grandes famílias:</p>
 <ul>
 <li><strong>Processos dirigidos a planos</strong> (também chamados preditivos ou prescritivos): todas as atividades são planejadas com antecedência, e o progresso é medido comparando-se com esse plano inicial.</li>
 <li><strong>Processos ágeis</strong>: o planejamento é incremental e gradual, e é mais fácil ajustar o processo para refletir mudanças nas necessidades do cliente.</li>
 </ul>
-<p>Essas categorias não são mutuamente excludentes — a maioria das equipes reais usa uma combinação das duas, com mais planejamento em partes críticas e mais agilidade onde a incerteza é maior.</p>
+<p>Essas categorias não são mutuamente excludentes: a maioria das equipes reais usa uma combinação das duas, com mais planejamento em partes críticas e mais agilidade onde a incerteza é maior.</p>
 <h2 id="modelos-tradicionais-dirigidos-a-planos">🌊 Modelos tradicionais dirigidos a planos<a class="headerlink" href="#modelos-tradicionais-dirigidos-a-planos" title="Permanent link">&para;</a></h2>
 <h3 id="modelo-em-cascata">Modelo em cascata<a class="headerlink" href="#modelo-em-cascata" title="Permanent link">&para;</a></h3>
-<p>O modelo em cascata representa as atividades fundamentais do processo — especificação, projeto, implementação, validação e evolução — como <strong>fases sequenciais e distintas</strong>: análise e definição de requisitos, projeto do sistema e do software, implementação e teste unitário, integração e teste de sistema, operação e manutenção. É derivado de processos mais gerais de engenharia de sistemas e costuma ser associado ao artigo de Royce (1970). A associação pede cuidado: o artigo não usa o termo "cascata" e aponta como arriscada a sequência pura, com testes apenas no final, propondo passos adicionais para reduzir esse risco.</p>
-<p><strong>Vantagem:</strong> o processo é visível — a documentação produzida em cada fase facilita o acompanhamento do progresso por gerentes, de forma similar a outras engenharias.</p>
-<p><strong>Desvantagem:</strong> a divisão rígida em estágios exige compromissos assumidos cedo no processo, dificultando a adaptação a mudanças de requisitos. Por isso, o cascata funciona melhor quando os requisitos são bem compreendidos e pouco sujeitos a mudança — o que é raro em software de produto, mas ainda comum em contratos de sistemas críticos ou regulados (aeroespacial, defesa, dispositivos médicos).</p>
+<p>O modelo em cascata representa as atividades fundamentais do processo (especificação, projeto, implementação, validação e evolução) como <strong>fases sequenciais e distintas</strong>: análise e definição de requisitos, projeto do sistema e do software, implementação e teste unitário, integração e teste de sistema, operação e manutenção. É derivado de processos mais gerais de engenharia de sistemas e costuma ser associado ao artigo de Royce (1970). A associação pede cuidado: o artigo não usa o termo "cascata" e aponta como arriscada a sequência pura, com testes apenas no final, propondo passos adicionais para reduzir esse risco.</p>
+<p><strong>Vantagem:</strong> o processo é visível: a documentação produzida em cada fase facilita o acompanhamento do progresso por gerentes, de forma similar a outras engenharias.</p>
+<p><strong>Desvantagem:</strong> a divisão rígida em estágios exige compromissos assumidos cedo no processo, dificultando a adaptação a mudanças de requisitos. Por isso, o cascata funciona melhor quando os requisitos são bem compreendidos e pouco sujeitos a mudança, o que é raro em software de produto, mas ainda comum em contratos de sistemas críticos ou regulados (aeroespacial, defesa, dispositivos médicos).</p>
 <h3 id="desenvolvimento-incremental">Desenvolvimento incremental<a class="headerlink" href="#desenvolvimento-incremental" title="Permanent link">&para;</a></h3>
 <p>Intercala especificação, desenvolvimento e validação: o sistema é construído como uma série de versões (incrementos), cada uma adicionando funcionalidade à anterior. A ideia é desenvolver uma implementação inicial, expô-la a comentários dos usuários, e refiná-la em versões sucessivas até chegar a um sistema adequado.</p>
 <p>O desenvolvimento incremental é a base de todas as abordagens ágeis modernas, e Sommerville destaca três vantagens sobre o cascata:</p>
 <ol>
-<li>O custo de acomodar mudanças de requisitos é menor — há muito menos documentação e análise a refazer.</li>
+<li>O custo de acomodar mudanças de requisitos é menor: há muito menos documentação e análise a refazer.</li>
 <li>É mais fácil obter feedback real dos clientes, que enxergam software funcionando em vez de documentos de projeto.</li>
 <li>É possível entregar valor rapidamente, mesmo antes de toda a funcionalidade estar pronta.</li>
 </ol>
 <p>Como desvantagens, o processo é menos visível para fins de gestão (entregas rápidas dificultam medir progresso via documentação), e a estrutura do sistema tende a se degradar a cada novo incremento, a menos que tempo seja investido em refatoração.</p>
 <h3 id="integracao-e-configuracao">Integração e configuração<a class="headerlink" href="#integracao-e-configuracao" title="Permanent link">&para;</a></h3>
-<p>Também chamado de desenvolvimento orientado a reúso, baseia-se em um conjunto significativo de componentes reutilizáveis — o desenvolvimento se concentra em integrar componentes e sistemas já existentes, em vez de construir tudo do zero. Esse modelo é ainda mais relevante hoje do que era: bibliotecas <em>open source</em>, serviços gerenciados de nuvem (bancos de dados, filas, autenticação) e SaaS de terceiros (pagamento, e-mail transacional) tornaram o reúso a norma, não a exceção, no desenvolvimento moderno.</p>
+<p>Também chamado de desenvolvimento orientado a reúso, baseia-se em um conjunto significativo de componentes reutilizáveis: o desenvolvimento se concentra em integrar componentes e sistemas já existentes, em vez de construir tudo do zero. Esse modelo é ainda mais relevante hoje do que era: bibliotecas <em>open source</em>, serviços gerenciados de nuvem (bancos de dados, filas, autenticação) e SaaS de terceiros (pagamento, e-mail transacional) tornaram o reúso a norma, não a exceção, no desenvolvimento moderno.</p>
 <h2 id="o-manifesto-agil">🚀 O Manifesto Ágil<a class="headerlink" href="#o-manifesto-agil" title="Permanent link">&para;</a></h2>
 <p>No início dos anos 2000, a insatisfação com processos pesados e burocráticos levou um grupo de desenvolvedores a formalizar princípios que já vinham sendo praticados informalmente (Extreme Programming, Scrum, Crystal). O resultado foi o <strong>Manifesto para Desenvolvimento Ágil de Software</strong> (2001), que estabelece quatro valores centrais:</p>
 <blockquote>
@@ -1511,7 +1511,7 @@
 </blockquote>
 <div class="admonition note">
 <p class="admonition-title">Um detalhe importante</p>
-<p>O manifesto não diz que processos, documentação, contratos e planos não têm valor — diz que os itens à esquerda são <strong>mais valorizados</strong> que os da direita. Ágil não é sinônimo de "sem processo" ou "sem documentação"; é uma priorização diferente diante da incerteza.</p>
+<p>O manifesto não diz que processos, documentação, contratos e planos não têm valor; diz que os itens à esquerda são <strong>mais valorizados</strong> que os da direita. Ágil não é sinônimo de "sem processo" ou "sem documentação"; é uma priorização diferente diante da incerteza.</p>
 </div>
 <p>Esses valores se desdobram em 12 princípios, dos quais vale destacar alguns que resumem bem a mudança de mentalidade: entregar software funcionando com frequência (de poucas semanas a poucos meses, preferindo os períodos mais curtos); receber bem mudanças de requisito, mesmo tardias no desenvolvimento; medir progresso principalmente pelo software funcionando; e manter um ritmo sustentável de trabalho.</p>
 <h3 id="scrum">Scrum<a class="headerlink" href="#scrum" title="Permanent link">&para;</a></h3>
@@ -1632,7 +1632,7 @@
 <p>Na prática, muitas equipes usam híbridos (às vezes chamados <em>Scrumban</em>): sprints para planejamento e alinhamento, com um quadro Kanban e limites de WIP para gerenciar o fluxo do dia a dia.</p>
 <div class="admonition note">
 <p class="admonition-title">Scrum não é a única resposta a processos ágeis</p>
-<p>A adoção ampla não o torna unânime: é comum times relatarem "fadiga de cerimônias" quando o ritmo de sprints, <em>dailies</em> e retrospectivas vira ritual repetitivo em vez de ferramenta útil — o que se costuma chamar de "Scrum de fachada" (todas as cerimônias, nenhuma agilidade real). Como resposta, abordagens mais leves como o <a href="https://basecamp.com/shapeup"><strong>Shape Up</strong></a> (criado na Basecamp e descrito por Ryan Singer) propõem outro ritmo: substituem sprints curtos e cerimônias diárias por ciclos mais longos (tipicamente 6 semanas) de trabalho focado, com um período de "resfriamento" entre ciclos. Isso não torna Scrum obsoleto, que continua sendo uma escolha sólida, especialmente com múltiplos times que precisam de sincronização.</p>
+<p>A adoção ampla não o torna unânime: é comum times relatarem "fadiga de cerimônias" quando o ritmo de sprints, <em>dailies</em> e retrospectivas vira ritual repetitivo em vez de ferramenta útil, o que se costuma chamar de "Scrum de fachada" (todas as cerimônias, nenhuma agilidade real). Como resposta, abordagens mais leves como o <a href="https://basecamp.com/shapeup"><strong>Shape Up</strong></a> (criado na Basecamp e descrito por Ryan Singer) propõem outro ritmo: substituem sprints curtos e cerimônias diárias por ciclos mais longos (tipicamente 6 semanas) de trabalho focado, com um período de "resfriamento" entre ciclos. Isso não torna Scrum obsoleto, que continua sendo uma escolha sólida, especialmente com múltiplos times que precisam de sincronização.</p>
 </div>
 <h3 id="extreme-programming-xp">Extreme Programming (XP)<a class="headerlink" href="#extreme-programming-xp" title="Permanent link">&para;</a></h3>
 <p>Enquanto o Scrum organiza o trabalho e não prescreve técnicas, o <strong>Extreme Programming</strong> (XP), de Kent Beck, concentra-se nas práticas de programação. Seus cinco valores são comunicação, simplicidade, <em>feedback</em>, coragem e respeito. Entre as práticas, várias se tornaram comuns mesmo em equipes que não dizem usar XP:</p>
@@ -1734,12 +1734,12 @@
 </table>
 <p>Para cada risco relevante, decide-se como <strong>evitar</strong>, <strong>reduzir</strong> a chance ou o dano, ou preparar um <strong>plano de contingência</strong>. Aceitar um risco também é uma decisão, desde que registrada. Cronograma, custo e gestão de pessoas ficam fora do escopo deste livro (SOMMERVILLE, 2019, trata deles).</p>
 <h2 id="devops-alem-do-processo-de-desenvolvimento">🛠️ DevOps: além do processo de desenvolvimento<a class="headerlink" href="#devops-alem-do-processo-de-desenvolvimento" title="Permanent link">&para;</a></h2>
-<p>Enquanto o Ágil trata principalmente de como uma equipe planeja e executa o trabalho de <em>desenvolvimento</em>, o <strong>DevOps</strong> ataca a fronteira histórica entre times de desenvolvimento (Dev) e operações/infraestrutura (Ops). O termo surgiu por volta de 2009, popularizado por conferências como a <em>DevOpsDays</em>, como resposta a um problema recorrente: times de desenvolvimento otimizados para entregar mudanças rápido, e times de operação otimizados para manter sistemas estáveis — com incentivos frequentemente opostos.</p>
+<p>Enquanto o Ágil trata principalmente de como uma equipe planeja e executa o trabalho de <em>desenvolvimento</em>, o <strong>DevOps</strong> ataca a fronteira histórica entre times de desenvolvimento (Dev) e operações/infraestrutura (Ops). O termo surgiu por volta de 2009, popularizado por conferências como a <em>DevOpsDays</em>, como resposta a um problema recorrente: times de desenvolvimento otimizados para entregar mudanças rápido, e times de operação otimizados para manter sistemas estáveis, com incentivos frequentemente opostos.</p>
 <p>DevOps propõe tratar essa fronteira como uma responsabilidade compartilhada, apoiada por automação e cultura, não apenas por ferramentas. Três ideias centrais:</p>
 <ul>
 <li><strong>"Você constrói, você opera" (<em>you build it, you run it</em>)</strong>, expressão de Werner Vogels, da Amazon, em <a href="https://queue.acm.org/detail.cfm?id=1142065">entrevista de 2006</a>: o mesmo time responsável por escrever o software é responsável por operá-lo em produção, o que cria incentivo direto para escrever software fácil de operar (bom logging, boas métricas, <em>rollback</em> simples).</li>
-<li><strong>Automação de ponta a ponta</strong>: infraestrutura como código, pipelines de integração e entrega contínua (Capítulo 7), testes automatizados (Capítulo 6) — tudo para reduzir trabalho manual e erro humano em processos repetitivos.</li>
-<li><strong>Cultura de aprendizado sem culpa (<em>blameless postmortems</em>)</strong>, prática <a href="https://www.etsy.com/codeascraft/blameless-postmortems">descrita por John Allspaw</a>: falhas em produção são tratadas como oportunidades de melhorar o sistema e o processo, não como motivo para punir indivíduos — o que incentiva as pessoas a reportar problemas cedo, em vez de escondê-los.</li>
+<li><strong>Automação de ponta a ponta</strong>: infraestrutura como código, pipelines de integração e entrega contínua (Capítulo 7), testes automatizados (Capítulo 6), tudo para reduzir trabalho manual e erro humano em processos repetitivos.</li>
+<li><strong>Cultura de aprendizado sem culpa (<em>blameless postmortems</em>)</strong>, prática <a href="https://www.etsy.com/codeascraft/blameless-postmortems">descrita por John Allspaw</a>: falhas em produção são tratadas como oportunidades de melhorar o sistema e o processo, não como motivo para punir indivíduos, o que incentiva as pessoas a reportar problemas cedo, em vez de escondê-los.</li>
 </ul>
 <p>Um instrumento prático do DevOps são as <a href="https://dora.dev/guides/dora-metrics/history/">métricas de entrega de software da DORA</a> (<em>DevOps Research and Assessment</em>). Desde 2024 são cinco, em dois grupos:</p>
 <table>
@@ -1780,8 +1780,8 @@
 </table>
 <p>Relatórios anteriores a 2025 agrupavam as organizações em faixas de desempenho (de baixo a elite). O <a href="https://redmonk.com/rstephens/2025/12/18/dora2025/">relatório de 2025</a>, renomeado para <em>State of AI-assisted Software Development</em>, trocou essas faixas por sete perfis de equipe. Use as métricas para acompanhar a evolução do seu próprio time, e não como um placar entre times.</p>
 <div class="admonition tip">
-<p class="admonition-title">Ágil e DevOps não competem — se complementam</p>
-<p>Ágil resolve "como planejamos e priorizamos o trabalho de desenvolvimento". DevOps resolve "como levamos esse trabalho até produção, com segurança e frequência". Um time pode ser ágil sem ser DevOps (sprints organizados, mas deploys manuais e raros) — e o contrário também é possível, embora menos comum na prática.</p>
+<p class="admonition-title">Ágil e DevOps não competem: se complementam</p>
+<p>Ágil resolve "como planejamos e priorizamos o trabalho de desenvolvimento". DevOps resolve "como levamos esse trabalho até produção, com segurança e frequência". Um time pode ser ágil sem ser DevOps (sprints organizados, mas deploys manuais e raros), e o contrário também é possível, embora menos comum na prática.</p>
 </div>
 <h2 id="ciclo-de-vida-e-devsecops">🔐 Ciclo de vida e DevSecOps<a class="headerlink" href="#ciclo-de-vida-e-devsecops" title="Permanent link">&para;</a></h2>
 <p>O conjunto de atividades que leva um software da ideia à operação e à evolução costuma ser chamado de <strong>ciclo de vida de desenvolvimento de software</strong> (<em>Software Development Life Cycle</em>, <strong>SDLC</strong>). O termo é usado de forma próxima de <strong>processo de software</strong>, definido no início deste capítulo, com ênfase no percurso completo. Cascata, incremental, Scrum com DevOps: cada um é uma forma de organizar esse ciclo.</p>
@@ -1857,7 +1857,7 @@
 <p>Rodar um verificador no pipeline não basta para fazer DevSecOps: alguém precisa ler o alerta, decidir e corrigir, e essa responsabilidade é do time inteiro.</p>
 <p>Para conferir um projeto real antes de publicá-lo, o <a href="../../apendices/roteiro_seguranca_lgpd/">roteiro pronto para produção</a> junta essas práticas numa lista por etapa, com as obrigações da LGPD e uma porta de saída.</p>
 <h2 id="escolhendo-um-processo">📊 Escolhendo um processo<a class="headerlink" href="#escolhendo-um-processo" title="Permanent link">&para;</a></h2>
-<p>Não existe processo universalmente superior — a escolha depende de fatores como:</p>
+<p>Não existe processo universalmente superior: a escolha depende de fatores como:</p>
 <table>
 <thead>
 <tr>

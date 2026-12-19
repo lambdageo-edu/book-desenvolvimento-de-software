@@ -1233,7 +1233,7 @@
 <p>Antes de falar em processos, requisitos ou arquitetura, é preciso responder a uma pergunta aparentemente simples: <strong>o que é software, afinal, e por que ele exige uma disciplina de engenharia própria?</strong></p>
 <hr />
 <h2 id="a-natureza-do-software">💻 A natureza do software<a class="headerlink" href="#a-natureza-do-software" title="Permanent link">&para;</a></h2>
-<p>Hoje é difícil encontrar uma atividade humana que não dependa de software: da distribuição de energia elétrica ao entretenimento, passando por sistemas bancários, hospitalares e de transporte. Mas, diferente do hardware — algo físico, palpável — o software é <strong>abstrato e intangível</strong>.</p>
+<p>Hoje é difícil encontrar uma atividade humana que não dependa de software: da distribuição de energia elétrica ao entretenimento, passando por sistemas bancários, hospitalares e de transporte. Mas, diferente do hardware, que é físico e palpável, o software é <strong>abstrato e intangível</strong>.</p>
 <p>Segundo Sommerville, os sistemas de software se diferenciam de outros produtos de engenharia porque:</p>
 <ul>
 <li>são abstratos e intangíveis;</li>
@@ -1241,7 +1241,7 @@
 <li>não são governados pelas leis da física;</li>
 <li>nem pelos processos de manufatura tradicionais.</li>
 </ul>
-<p>Essa natureza muda completamente a forma como o software "envelhece". Hardware sofre desgaste físico: no início de sua vida útil há falhas associadas a defeitos de fabricação (mortalidade infantil); depois um longo período estável; e por fim falhas por desgaste dos componentes. Software não se desgasta fisicamente — em teoria, uma vez corrigido, um defeito não deveria voltar a aparecer sozinho. Na prática, porém, a curva de falhas do software tende a <strong>crescer</strong> ao longo do tempo, não pela deterioração do código em si, mas porque cada mudança e cada novo requisito introduzem risco de novos defeitos. É esse fenômeno — mudança constante gerando risco constante — que torna a manutenção de software (Capítulo 8) tão central para a disciplina.</p>
+<p>Essa natureza muda completamente a forma como o software "envelhece". Hardware sofre desgaste físico: no início de sua vida útil há falhas associadas a defeitos de fabricação (mortalidade infantil); depois um longo período estável; e por fim falhas por desgaste dos componentes. Software não se desgasta fisicamente: em teoria, uma vez corrigido, um defeito não deveria voltar a aparecer sozinho. Na prática, porém, a curva de falhas do software tende a <strong>crescer</strong> ao longo do tempo, não pela deterioração do código em si, mas porque cada mudança e cada novo requisito introduzem risco de novos defeitos. É esse fenômeno, mudança constante gerando risco constante, que torna a manutenção de software (Capítulo 8) tão central para a disciplina.</p>
 <div class="admonition tip">
 <p class="admonition-title">Por que isso importa</p>
 <p>Se o software não se desgasta fisicamente, por que sistemas antigos ficam tão difíceis de manter? A resposta não está no material, mas na <strong>estrutura</strong>: cada mudança malfeita degrada a arquitetura, aumenta o acoplamento e cria débito técnico. Vamos voltar a esse ponto várias vezes ao longo do livro.</p>
@@ -1250,19 +1250,19 @@
 <p>Em "No Silver Bullet" (1986), Fred Brooks separa as dificuldades do software em duas. A <strong>dificuldade essencial</strong> é especificar, projetar e testar a estrutura conceitual: decidir o que o software deve ser e fazer. A <strong>dificuldade acidental</strong> é expressar essa estrutura em linguagens e máquinas. Segundo ele, a essência vem de quatro propriedades inerentes ao software: <strong>complexidade</strong> (as partes interagem de forma não linear), <strong>conformidade</strong> (precisa se ajustar a sistemas e interfaces criados por outras pessoas), <strong>mutabilidade</strong> (por ser fácil de mudar, vive sob pressão para mudar) e <strong>invisibilidade</strong> (não tem uma forma geométrica natural).</p>
 <p>Linguagens, ambientes e ferramentas atacam o lado acidental. O difícil, para Brooks, continua sendo decidir com precisão o que construir. Vale guardar essa distinção: ela volta quando se fala de requisitos (Capítulo 3), de projeto (Capítulo 4) e de IA, que reduz esforço de escrita mas não decide o que o sistema deve fazer.</p>
 <h2 id="software-nao-e-apenas-escrever-programas">🧩 Software não é apenas "escrever programas"<a class="headerlink" href="#software-nao-e-apenas-escrever-programas" title="Permanent link">&para;</a></h2>
-<p>Sommerville destaca uma diferença importante entre <strong>escrever um programa</strong> e <strong>desenvolver software profissional</strong>. Muitas pessoas escrevem programas — para automatizar uma tarefa do dia a dia, processar dados de um experimento, ou por hobby. O desenvolvimento de software profissional é diferente: é uma atividade de engenharia em que o software é construído para um propósito de negócio específico, será usado por pessoas além de quem o escreveu, é normalmente produzido por equipes (não indivíduos), e precisa ser mantido e evoluído durante toda a sua vida útil — que pode durar décadas.</p>
+<p>Sommerville destaca uma diferença importante entre <strong>escrever um programa</strong> e <strong>desenvolver software profissional</strong>. Muitas pessoas escrevem programas para automatizar uma tarefa do dia a dia, processar dados de um experimento, ou por hobby. O desenvolvimento de software profissional é diferente: é uma atividade de engenharia em que o software é construído para um propósito de negócio específico, será usado por pessoas além de quem o escreveu, é normalmente produzido por equipes (não indivíduos), e precisa ser mantido e evoluído durante toda a sua vida útil, que pode durar décadas.</p>
 <p>Pressman complementa com uma definição mais operacional. Um software é composto por:</p>
 <ol>
 <li><strong>Instruções</strong> (programas) que, executadas, produzem a função e o desempenho desejados;</li>
 <li><strong>Estruturas de dados</strong> que permitem aos programas manipular informação adequadamente;</li>
 <li><strong>Informação descritiva</strong>, impressa ou digital, que documenta a operação e o uso do software.</li>
 </ol>
-<p>Repare que documentação, testes e infraestrutura de deploy fazem parte do "software" tanto quanto o código-fonte — um ponto que ferramentas modernas de "tudo como código" (<em>infrastructure as code</em>, <em>docs as code</em>) levam ainda mais a sério hoje do que nos anos 1990.</p>
+<p>Repare que documentação, testes e infraestrutura de deploy fazem parte do "software" tanto quanto o código-fonte. Ferramentas modernas de "tudo como código" (<em>infrastructure as code</em>, <em>docs as code</em>) levam esse ponto ainda mais a sério hoje do que nos anos 1990.</p>
 <h2 id="tipos-de-produtos-e-aplicacoes">📦 Tipos de produtos e aplicações<a class="headerlink" href="#tipos-de-produtos-e-aplicacoes" title="Permanent link">&para;</a></h2>
 <p>Sommerville classifica produtos de software em duas categorias:</p>
 <ul>
-<li><strong>Produtos genéricos</strong>: desenvolvidos por uma organização e vendidos a qualquer cliente interessado — editores de texto, ferramentas de banco de dados, SaaS de mercado (Slack, Notion, GitHub).</li>
-<li><strong>Produtos sob encomenda</strong>: desenvolvidos para um cliente específico — sistemas de controle de tráfego aéreo, software bancário proprietário, sistemas internos de uma empresa.</li>
+<li><strong>Produtos genéricos</strong>: desenvolvidos por uma organização e vendidos a qualquer cliente interessado, como editores de texto, ferramentas de banco de dados, SaaS de mercado (Slack, Notion, GitHub).</li>
+<li><strong>Produtos sob encomenda</strong>: desenvolvidos para um cliente específico, como sistemas de controle de tráfego aéreo, software bancário proprietário, sistemas internos de uma empresa.</li>
 </ul>
 <p>Essa distinção segue válida, mas o mercado atual borrou bastante a linha entre as duas categorias: produtos SaaS "genéricos" são fortemente configuráveis por cliente, e produtos "sob encomenda" hoje quase sempre são construídos sobre plataformas genéricas (nuvem, frameworks, serviços gerenciados) em vez de do zero.</p>
 <p>Quanto aos tipos de aplicação, os exemplos clássicos de Sommerville continuam válidos, mas vale atualizá-los ao cenário atual:</p>
@@ -1295,7 +1295,7 @@
 </div>
 </div>
 <h2 id="qualidades-de-um-bom-software">✅ Qualidades de um bom software<a class="headerlink" href="#qualidades-de-um-bom-software" title="Permanent link">&para;</a></h2>
-<p>As qualidades esperadas variam conforme o tipo de sistema — um jogo e um sistema bancário têm prioridades diferentes — mas, de forma geral, Sommerville destaca quatro atributos essenciais:</p>
+<p>As qualidades esperadas variam conforme o tipo de sistema (um jogo e um sistema bancário têm prioridades diferentes), mas, de forma geral, Sommerville destaca quatro atributos essenciais:</p>
 <table>
 <thead>
 <tr>
@@ -1306,7 +1306,7 @@
 <tbody>
 <tr>
 <td><strong>Manutenibilidade</strong></td>
-<td>O software deve poder evoluir para atender a novas necessidades — mudança é inevitável em qualquer negócio vivo.</td>
+<td>O software deve poder evoluir para atender a novas necessidades, porque mudança é inevitável em qualquer negócio vivo.</td>
 </tr>
 <tr>
 <td><strong>Confiabilidade e segurança</strong></td>
@@ -1314,7 +1314,7 @@
 </tr>
 <tr>
 <td><strong>Eficiência</strong></td>
-<td>Não deve desperdiçar recursos — memória, tempo de processamento, banda, energia.</td>
+<td>Não deve desperdiçar recursos: memória, tempo de processamento, banda, energia.</td>
 </tr>
 <tr>
 <td><strong>Aceitabilidade</strong></td>
@@ -1326,26 +1326,26 @@
 <p class="admonition-title">Atributos que ganharam peso nas últimas décadas</p>
 <p>A lista de Sommerville é atemporal, mas hoje colocamos peso adicional em atributos que antes eram secundários:</p>
 <ul>
-<li><strong>Observabilidade</strong> — a capacidade de entender o que um sistema em produção está fazendo (logs estruturados, métricas, <em>tracing</em>), essencial em sistemas distribuídos.</li>
-<li><strong>Escalabilidade</strong> — a capacidade de crescer horizontalmente para atender picos de uso, um requisito quase padrão em produtos que nascem na nuvem.</li>
-<li><strong>Segurança por padrão (<em>secure by design</em>)</strong> — deixou de ser uma etapa final de revisão e passou a ser parte do processo de projeto, especialmente após décadas de vazamentos de dados de alto perfil.</li>
-<li><strong>Sustentabilidade e custo operacional (<em>FinOps</em>)</strong> — eficiência deixou de ser só sobre desempenho técnico e passou a incluir o custo financeiro e ambiental de rodar o software em nuvem.</li>
+<li><strong>Observabilidade</strong>: a capacidade de entender o que um sistema em produção está fazendo (logs estruturados, métricas, <em>tracing</em>), essencial em sistemas distribuídos.</li>
+<li><strong>Escalabilidade</strong>: a capacidade de crescer horizontalmente para atender picos de uso, um requisito quase padrão em produtos que nascem na nuvem.</li>
+<li><strong>Segurança por padrão (<em>secure by design</em>)</strong>: deixou de ser uma etapa final de revisão e passou a ser parte do processo de projeto, especialmente após décadas de vazamentos de dados de alto perfil.</li>
+<li><strong>Sustentabilidade e custo operacional (<em>FinOps</em>)</strong>: eficiência deixou de ser só sobre desempenho técnico e passou a incluir o custo financeiro e ambiental de rodar o software em nuvem.</li>
 </ul>
 </div>
 <h2 id="o-nascimento-da-engenharia-de-software">🏛️ O nascimento da Engenharia de Software<a class="headerlink" href="#o-nascimento-da-engenharia-de-software" title="Permanent link">&para;</a></h2>
-<p>No final da década de 1960, computadores se tornaram mais acessíveis a grandes empresas e instituições, impulsionados pelo avanço da microeletrônica. A demanda por software cresceu rapidamente — e a capacidade da indústria de entregá-lo com qualidade, no prazo e dentro do orçamento, não acompanhou esse crescimento. O fenômeno ficou conhecido como a <strong>crise do software</strong>, marcada por estimativas de prazo e custo sistematicamente imprecisas, produtividade insuficiente e qualidade abaixo do esperado.</p>
-<p>Um marco histórico dessa época foi a <strong>Conferência da OTAN sobre Engenharia de Software</strong> (NATO Software Engineering Conference), realizada em outubro de 1968 em Garmisch, Alemanha. O encontro reuniu cientistas da computação para discutir como tornar o desenvolvimento de software tão rigoroso quanto as demais engenharias, e é considerado hoje o marco de nascimento da disciplina. O relatório produzido, com mais de 130 páginas, defendia que o software deveria ser construído sobre princípios práticos e teóricos sólidos — não apenas sobre a habilidade individual de bons programadores.</p>
+<p>No final da década de 1960, computadores se tornaram mais acessíveis a grandes empresas e instituições, impulsionados pelo avanço da microeletrônica. A demanda por software cresceu rapidamente, e a capacidade da indústria de entregá-lo com qualidade, no prazo e dentro do orçamento, não acompanhou esse crescimento. O fenômeno ficou conhecido como a <strong>crise do software</strong>, marcada por estimativas de prazo e custo sistematicamente imprecisas, produtividade insuficiente e qualidade abaixo do esperado.</p>
+<p>Um marco histórico dessa época foi a <strong>Conferência da OTAN sobre Engenharia de Software</strong> (NATO Software Engineering Conference), realizada em outubro de 1968 em Garmisch, Alemanha. O encontro reuniu cientistas da computação para discutir como tornar o desenvolvimento de software tão rigoroso quanto as demais engenharias, e é considerado hoje o marco de nascimento da disciplina. O relatório produzido, com mais de 130 páginas, defendia que o software deveria ser construído sobre princípios práticos e teóricos sólidos, e não apenas sobre a habilidade individual de bons programadores.</p>
 <p>De acordo com a definição do IEEE (padrão 610.12-1990, hoje substituído pelo vocabulário ISO/IEC/IEEE 24765), engenharia de software é a aplicação de uma abordagem:</p>
 <ul>
-<li><strong>sistemática</strong> — existe um processo definido, com atividades explícitas;</li>
-<li><strong>disciplinada</strong> — os processos definidos são de fato seguidos;</li>
-<li><strong>quantificável</strong> — há métricas extraídas do processo para orientar decisões;</li>
+<li><strong>sistemática</strong>: existe um processo definido, com atividades explícitas;</li>
+<li><strong>disciplinada</strong>: os processos definidos são de fato seguidos;</li>
+<li><strong>quantificável</strong>: há métricas extraídas do processo para orientar decisões;</li>
 </ul>
-<p>ao <strong>desenvolvimento, operação e manutenção</strong> de software — as três grandes fases do ciclo de vida.</p>
-<p>Sommerville complementa: <em>"a engenharia de software é uma disciplina de engenharia cujo foco está em todos os aspectos da produção de software, desde os estágios iniciais da especificação do sistema até sua manutenção, quando o sistema já está sendo usado."</em> Em outras palavras, engenharia tem a ver com obter resultados de qualidade dentro de cronograma e orçamento, através de uma abordagem sistemática e organizada — escolhendo o método mais adequado para cada contexto, e não aplicando a mesma receita a todo problema.</p>
+<p>ao <strong>desenvolvimento, operação e manutenção</strong> de software, as três grandes fases do ciclo de vida.</p>
+<p>Sommerville complementa: <em>"a engenharia de software é uma disciplina de engenharia cujo foco está em todos os aspectos da produção de software, desde os estágios iniciais da especificação do sistema até sua manutenção, quando o sistema já está sendo usado."</em> Em outras palavras, engenharia tem a ver com obter resultados de qualidade dentro de cronograma e orçamento, através de uma abordagem sistemática e organizada, escolhendo o método mais adequado para cada contexto, e não aplicando a mesma receita a todo problema.</p>
 <div class="admonition warning">
 <p class="admonition-title">Um mito comum</p>
-<p>"Engenharia de software" não significa que exista uma única forma "certa" de desenvolver software, tampouco que processos rígidos sejam sempre superiores a processos ágeis. Como veremos no Capítulo 2, a escolha do processo é, ela própria, uma decisão de engenharia — depende do domínio, da criticidade do sistema e da estabilidade dos requisitos.</p>
+<p>"Engenharia de software" não significa que exista uma única forma "certa" de desenvolver software, tampouco que processos rígidos sejam sempre superiores a processos ágeis. Como veremos no Capítulo 2, a escolha do processo é, ela própria, uma decisão de engenharia: depende do domínio, da criticidade do sistema e da estabilidade dos requisitos.</p>
 </div>
 <h2 id="etica-profissional">🤝 Ética profissional<a class="headerlink" href="#etica-profissional" title="Permanent link">&para;</a></h2>
 <p>Quem constrói software decide, muitas vezes sem perceber, quem consegue usá-lo, que dados são recolhidos e o que acontece quando algo falha. O <a href="https://www.sbc.org.br/wp-content/uploads/2024/07/C-digo-de-tica-e-Conduta-Profissional_Resolucao_002-2024.pdf">Código de Ética e Conduta Profissional da SBC</a> (Resolução nº 2/2024) tem entre os seus princípios gerais: contribuir para a sociedade e o bem-estar humano; evitar danos; ser honesto e confiável; ser justo e não discriminar; respeitar o trabalho intelectual; respeitar a privacidade; e honrar a confidencialidade.</p>
@@ -1389,7 +1389,7 @@
 <hr />
 <h2 id="atividades">🎯 Atividades<a class="headerlink" href="#atividades" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Escolha um software que você usa diariamente (aplicativo, site, jogo). Liste evidências de que ele foi projetado pensando em manutenibilidade, confiabilidade, eficiência e aceitabilidade — ou evidências do contrário.</li>
+<li>Escolha um software que você usa diariamente (aplicativo, site, jogo). Liste evidências de que ele foi projetado pensando em manutenibilidade, confiabilidade, eficiência e aceitabilidade, ou evidências do contrário.</li>
 <li>Explique, com suas palavras, por que a curva de falhas do software tende a aumentar com o tempo, mesmo o software não se desgastando fisicamente.</li>
 <li>Compare um "produto genérico" e um "produto sob encomenda" que você conheça. Identifique elementos de configuração que tornam essa fronteira menos nítida hoje.</li>
 <li>Liste as dependências diretas de um projeto seu e a licença de cada uma. Alguma impõe condição que você não conhecia?</li>
