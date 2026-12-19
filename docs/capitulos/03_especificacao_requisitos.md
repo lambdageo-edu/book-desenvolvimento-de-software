@@ -154,28 +154,31 @@ Um modelo é uma visão simplificada, feita para responder a uma pergunta. Aqui,
 
 Um **ator** é um papel externo ao sistema (uma pessoa ou outro sistema), e um **caso de uso** é um objetivo que o ator alcança com o sistema.
 
-```mermaid
-flowchart LR
-    membro["👤 Membro"]
-    dono["👤 Dono do projeto"]
-    subgraph api[API de tarefas]
-        criar([Criar tarefa])
-        listar([Listar tarefas])
-        assumir([Assumir tarefa])
-        iniciar([Iniciar tarefa])
-        concluir([Concluir tarefa])
-        convidar([Adicionar membro])
-        atribuir([Atribuir responsável])
-    end
-    membro --- criar
-    membro --- listar
-    membro --- assumir
-    membro --- iniciar
-    membro --- concluir
-    dono --- convidar
-    dono --- atribuir
-    dono -- é um --> membro
-```
+![Diagrama de casos de uso da API de tarefas. O Membro cria, lista, assume, inicia e conclui tarefas. O Dono do projeto, que também é um membro, adiciona membros e atribui responsáveis.](diagramas/03-casos-de-uso.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    flowchart LR
+        membro["👤 Membro"]
+        dono["👤 Dono do projeto"]
+        subgraph api[API de tarefas]
+            criar([Criar tarefa])
+            listar([Listar tarefas])
+            assumir([Assumir tarefa])
+            iniciar([Iniciar tarefa])
+            concluir([Concluir tarefa])
+            convidar([Adicionar membro])
+            atribuir([Atribuir responsável])
+        end
+        membro --- criar
+        membro --- listar
+        membro --- assumir
+        membro --- iniciar
+        membro --- concluir
+        dono --- convidar
+        dono --- atribuir
+        dono -- é um --> membro
+    ```
 
 As linhas ligam cada ator aos seus objetivos. A seta "é um" representa a **generalização**: o dono do projeto faz tudo o que o membro faz e mais. O desenho acima é um fluxograma que imita a notação: na UML, os atores são bonecos e a generalização é uma linha com triângulo vazado.
 
@@ -201,19 +204,22 @@ Repare que as alternativas vêm das perguntas que o fluxo principal não respond
 
 O **diagrama de atividades** mostra a ordem dos passos e as decisões de um processo. Abaixo, o mesmo caso de uso, desenhado como fluxograma do Mermaid, que é próximo da notação da UML, mas não idêntico a ela:
 
-```mermaid
-flowchart TD
-    inicio([Pedido de conclusão]) --> membro{Participa do projeto?}
-    membro -- não --> e404([Responde 404])
-    membro -- sim --> existe{Tarefa existe no projeto?}
-    existe -- não --> e404
-    existe -- sim --> pode{É o responsável ou o dono?}
-    pode -- não --> e403([Responde 403])
-    pode -- sim --> estado{Está em andamento?}
-    estado -- não --> e409([Responde 409])
-    estado -- sim --> marca[Marca como concluída]
-    marca --> ok([Devolve a tarefa])
-```
+![Diagrama de atividades de Concluir tarefa. Quem não participa do projeto, ou pede uma tarefa que não existe, recebe 404; quem não é o responsável nem o dono recebe 403; se a tarefa não está em andamento, a resposta é 409; senão, a tarefa é marcada como concluída e devolvida.](diagramas/03-atividades-concluir-tarefa.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    flowchart TD
+        inicio([Pedido de conclusão]) --> membro{Participa do projeto?}
+        membro -- não --> e404([Responde 404])
+        membro -- sim --> existe{Tarefa existe no projeto?}
+        existe -- não --> e404
+        existe -- sim --> pode{É o responsável ou o dono?}
+        pode -- não --> e403([Responde 403])
+        pode -- sim --> estado{Está em andamento?}
+        estado -- não --> e409([Responde 409])
+        estado -- sim --> marca[Marca como concluída]
+        marca --> ok([Devolve a tarefa])
+    ```
 
 !!! tip "Quando vale a pena"
     Casos de uso ajudam a delimitar o escopo e a conversar com quem não programa. Um diagrama de atividades compensa quando há várias decisões ou vários participantes. Para um cadastro simples, uma história de usuário com critérios de aceitação basta.
@@ -234,24 +240,27 @@ Um ponto de partida é sublinhar os substantivos das histórias e casos de uso, 
 | Dono, membro, responsável | Papéis | São relações de um usuário com um projeto ou uma tarefa |
 | Título | Atributo | Só descreve uma tarefa |
 
-```mermaid
-classDiagram
-    direction TB
-    class Usuario {
-        nome
-    }
-    class Projeto {
-        nome
-    }
-    class Tarefa {
-        titulo
-        situação
-    }
-    Usuario "1" -- "0..*" Projeto : é dono de
-    Usuario "1..*" -- "0..*" Projeto : participa
-    Projeto "1" -- "0..*" Tarefa : reúne
-    Usuario "0..1" -- "0..*" Tarefa : responde por
-```
+![Classes de análise Usuario, Projeto e Tarefa. Um usuário é dono de zero ou mais projetos e participa de zero ou mais; um projeto reúne zero ou mais tarefas; uma tarefa tem zero ou um usuário responsável.](diagramas/03-classes-de-analise.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    classDiagram
+        direction TB
+        class Usuario {
+            nome
+        }
+        class Projeto {
+            nome
+        }
+        class Tarefa {
+            titulo
+            situação
+        }
+        Usuario "1" -- "0..*" Projeto : é dono de
+        Usuario "1..*" -- "0..*" Projeto : participa
+        Projeto "1" -- "0..*" Tarefa : reúne
+        Usuario "0..1" -- "0..*" Tarefa : responde por
+    ```
 
 Para distribuir as responsabilidades, uma classificação conhecida, de Ivar Jacobson, separa três tipos:
 
@@ -265,39 +274,42 @@ Os substantivos são só um começo: nem todos viram classes, e alguns conceitos
 
 As classes dizem *quem existe*. Para saber quem faz o quê, percorre-se um caso de uso passo a passo e desenha-se um **diagrama de sequência**: cada coluna é um participante, o tempo corre de cima para baixo e cada seta é um pedido (cheia) ou uma resposta (tracejada). Este realiza o caso *Concluir tarefa*, descrito acima, com os três tipos de classe:
 
-```mermaid
-sequenceDiagram
-    actor M as Membro
-    participant F as Fronteira
-    participant C as Controle
-    participant P as Projeto
-    participant T as Tarefa
-    M->>F: concluir a tarefa
-    F->>C: concluir(usuário, projeto, tarefa)
-    C->>P: o usuário participa? qual é a tarefa?
-    P-->>C: participação e tarefa
-    break não participa ou a tarefa não existe
-        C-->>F: não encontrada
-        F-->>M: 404
-    end
-    C->>P: o usuário é o dono?
-    P-->>C: sim ou não
-    C->>T: o usuário é o responsável?
-    T-->>C: sim ou não
-    break não é dono nem responsável
-        C-->>F: sem permissão
-        F-->>M: 403
-    end
-    C->>T: concluir()
-    break a tarefa não está em andamento
-        T-->>C: estado inválido
-        C-->>F: estado inválido
-        F-->>M: 409
-    end
-    T-->>C: concluída
-    C-->>F: tarefa
-    F-->>M: tarefa concluída
-```
+![Diagrama de sequência de Concluir tarefa entre Membro, Fronteira, Controle, Projeto e Tarefa, com três blocos break, que respondem 404, 403 e 409.](diagramas/03-sequencia-concluir-tarefa.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    sequenceDiagram
+        actor M as Membro
+        participant F as Fronteira
+        participant C as Controle
+        participant P as Projeto
+        participant T as Tarefa
+        M->>F: concluir a tarefa
+        F->>C: concluir(usuário, projeto, tarefa)
+        C->>P: o usuário participa? qual é a tarefa?
+        P-->>C: participação e tarefa
+        break não participa ou a tarefa não existe
+            C-->>F: não encontrada
+            F-->>M: 404
+        end
+        C->>P: o usuário é o dono?
+        P-->>C: sim ou não
+        C->>T: o usuário é o responsável?
+        T-->>C: sim ou não
+        break não é dono nem responsável
+            C-->>F: sem permissão
+            F-->>M: 403
+        end
+        C->>T: concluir()
+        break a tarefa não está em andamento
+            T-->>C: estado inválido
+            C-->>F: estado inválido
+            F-->>M: 409
+        end
+        T-->>C: concluída
+        C-->>F: tarefa
+        F-->>M: tarefa concluída
+    ```
 
 O bloco `break` indica uma alternativa que encerra o caso de uso: se a condição vale, o que está dentro acontece e o restante não.
 

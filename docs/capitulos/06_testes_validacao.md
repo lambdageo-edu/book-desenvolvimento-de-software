@@ -29,13 +29,16 @@ Nem todo defeito é encontrado executando o código. **Inspeções** e **revisõ
 
 A **pirâmide de testes**, popularizada por Mike Cohn, organiza os testes automatizados em camadas conforme seu escopo, velocidade e custo de manutenção. No original de Cohn, as camadas se chamam [*unit*, *service* e *user interface*](https://martinfowler.com/articles/practical-test-pyramid.html); o desenho usa os nomes por escopo:
 
-```mermaid
-block-beta
-    columns 6
-    space:2 e2e["Sistema (E2E)<br/>poucos e lentos"]:2 space:2
-    space:1 integ["Integração<br/>moderados"]:4 space:1
-    unit["Unitários<br/>muitos, rápidos e isolados"]:6
-```
+![Pirâmide de testes: muitos testes unitários na base, testes de integração no meio e poucos testes de sistema no topo.](diagramas/06-piramide-de-testes.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    block-beta
+        columns 6
+        space:2 e2e["Sistema (E2E)<br/>poucos e lentos"]:2 space:2
+        space:1 integ["Integração<br/>moderados"]:4 space:1
+        unit["Unitários<br/>muitos, rápidos e isolados"]:6
+    ```
 
 * **Testes unitários** verificam uma unidade de código isolada (uma função, um método), sem dependências externas reais (banco de dados, rede). São rápidos, numerosos e baratos de manter — a base da pirâmide.
 * **Testes de integração** verificam a colaboração entre algumas unidades reais, ou entre a aplicação e uma dependência externa real (um banco de dados de teste, por exemplo).

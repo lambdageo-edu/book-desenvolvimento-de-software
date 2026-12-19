@@ -158,29 +158,32 @@ O Capítulo 3 modelou o que o sistema faz. Três diagramas da UML (OMG, 2017) aj
 
 ### Classes: o que existe e como se relaciona
 
-```mermaid
-classDiagram
-    direction TB
-    class Usuario {
-        +int id
-        +str login
-        +str nome
-    }
-    class Projeto {
-        +int id
-        +str nome
-    }
-    class Tarefa {
-        +int id
-        +str titulo
-        +Status status
-        +concluir()
-    }
-    Usuario "1" --> "0..*" Projeto : é dono de
-    Usuario "1..*" -- "0..*" Projeto : participa de
-    Projeto "1" *-- "0..*" Tarefa : contém
-    Usuario "0..1" --> "0..*" Tarefa : é responsável por
-```
+![Diagrama de classes de projeto com Usuario, Projeto e Tarefa, seus atributos e o método concluir. Um usuário é dono de projetos, participa de projetos e é responsável por tarefas; o projeto contém as tarefas, por composição.](diagramas/04-classes-de-projeto.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    classDiagram
+        direction TB
+        class Usuario {
+            +int id
+            +str login
+            +str nome
+        }
+        class Projeto {
+            +int id
+            +str nome
+        }
+        class Tarefa {
+            +int id
+            +str titulo
+            +Status status
+            +concluir()
+        }
+        Usuario "1" --> "0..*" Projeto : é dono de
+        Usuario "1..*" -- "0..*" Projeto : participa de
+        Projeto "1" *-- "0..*" Tarefa : contém
+        Usuario "0..1" --> "0..*" Tarefa : é responsável por
+    ```
 
 Os números são as **multiplicidades**: um projeto tem zero ou mais tarefas, e uma tarefa pode ainda não ter responsável (`0..1`). O losango preenchido indica **composição**: a tarefa não existe fora do seu projeto. Cada uma dessas marcas é uma decisão que precisa ser confirmada com quem pediu o sistema. O diagrama também não diz tudo: no TaskFlow, o responsável precisa ser membro do projeto da tarefa, regra garantida por uma chave estrangeira no banco. O `concluir()` do desenho aparece no código como uma das ações de `POST .../tarefas/{tarefa_id}/{acao}`.
 
@@ -188,24 +191,27 @@ Os números são as **multiplicidades**: um projeto tem zero ou mais tarefas, e 
 
 O [Capítulo 3](03_especificacao_requisitos.md) usou a sequência na análise. Aqui ela está no nível de projeto: os participantes são elementos do código. O diagrama descreve o `POST /tarefas` com a validação do [Capítulo 6](06_testes_validacao.md):
 
-```mermaid
-sequenceDiagram
-    actor C as Cliente
-    participant A as FastAPI
-    participant V as TarefaEntrada
-    participant R as criar_tarefa
-    C->>A: POST /tarefas
-    A->>V: valida o corpo
-    alt título válido
-        V-->>A: dados validados
-        A->>R: criar_tarefa(dados)
-        R-->>A: Tarefa com id
-        A-->>C: 201 Created
-    else vazio ou acima de 200 caracteres
-        V-->>A: erro de validação
-        A-->>C: 422
-    end
-```
+![Diagrama de sequência do POST /tarefas. O FastAPI valida o corpo com TarefaEntrada; com título válido, chama criar_tarefa e responde 201; com título vazio ou acima de 200 caracteres, responde 422 sem chamar criar_tarefa.](diagramas/04-sequencia-post-tarefas.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    sequenceDiagram
+        actor C as Cliente
+        participant A as FastAPI
+        participant V as TarefaEntrada
+        participant R as criar_tarefa
+        C->>A: POST /tarefas
+        A->>V: valida o corpo
+        alt título válido
+            V-->>A: dados validados
+            A->>R: criar_tarefa(dados)
+            R-->>A: Tarefa com id
+            A-->>C: 201 Created
+        else vazio ou acima de 200 caracteres
+            V-->>A: erro de validação
+            A-->>C: 422
+        end
+    ```
 
 No caminho de erro, a função `criar_tarefa` nem chega a ser chamada. É o tipo de informação que o diagrama mostra melhor do que o código lido isoladamente.
 
@@ -213,17 +219,20 @@ No caminho de erro, a função `criar_tarefa` nem chega a ser chamada. É o tipo
 
 Na primeira API, a tarefa tem apenas o campo `concluida`. Na versão em equipe, a decisão foi:
 
-```mermaid
-stateDiagram-v2
-    direction TB
-    [*] --> Pendente : criar
-    Pendente --> EmAndamento : iniciar
-    EmAndamento --> Pendente : devolver
-    EmAndamento --> Concluida : concluir
-    Concluida --> EmAndamento : reabrir
-    state "Em andamento" as EmAndamento
-    state "Concluída" as Concluida
-```
+![Diagrama de estados da tarefa. Criar leva a Pendente; iniciar leva a Em andamento; devolver volta a Pendente; concluir leva a Concluída; reabrir volta a Em andamento.](diagramas/04-estados-da-tarefa.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    stateDiagram-v2
+        direction TB
+        [*] --> Pendente : criar
+        Pendente --> EmAndamento : iniciar
+        EmAndamento --> Pendente : devolver
+        EmAndamento --> Concluida : concluir
+        Concluida --> EmAndamento : reabrir
+        state "Em andamento" as EmAndamento
+        state "Concluída" as Concluida
+    ```
 
 O que **não** está desenhado também é regra: uma tarefa pendente não pode ser concluída direto. Cada transição ausente pode virar um teste; no TaskFlow, essa recebe a resposta 409.
 
@@ -237,36 +246,39 @@ O que **não** está desenhado também é regra: uma tarefa pendente não pode s
 
 Código se reescreve; dados gravados ficam. Por isso o modelo de dados merece decisão própria. No modelo **relacional**, proposto por Codd (1970), os dados ficam em tabelas ligadas por valores. Partindo do diagrama de classes, o TaskFlow chegou a estas tabelas (a de sessões ficou de fora do desenho):
 
-```mermaid
-erDiagram
-    usuarios ||--o{ projetos : "é dono de"
-    usuarios ||--o{ membros : "participa como"
-    projetos ||--o{ membros : tem
-    projetos ||--o{ tarefas : "contém"
-    membros |o--o{ tarefas : "responde por"
-    usuarios {
-        int id PK
-        text login UK
-        text nome
-        text senha_hash
-    }
-    projetos {
-        int id PK
-        text nome
-        int dono_id FK
-    }
-    membros {
-        int projeto_id PK, FK
-        int usuario_id PK, FK
-    }
-    tarefas {
-        int id PK
-        int projeto_id FK
-        text titulo
-        text status
-        int responsavel_id FK
-    }
-```
+![Diagrama entidade-relacionamento com as tabelas usuarios, projetos, membros e tarefas, suas colunas e chaves primárias e estrangeiras.](diagramas/04-modelo-de-dados.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    erDiagram
+        usuarios ||--o{ projetos : "é dono de"
+        usuarios ||--o{ membros : "participa como"
+        projetos ||--o{ membros : tem
+        projetos ||--o{ tarefas : "contém"
+        membros |o--o{ tarefas : "responde por"
+        usuarios {
+            int id PK
+            text login UK
+            text nome
+            text senha_hash
+        }
+        projetos {
+            int id PK
+            text nome
+            int dono_id FK
+        }
+        membros {
+            int projeto_id PK, FK
+            int usuario_id PK, FK
+        }
+        tarefas {
+            int id PK
+            int projeto_id FK
+            text titulo
+            text status
+            int responsavel_id FK
+        }
+    ```
 
 Algumas regras de passagem:
 
@@ -320,16 +332,19 @@ Uma falha de código se corrige com um *commit*. Uma falha de projeto, como não
 
 Para a primeira, basta um diagrama de por onde os dados passam, marcando as **fronteiras de confiança**: os pontos em que um dado vem de alguém em quem o sistema não deve confiar. Na API de tarefas, a fronteira é a linha tracejada:
 
-```mermaid
-flowchart TB
-    cliente["Cliente (navegador, script)"]
-    subgraph confiavel["Dentro da fronteira de confiança"]
-        direction LR
-        api["API (FastAPI)"] --> dados[("Armazenamento<br/>(hoje, um dicionário em memória)")]
-    end
-    cliente -- "HTTP: título, identificador da tarefa" --> api
-    style confiavel stroke-dasharray: 6 4
-```
+![O cliente envia por HTTP o título e o identificador da tarefa à API. A API e o armazenamento, hoje um dicionário em memória, ficam dentro da fronteira de confiança, desenhada com linha tracejada.](diagramas/04-fronteira-de-confianca.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    flowchart TB
+        cliente["Cliente (navegador, script)"]
+        subgraph confiavel["Dentro da fronteira de confiança"]
+            direction LR
+            api["API (FastAPI)"] --> dados[("Armazenamento<br/>(hoje, um dicionário em memória)")]
+        end
+        cliente -- "HTTP: título, identificador da tarefa" --> api
+        style confiavel stroke-dasharray: 6 4
+    ```
 
 Para a segunda, o acrônimo **STRIDE**, proposto na Microsoft por Kohnfelder e Garg em 1999, serve de lista de conferência. Aplicado à primeira versão da API:
 
@@ -387,29 +402,35 @@ Arquitetura só é útil se for compreendida por quem constrói o sistema. Algum
 
 Os dois primeiros níveis costumam bastar. O de **contexto** mostra o sistema, quem o usa e com que outros sistemas conversa (o TaskFlow não depende de nenhum):
 
-```mermaid
-flowchart TB
-    membro["Membro<br/>[pessoa]<br/>Cuida das suas tarefas"]
-    dono["Dono do projeto<br/>[pessoa]<br/>Monta a equipe e atribui tarefas"]
-    sistema["TaskFlow<br/>[sistema]<br/>Gerencia tarefas de equipe"]
-    membro -- "usa" --> sistema
-    dono -- "usa" --> sistema
-```
+![Diagrama de contexto C4: Membro e Dono do projeto usam o sistema TaskFlow.](diagramas/04-c4-contexto.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    flowchart TB
+        membro["Membro<br/>[pessoa]<br/>Cuida das suas tarefas"]
+        dono["Dono do projeto<br/>[pessoa]<br/>Monta a equipe e atribui tarefas"]
+        sistema["TaskFlow<br/>[sistema]<br/>Gerencia tarefas de equipe"]
+        membro -- "usa" --> sistema
+        dono -- "usa" --> sistema
+    ```
 
 O de **contêineres** abre o sistema nas partes que executam ou guardam dados. No C4, *contêiner* não é sinônimo de contêiner Docker: um banco de dados ou um aplicativo móvel também é um.
 
-```mermaid
-flowchart LR
-    cliente["Cliente<br/>(navegador em /docs, script)"]
-    subgraph sistema["TaskFlow"]
-        proxy["Proxy<br/>[Caddy]<br/>Cifra o tráfego"]
-        api["API<br/>[Python, FastAPI]<br/>Regras e permissões"]
-        banco[("Banco<br/>[SQLite]<br/>Usuários, sessões, projetos, tarefas")]
-    end
-    cliente -- "HTTPS" --> proxy
-    proxy -- "HTTP" --> api
-    api -- "SQL" --> banco
-```
+![Diagrama de contêineres C4: o cliente fala HTTPS com o proxy Caddy, que repassa por HTTP à API em Python e FastAPI, que guarda os dados no banco SQLite.](diagramas/04-c4-conteineres.svg){ .diagrama }
+
+??? note "Código Mermaid do diagrama"
+    ```text
+    flowchart LR
+        cliente["Cliente<br/>(navegador em /docs, script)"]
+        subgraph sistema["TaskFlow"]
+            proxy["Proxy<br/>[Caddy]<br/>Cifra o tráfego"]
+            api["API<br/>[Python, FastAPI]<br/>Regras e permissões"]
+            banco[("Banco<br/>[SQLite]<br/>Usuários, sessões, projetos, tarefas")]
+        end
+        cliente -- "HTTPS" --> proxy
+        proxy -- "HTTP" --> api
+        api -- "SQL" --> banco
+    ```
 
 Os desenhos usam o fluxograma do Mermaid com as informações que o C4 pede em cada caixa: nome, tipo ou tecnologia e responsabilidade. O proxy é o do `compose.yaml` ([Capítulo 7](07_integracao_entrega_continua.md)).
 
