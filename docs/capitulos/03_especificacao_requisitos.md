@@ -19,7 +19,7 @@ Descrevem serviços que o sistema deve fornecer, como o sistema deve reagir a en
 
 ### Requisitos não funcionais
 
-Restringem os serviços ou funções oferecidos pelo sistema — não dizem o que o sistema faz, mas **como** ele deve fazer. Costumam ser classificados em:
+Restringem os serviços ou funções oferecidos pelo sistema: não dizem o que o sistema faz, mas **como** ele deve fazer. Costumam ser classificados em:
 
 | Categoria | Exemplos |
 |---|---|
@@ -30,19 +30,19 @@ Restringem os serviços ou funções oferecidos pelo sistema — não dizem o qu
 *Exemplo:* "O sistema deve responder a 95% das requisições em menos de 300ms sob carga de 1000 requisições/segundo."
 
 !!! warning "Requisitos não funcionais são frequentemente subestimados"
-    É comum um projeto ter uma lista extensa de requisitos funcionais e apenas uma frase vaga sobre desempenho ou segurança. Na prática, requisitos não funcionais mal especificados são uma das causas mais comuns de retrabalho tardio e caro — descobrir que o sistema não escala, ou que não atende a uma exigência de conformidade, depois de já estar em produção.
+    É comum um projeto ter uma lista extensa de requisitos funcionais e apenas uma frase vaga sobre desempenho ou segurança. Na prática, requisitos não funcionais mal especificados são uma das causas mais comuns de retrabalho tardio e caro, como descobrir que o sistema não escala, ou que não atende a uma exigência de conformidade, depois de já estar em produção.
 
 ## 🔎 A engenharia de requisitos
 
 A engenharia de requisitos é o processo estruturado de descobrir, analisar, documentar e verificar esses serviços e restrições. Ela se organiza em três atividades principais, que se repetem ao longo do projeto em vez de acontecer uma única vez:
 
-1. **Elicitação e análise** — descobrir os requisitos pela interação com stakeholders, documentos e análise do domínio. Inclui:
+1. **Elicitação e análise**: descobrir os requisitos pela interação com stakeholders, documentos e análise do domínio. Inclui:
     * descoberta dos requisitos;
     * classificação e organização, agrupando requisitos relacionados;
     * priorização e negociação, para resolver conflitos e decidir o que entra em cada versão;
     * registro do que foi levantado, para alimentar a próxima rodada.
-2. **Especificação** — documentar os requisitos de forma clara, verificável e (idealmente) testável.
-3. **Validação** — checar se os requisitos representam o que o cliente de fato precisa.
+2. **Especificação**: documentar os requisitos de forma clara, verificável e (idealmente) testável.
+3. **Validação**: checar se os requisitos representam o que o cliente de fato precisa.
 
 ### Elicitação: como descobrir requisitos
 
@@ -52,13 +52,13 @@ A elicitação de requisitos combina várias técnicas, cada uma com pontos fort
     Conversas estruturadas ou semiestruturadas com stakeholders. Boas para explorar contexto e motivação, mas dependem da capacidade do entrevistado de articular necessidades que muitas vezes são implícitas.
 
 === "Observação (etnografia)"
-    Observar usuários realizando seu trabalho real revela necessidades que eles não saberiam verbalizar — hábitos, atalhos informais, exceções ao processo "oficial".
+    Observar usuários realizando seu trabalho real revela necessidades que eles não saberiam verbalizar: hábitos, atalhos informais, exceções ao processo "oficial".
 
 === "Workshops e dinâmicas colaborativas"
     Sessões com múltiplos stakeholders (ex: *Event Storming*, de Alberto Brandolini; *Story Mapping*, de Jeff Patton) ajudam a alinhar visões divergentes e descobrir requisitos nas lacunas entre departamentos.
 
 === "Protótipos"
-    Mostrar algo tangível — mesmo que simples — costuma gerar feedback muito mais preciso do que discutir requisitos de forma puramente verbal ou textual.
+    Mostrar algo tangível, mesmo que simples, costuma gerar feedback muito mais preciso do que discutir requisitos de forma puramente verbal ou textual.
 
 ### Prototipação
 
@@ -112,7 +112,7 @@ Ron Jeffries resumiu a ideia em [três Cs](https://ronjeffries.com/xprog/article
 
 O texto no cartão é a menor parte: a história é uma promessa de conversar.
 
-Uma história de usuário sozinha costuma ser incompleta demais para guiar o desenvolvimento — por isso ela é normalmente acompanhada de **critérios de aceitação**, que funcionam como uma especificação mínima e testável:
+Uma história de usuário sozinha costuma ser incompleta demais para guiar o desenvolvimento. Por isso, ela é normalmente acompanhada de **critérios de aceitação**, que funcionam como uma especificação mínima e testável:
 
 ```
 Dado que Bia e Caio têm tarefas no mesmo projeto,
@@ -120,10 +120,10 @@ quando Bia filtra a lista pelo próprio nome,
 então aparecem apenas as tarefas de Bia.
 ```
 
-Esse formato *Dado/Quando/Então* (Gherkin) tem a vantagem de já nascer no formato usado por ferramentas de teste de aceitação automatizado (como Cucumber ou Behave) — aproximando requisito e teste, um tema que retomaremos no Capítulo 6.
+Esse formato *Dado/Quando/Então* (Gherkin) tem a vantagem de já nascer no formato usado por ferramentas de teste de aceitação automatizado (como Cucumber ou Behave), o que aproxima requisito e teste, um tema que retomaremos no Capítulo 6.
 
 !!! tip "História de usuário não é 'requisito ágil de baixa qualidade'"
-    Um erro comum é achar que histórias de usuário dispensam análise. Na verdade, elas deslocam o detalhamento para o momento certo (*just in time*), em vez de tentar prever tudo antecipadamente — mas ainda exigem elicitação cuidadosa, critérios de aceitação claros e refinamento contínuo do backlog.
+    Um erro comum é achar que histórias de usuário dispensam análise. Na verdade, elas deslocam o detalhamento para o momento certo (*just in time*), em vez de tentar prever tudo antecipadamente, mas ainda exigem elicitação cuidadosa, critérios de aceitação claros e refinamento contínuo do backlog.
 
 ## ✂️ O que entra primeiro: MVP e priorização
 
@@ -328,10 +328,10 @@ Cada mensagem recebida é uma responsabilidade da classe que a recebe. Aqui, a r
 
 Independente do formato (documento formal ou história de usuário), um bom requisito deve ser:
 
-* **Claro e não ambíguo** — evitar termos vagos como "rápido", "fácil de usar", "sempre" sem defini-los quantitativamente.
-* **Verificável/testável** — deve ser possível checar, objetivamente, se o requisito foi atendido.
-* **Rastreável** — deve ser possível ligar o requisito à sua origem (stakeholder, regra de negócio) e ao código/teste que o implementa.
-* **Consistente** — não pode contradizer outro requisito do mesmo sistema.
+* **Claro e não ambíguo**: evitar termos vagos como "rápido", "fácil de usar", "sempre" sem defini-los quantitativamente.
+* **Verificável/testável**: deve ser possível checar, objetivamente, se o requisito foi atendido.
+* **Rastreável**: deve ser possível ligar o requisito à sua origem (stakeholder, regra de negócio) e ao código/teste que o implementa.
+* **Consistente**: não pode contradizer outro requisito do mesmo sistema.
 
 Um critério útil e amplamente usado para avaliar requisitos, especialmente em contexto ágil, é o acrônimo **INVEST**, [proposto por Bill Wake](https://xp123.com/invest-in-good-stories-and-smart-tasks/): Independente, Negociável, Valioso, Estimável, Pequeno (*Small*) e Testável.
 
@@ -536,16 +536,16 @@ A IA também ajuda a escrever requisitos. Peça casos de borda, contradições e
 
 ## 🔁 Validação e gerenciamento de requisitos
 
-**Validar** requisitos significa checar se eles de fato representam o que o cliente precisa — não apenas se estão bem escritos. Técnicas comuns incluem revisões estruturadas com stakeholders, protótipos e a construção de casos de teste diretamente a partir dos requisitos (se é difícil escrever um teste para um requisito, é sinal de que ele está mal especificado).
+**Validar** requisitos significa checar se eles de fato representam o que o cliente precisa, e não apenas se estão bem escritos. Técnicas comuns incluem revisões estruturadas com stakeholders, protótipos e a construção de casos de teste diretamente a partir dos requisitos (se é difícil escrever um teste para um requisito, é sinal de que ele está mal especificado).
 
-**Gerenciar** requisitos é reconhecer que eles mudam — por entendimento incompleto do domínio, por mudança do próprio negócio, ou por decisões de escopo. Um processo básico de gerência de requisitos inclui:
+**Gerenciar** requisitos é reconhecer que eles mudam, por entendimento incompleto do domínio, por mudança do próprio negócio, ou por decisões de escopo. Um processo básico de gerência de requisitos inclui:
 
 * identificação única de cada requisito (rastreabilidade);
 * um processo definido para propor e avaliar mudanças;
 * uma matriz de rastreabilidade ligando requisitos a componentes de código e casos de teste;
 * versionamento do documento (ou backlog) de requisitos.
 
-Ferramentas modernas de gestão de produto (Jira, Linear, Azure Boards) e de documentação viva (Notion, Confluence) cumprem hoje boa parte desse papel de forma mais leve do que os documentos de especificação formal (como o padrão IEEE 830, hoje substituído pela ISO/IEC/IEEE 29148, cuja edição de 2018 é a referência atual) usados historicamente — mas o problema que resolvem é o mesmo: manter requisitos rastreáveis, atualizados e visíveis para todo o time.
+Ferramentas modernas de gestão de produto (Jira, Linear, Azure Boards) e de documentação viva (Notion, Confluence) cumprem hoje boa parte desse papel de forma mais leve do que os documentos de especificação formal (como o padrão IEEE 830, hoje substituído pela ISO/IEC/IEEE 29148, cuja edição de 2018 é a referência atual) usados historicamente, mas o problema que resolvem é o mesmo: manter requisitos rastreáveis, atualizados e visíveis para todo o time.
 
 ---
 
