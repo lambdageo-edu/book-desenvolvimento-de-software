@@ -1994,26 +1994,31 @@
 <p>Um modelo é uma visão simplificada, feita para responder a uma pergunta. Aqui, a pergunta é o que o sistema faz e para quem. Os diagramas seguem a notação da UML (OMG, 2017) e imaginam a evolução da API de tarefas para uma <strong>equipe</strong>, com projetos, membros e donos. A API dos Capítulos 6 e 7 ainda não tem usuários; quem implementa este modelo é o <a href="https://github.com/lambdageo-edu/taskflow">TaskFlow</a>, o <a href="../../">projeto condutor</a> do livro.</p>
 <h3 id="casos-de-uso">Casos de uso<a class="headerlink" href="#casos-de-uso" title="Permanent link">&para;</a></h3>
 <p>Um <strong>ator</strong> é um papel externo ao sistema (uma pessoa ou outro sistema), e um <strong>caso de uso</strong> é um objetivo que o ator alcança com o sistema.</p>
-<pre class="mermaid"><code>flowchart LR
-    membro["👤 Membro"]
-    dono["👤 Dono do projeto"]
-    subgraph api[API de tarefas]
-        criar([Criar tarefa])
-        listar([Listar tarefas])
-        assumir([Assumir tarefa])
-        iniciar([Iniciar tarefa])
-        concluir([Concluir tarefa])
-        convidar([Adicionar membro])
-        atribuir([Atribuir responsável])
-    end
-    membro --- criar
-    membro --- listar
-    membro --- assumir
-    membro --- iniciar
-    membro --- concluir
-    dono --- convidar
-    dono --- atribuir
-    dono -- é um --&gt; membro</code></pre>
+<p><img alt="Diagrama de casos de uso da API de tarefas. O Membro cria, lista, assume, inicia e conclui tarefas. O Dono do projeto, que também é um membro, adiciona membros e atribui responsáveis." class="diagrama" src="../diagramas/03-casos-de-uso.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>flowchart LR
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    membro["👤 Membro"]
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    dono["👤 Dono do projeto"]
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    subgraph api[API de tarefas]
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        criar([Criar tarefa])
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        listar([Listar tarefas])
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        assumir([Assumir tarefa])
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        iniciar([Iniciar tarefa])
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        concluir([Concluir tarefa])
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        convidar([Adicionar membro])
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        atribuir([Atribuir responsável])
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    end
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    membro --- criar
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    membro --- listar
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    membro --- assumir
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    membro --- iniciar
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    membro --- concluir
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    dono --- convidar
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    dono --- atribuir
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    dono -- é um --&gt; membro
+</code></pre></div>
+</details>
 <p>As linhas ligam cada ator aos seus objetivos. A seta "é um" representa a <strong>generalização</strong>: o dono do projeto faz tudo o que o membro faz e mais. O desenho acima é um fluxograma que imita a notação: na UML, os atores são bonecos e a generalização é uma linha com triângulo vazado.</p>
 <p><em>Assumir</em> é o membro tomar para si uma tarefa sem responsável; <em>atribuir</em>, o dono escolher quem responde por ela. Só se conclui uma tarefa que foi iniciada. Devolver e reabrir ficaram de fora para não carregar o desenho.</p>
 <p>Os números das alternativas abaixo, como 404 e 409, são códigos de resposta do HTTP, explicados no <a href="../../apendices/http_api/">apêndice</a>.</p>
@@ -2059,17 +2064,23 @@
 <p>Repare que as alternativas vêm das perguntas que o fluxo principal não responde, e que uma delas, a de quem não tem permissão, é um <a href="#requisitos-de-seguranca">requisito de segurança</a>, tratado mais adiante.</p>
 <h3 id="atividades">Atividades<a class="headerlink" href="#atividades" title="Permanent link">&para;</a></h3>
 <p>O <strong>diagrama de atividades</strong> mostra a ordem dos passos e as decisões de um processo. Abaixo, o mesmo caso de uso, desenhado como fluxograma do Mermaid, que é próximo da notação da UML, mas não idêntico a ela:</p>
-<pre class="mermaid"><code>flowchart TD
-    inicio([Pedido de conclusão]) --&gt; membro{Participa do projeto?}
-    membro -- não --&gt; e404([Responde 404])
-    membro -- sim --&gt; existe{Tarefa existe no projeto?}
-    existe -- não --&gt; e404
-    existe -- sim --&gt; pode{É o responsável ou o dono?}
-    pode -- não --&gt; e403([Responde 403])
-    pode -- sim --&gt; estado{Está em andamento?}
-    estado -- não --&gt; e409([Responde 409])
-    estado -- sim --&gt; marca[Marca como concluída]
-    marca --&gt; ok([Devolve a tarefa])</code></pre>
+<p><img alt="Diagrama de atividades de Concluir tarefa. Quem não participa do projeto, ou pede uma tarefa que não existe, recebe 404; quem não é o responsável nem o dono recebe 403; se a tarefa não está em andamento, a resposta é 409; senão, a tarefa é marcada como concluída e devolvida." class="diagrama" src="../diagramas/03-atividades-concluir-tarefa.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>flowchart TD
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    inicio([Pedido de conclusão]) --&gt; membro{Participa do projeto?}
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    membro -- não --&gt; e404([Responde 404])
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    membro -- sim --&gt; existe{Tarefa existe no projeto?}
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    existe -- não --&gt; e404
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    existe -- sim --&gt; pode{É o responsável ou o dono?}
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    pode -- não --&gt; e403([Responde 403])
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    pode -- sim --&gt; estado{Está em andamento?}
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    estado -- não --&gt; e409([Responde 409])
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    estado -- sim --&gt; marca[Marca como concluída]
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    marca --&gt; ok([Devolve a tarefa])
+</code></pre></div>
+</details>
+<p>Os elementos são poucos: um <strong>nó inicial</strong>, onde o processo começa; <strong>ações</strong>, os passos; <strong>decisões</strong>, os losangos, com uma <strong>condição de guarda</strong> em cada saída (aqui, "sim" e "não"); e <strong>nós finais</strong>, onde ele termina. Na UML, o nó inicial é um círculo cheio, o final é um círculo com borda, e a guarda vem entre colchetes, como <code>[não participa]</code>. Quando dois caminhos correm ao mesmo tempo, uma barra (<em>fork</em>) os separa e outra (<em>join</em>) os junta; e <strong>raias</strong> (<em>swimlanes</em>) mostram quem executa cada ação.</p>
 <div class="admonition tip">
 <p class="admonition-title">Quando vale a pena</p>
 <p>Casos de uso ajudam a delimitar o escopo e a conversar com quem não programa. Um diagrama de atividades compensa quando há várias decisões ou vários participantes. Para um cadastro simples, uma história de usuário com critérios de aceitação basta.</p>
@@ -2114,22 +2125,27 @@
 </tr>
 </tbody>
 </table>
-<pre class="mermaid"><code>classDiagram
-    direction TB
-    class Usuario {
-        nome
-    }
-    class Projeto {
-        nome
-    }
-    class Tarefa {
-        titulo
-        situação
-    }
-    Usuario "1" -- "0..*" Projeto : é dono de
-    Usuario "1..*" -- "0..*" Projeto : participa
-    Projeto "1" -- "0..*" Tarefa : reúne
-    Usuario "0..1" -- "0..*" Tarefa : responde por</code></pre>
+<p><img alt="Classes de análise Usuario, Projeto e Tarefa. Um usuário é dono de zero ou mais projetos e participa de zero ou mais; um projeto reúne zero ou mais tarefas; uma tarefa tem zero ou um usuário responsável." class="diagrama" src="../diagramas/03-classes-de-analise.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>classDiagram
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    direction TB
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    class Usuario {
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        nome
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    }
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    class Projeto {
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        nome
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    }
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    class Tarefa {
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        titulo
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        situação
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    }
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    Usuario "1" -- "0..*" Projeto : é dono de
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    Usuario "1..*" -- "0..*" Projeto : participa
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    Projeto "1" -- "0..*" Tarefa : reúne
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    Usuario "0..1" -- "0..*" Tarefa : responde por
+</code></pre></div>
+</details>
 <p>Para distribuir as responsabilidades, uma classificação conhecida, de Ivar Jacobson, separa três tipos:</p>
 <ul>
 <li><strong>Fronteira</strong>: conversa com os atores (uma tela, um <em>endpoint</em>);</li>
@@ -2139,37 +2155,42 @@
 <p>Os substantivos são só um começo: nem todos viram classes, e alguns conceitos não aparecem no texto. Os <strong>cartões CRC</strong> (classe, responsabilidades, colaboradores) ajudam a testar o modelo em equipe: cada pessoa representa uma classe, e o grupo encena um caso de uso. O <a href="../04_projeto_arquitetura/">Capítulo 4</a> transforma este modelo em um diagrama de projeto.</p>
 <h3 id="do-caso-de-uso-a-sequencia">Do caso de uso à sequência<a class="headerlink" href="#do-caso-de-uso-a-sequencia" title="Permanent link">&para;</a></h3>
 <p>As classes dizem <em>quem existe</em>. Para saber quem faz o quê, percorre-se um caso de uso passo a passo e desenha-se um <strong>diagrama de sequência</strong>: cada coluna é um participante, o tempo corre de cima para baixo e cada seta é um pedido (cheia) ou uma resposta (tracejada). Este realiza o caso <em>Concluir tarefa</em>, descrito acima, com os três tipos de classe:</p>
-<pre class="mermaid"><code>sequenceDiagram
-    actor M as Membro
-    participant F as Fronteira
-    participant C as Controle
-    participant P as Projeto
-    participant T as Tarefa
-    M-&gt;&gt;F: concluir a tarefa
-    F-&gt;&gt;C: concluir(usuário, projeto, tarefa)
-    C-&gt;&gt;P: o usuário participa? qual é a tarefa?
-    P--&gt;&gt;C: participação e tarefa
-    break não participa ou a tarefa não existe
-        C--&gt;&gt;F: não encontrada
-        F--&gt;&gt;M: 404
-    end
-    C-&gt;&gt;P: o usuário é o dono?
-    P--&gt;&gt;C: sim ou não
-    C-&gt;&gt;T: o usuário é o responsável?
-    T--&gt;&gt;C: sim ou não
-    break não é dono nem responsável
-        C--&gt;&gt;F: sem permissão
-        F--&gt;&gt;M: 403
-    end
-    C-&gt;&gt;T: concluir()
-    break a tarefa não está em andamento
-        T--&gt;&gt;C: estado inválido
-        C--&gt;&gt;F: estado inválido
-        F--&gt;&gt;M: 409
-    end
-    T--&gt;&gt;C: concluída
-    C--&gt;&gt;F: tarefa
-    F--&gt;&gt;M: tarefa concluída</code></pre>
+<p><img alt="Diagrama de sequência de Concluir tarefa entre Membro, Fronteira, Controle, Projeto e Tarefa, com três blocos break, que respondem 404, 403 e 409." class="diagrama" src="../diagramas/03-sequencia-concluir-tarefa.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sequenceDiagram
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    actor M as Membro
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    participant F as Fronteira
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    participant C as Controle
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    participant P as Projeto
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    participant T as Tarefa
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    M-&gt;&gt;F: concluir a tarefa
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    F-&gt;&gt;C: concluir(usuário, projeto, tarefa)
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    C-&gt;&gt;P: o usuário participa? qual é a tarefa?
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    P--&gt;&gt;C: participação e tarefa
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    break não participa ou a tarefa não existe
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        C--&gt;&gt;F: não encontrada
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        F--&gt;&gt;M: 404
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    end
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    C-&gt;&gt;P: o usuário é o dono?
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    P--&gt;&gt;C: sim ou não
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    C-&gt;&gt;T: o usuário é o responsável?
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    T--&gt;&gt;C: sim ou não
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    break não é dono nem responsável
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        C--&gt;&gt;F: sem permissão
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        F--&gt;&gt;M: 403
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    end
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    C-&gt;&gt;T: concluir()
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    break a tarefa não está em andamento
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>        T--&gt;&gt;C: estado inválido
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>        C--&gt;&gt;F: estado inválido
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>        F--&gt;&gt;M: 409
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>    end
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>    T--&gt;&gt;C: concluída
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    C--&gt;&gt;F: tarefa
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>    F--&gt;&gt;M: tarefa concluída
+</code></pre></div>
+</details>
 <p>O bloco <code>break</code> indica uma alternativa que encerra o caso de uso: se a condição vale, o que está dentro acontece e o restante não.</p>
 <p>Para montar o diagrama:</p>
 <ol>
@@ -2191,15 +2212,15 @@
 <h2 id="usabilidade-e-acessibilidade">♿ Usabilidade e acessibilidade<a class="headerlink" href="#usabilidade-e-acessibilidade" title="Permanent link">&para;</a></h2>
 <p><strong>Usabilidade</strong> é o quanto pessoas específicas conseguem cumprir objetivos específicos com <strong>eficácia</strong> (conseguem?), <strong>eficiência</strong> (com quanto esforço?) e <strong>satisfação</strong>, num contexto de uso (ISO 9241-11). <strong>Experiência do usuário</strong> (UX) é mais amplo: tudo o que a pessoa percebe antes, durante e depois do uso. E <strong>interface</strong> (UI) é só a parte visível. Uma tela bonita pode ter má usabilidade, e uma API sem tela nenhuma pode ter boa experiência.</p>
 <p>O jeito de cuidar disso é um ciclo, o <strong>projeto centrado no usuário</strong> (ISO 9241-210): entender quem usa e em que contexto, especificar o que precisa, propor uma solução e avaliá-la com pessoas, repetindo até ficar bom. Um <strong><em>wireframe</em></strong> é o lugar barato para começar: mostra o que há em cada tela e para onde se vai, sem aparência final. Um quadro de tarefas, se o TaskFlow ganhasse uma interface:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>+--------------------------------------------------------+
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>| Projeto: Site do evento              [+ Nova tarefa]   |
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>+------------------+------------------+------------------+
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>| Pendentes (2)    | Em andamento (1) | Concluídas (4)   |
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>|                  |                  |                  |
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>| Revisar textos   | Montar o mapa    | Reservar a sala  |
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>| [Assumir]        | Resp.: Ana       | [Reabrir]        |
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>|                  | [Concluir]       |                  |
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>+------------------+------------------+------------------+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>+--------------------------------------------------------+
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>| Projeto: Site do evento              [+ Nova tarefa]   |
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>+------------------+------------------+------------------+
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>| Pendentes (2)    | Em andamento (1) | Concluídas (4)   |
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>|                  |                  |                  |
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>| Revisar textos   | Montar o mapa    | Reservar a sala  |
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>| [Assumir]        | Resp.: Ana       | [Reabrir]        |
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>|                  | [Concluir]       |                  |
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>+------------------+------------------+------------------+
 </code></pre></div>
 <h3 id="principios-que-orientam-o-desenho">Princípios que orientam o desenho<a class="headerlink" href="#principios-que-orientam-o-desenho" title="Permanent link">&para;</a></h3>
 <p>Algumas regras, com nome e evidência, ajudam a decidir antes de testar:</p>
@@ -2516,14 +2537,14 @@
 <h3 id="historias-de-abuso">Histórias de abuso<a class="headerlink" href="#historias-de-abuso" title="Permanent link">&para;</a></h3>
 <p>Uma história de usuário descreve o que alguém quer fazer com o sistema. Uma <strong>história de abuso</strong> descreve o que não pode acontecer, do ponto de vista de quem tenta se aproveitar dele. A pergunta é: como esta funcionalidade pode ser usada de um jeito que não prevíamos?</p>
 <p>A primeira versão da API de tarefas, no <a href="../06_testes_validacao/">Capítulo 6</a>, passa em todos os seus testes e, mesmo assim, aceita um título de 10 milhões de caracteres, cria quantas tarefas pedirem e deixa qualquer pessoa que alcance o servidor ler e concluir todas elas. Os testes verificam o que foi pedido, e ninguém pediu o contrário.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Como alguém mal-intencionado,
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>quero enviar títulos enormes repetidas vezes,
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>para esgotar a memória do servidor e derrubar o serviço.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Como alguém mal-intencionado,
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>quero enviar títulos enormes repetidas vezes,
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>para esgotar a memória do servidor e derrubar o serviço.
 </code></pre></div>
 <p>A história de abuso só tem efeito quando vira <strong>critério de aceitação</strong> da funcionalidade que ela ameaça:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Dado um título com mais de 200 caracteres,
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>quando alguém tenta criar a tarefa,
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>então a API responde 422 e nada é armazenado.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Dado um título com mais de 200 caracteres,
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>quando alguém tenta criar a tarefa,
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>então a API responde 422 e nada é armazenado.
 </code></pre></div>
 <p>Esse critério trata o tamanho de cada tarefa, mas não a quantidade de requisições. Para isso é preciso outro, sobre limite de requisições por cliente. Registre também os riscos que o time decidiu aceitar por ora, com o motivo. Veja a <a href="https://cheatsheetseries.owasp.org/cheatsheets/Abuse_Case_Cheat_Sheet.html">folha de referência da OWASP sobre casos de abuso</a>, mantida como material histórico.</p>
 <h3 id="quem-pode-criar-uma-conta">Quem pode criar uma conta?<a class="headerlink" href="#quem-pode-criar-uma-conta" title="Permanent link">&para;</a></h3>
@@ -2534,17 +2555,17 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Pedido vago</label><label for="__tabbed_2_2">Especificação</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Coloque um limite no título das tarefas.
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Coloque um limite no título das tarefas.
 </code></pre></div>
 Qual limite? Espaços contam? O que a API responde? Tarefas antigas são afetadas? Cada pergunta sem resposta será decidida por quem escreve o código.</p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Em POST /tarefas, limitar o título a 200 caracteres.
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>- Remover espaços das pontas antes de contar.
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>- Vazio ou acima de 200: responder 422 e não armazenar.
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>- Exatamente 200: aceitar.
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>- Não alterar os outros endpoints nem adicionar dependências.
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>- Incluir testes com 200 e 201 caracteres e com título só de espaços.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Em POST /tarefas, limitar o título a 200 caracteres.
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>- Remover espaços das pontas antes de contar.
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>- Vazio ou acima de 200: responder 422 e não armazenar.
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>- Exatamente 200: aceitar.
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>- Não alterar os outros endpoints nem adicionar dependências.
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>- Incluir testes com 200 e 201 caracteres e com título só de espaços.
 </code></pre></div>
 </div>
 </div>

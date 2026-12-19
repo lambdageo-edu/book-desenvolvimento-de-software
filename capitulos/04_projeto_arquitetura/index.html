@@ -1810,58 +1810,74 @@
 <h2 id="modelando-a-estrutura-e-as-interacoes">📐 Modelando a estrutura e as interações<a class="headerlink" href="#modelando-a-estrutura-e-as-interacoes" title="Permanent link">&para;</a></h2>
 <p>O Capítulo 3 modelou o que o sistema faz. Três diagramas da UML (OMG, 2017) ajudam a decidir como (FOWLER, 2003). Os exemplos de classes e estados descrevem a versão em equipe da API de tarefas, implementada no <a href="https://github.com/lambdageo-edu/taskflow">TaskFlow</a>.</p>
 <h3 id="classes-o-que-existe-e-como-se-relaciona">Classes: o que existe e como se relaciona<a class="headerlink" href="#classes-o-que-existe-e-como-se-relaciona" title="Permanent link">&para;</a></h3>
-<pre class="mermaid"><code>classDiagram
-    direction TB
-    class Usuario {
-        +int id
-        +str login
-        +str nome
-    }
-    class Projeto {
-        +int id
-        +str nome
-    }
-    class Tarefa {
-        +int id
-        +str titulo
-        +Status status
-        +concluir()
-    }
-    Usuario "1" --&gt; "0..*" Projeto : é dono de
-    Usuario "1..*" -- "0..*" Projeto : participa de
-    Projeto "1" *-- "0..*" Tarefa : contém
-    Usuario "0..1" --&gt; "0..*" Tarefa : é responsável por</code></pre>
+<p><img alt="Diagrama de classes de projeto com Usuario, Projeto e Tarefa, seus atributos e o método concluir. Um usuário é dono de projetos, participa de projetos e é responsável por tarefas; o projeto contém as tarefas, por composição." class="diagrama" src="../diagramas/04-classes-de-projeto.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>classDiagram
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    direction TB
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    class Usuario {
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        +int id
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        +str login
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        +str nome
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    }
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    class Projeto {
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        +int id
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        +str nome
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    }
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    class Tarefa {
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>        +int id
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>        +str titulo
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>        +Status status
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>        +concluir()
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    }
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    Usuario "1" --&gt; "0..*" Projeto : é dono de
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    Usuario "1..*" -- "0..*" Projeto : participa de
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    Projeto "1" *-- "0..*" Tarefa : contém
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    Usuario "0..1" --&gt; "0..*" Tarefa : é responsável por
+</code></pre></div>
+</details>
 <p>Os números são as <strong>multiplicidades</strong>: um projeto tem zero ou mais tarefas, e uma tarefa pode ainda não ter responsável (<code>0..1</code>). O losango preenchido indica <strong>composição</strong>: a tarefa não existe fora do seu projeto. Cada uma dessas marcas é uma decisão que precisa ser confirmada com quem pediu o sistema. O diagrama também não diz tudo: no TaskFlow, o responsável precisa ser membro do projeto da tarefa, regra garantida por uma chave estrangeira no banco. O <code>concluir()</code> do desenho aparece no código como uma das ações de <code>POST .../tarefas/{tarefa_id}/{acao}</code>.</p>
 <h3 id="sequencia-quem-chama-quem-e-em-que-ordem">Sequência: quem chama quem, e em que ordem<a class="headerlink" href="#sequencia-quem-chama-quem-e-em-que-ordem" title="Permanent link">&para;</a></h3>
 <p>O <a href="../03_especificacao_requisitos/">Capítulo 3</a> usou a sequência na análise. Aqui ela está no nível de projeto: os participantes são elementos do código. O diagrama descreve o <code>POST /tarefas</code> com a validação do <a href="../06_testes_validacao/">Capítulo 6</a>:</p>
-<pre class="mermaid"><code>sequenceDiagram
-    actor C as Cliente
-    participant A as FastAPI
-    participant V as TarefaEntrada
-    participant R as criar_tarefa
-    C-&gt;&gt;A: POST /tarefas
-    A-&gt;&gt;V: valida o corpo
-    alt título válido
-        V--&gt;&gt;A: dados validados
-        A-&gt;&gt;R: criar_tarefa(dados)
-        R--&gt;&gt;A: Tarefa com id
-        A--&gt;&gt;C: 201 Created
-    else vazio ou acima de 200 caracteres
-        V--&gt;&gt;A: erro de validação
-        A--&gt;&gt;C: 422
-    end</code></pre>
+<p><img alt="Diagrama de sequência do POST /tarefas. O FastAPI valida o corpo com TarefaEntrada; com título válido, chama criar_tarefa e responde 201; com título vazio ou acima de 200 caracteres, responde 422 sem chamar criar_tarefa." class="diagrama" src="../diagramas/04-sequencia-post-tarefas.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sequenceDiagram
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    actor C as Cliente
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    participant A as FastAPI
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    participant V as TarefaEntrada
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    participant R as criar_tarefa
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    C-&gt;&gt;A: POST /tarefas
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    A-&gt;&gt;V: valida o corpo
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    alt título válido
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        V--&gt;&gt;A: dados validados
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        A-&gt;&gt;R: criar_tarefa(dados)
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        R--&gt;&gt;A: Tarefa com id
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        A--&gt;&gt;C: 201 Created
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    else vazio ou acima de 200 caracteres
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        V--&gt;&gt;A: erro de validação
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        A--&gt;&gt;C: 422
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    end
+</code></pre></div>
+</details>
 <p>No caminho de erro, a função <code>criar_tarefa</code> nem chega a ser chamada. É o tipo de informação que o diagrama mostra melhor do que o código lido isoladamente.</p>
 <h3 id="estados-o-ciclo-de-vida-de-um-objeto">Estados: o ciclo de vida de um objeto<a class="headerlink" href="#estados-o-ciclo-de-vida-de-um-objeto" title="Permanent link">&para;</a></h3>
 <p>Na primeira API, a tarefa tem apenas o campo <code>concluida</code>. Na versão em equipe, a decisão foi:</p>
-<pre class="mermaid"><code>stateDiagram-v2
-    direction TB
-    [*] --&gt; Pendente : criar
-    Pendente --&gt; EmAndamento : iniciar
-    EmAndamento --&gt; Pendente : devolver
-    EmAndamento --&gt; Concluida : concluir
-    Concluida --&gt; EmAndamento : reabrir
-    state "Em andamento" as EmAndamento
-    state "Concluída" as Concluida</code></pre>
+<p><img alt="Diagrama de estados da tarefa. Criar leva a Pendente; iniciar leva a Em andamento; devolver volta a Pendente; concluir leva a Concluída; reabrir volta a Em andamento." class="diagrama" src="../diagramas/04-estados-da-tarefa.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>stateDiagram-v2
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    direction TB
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    [*] --&gt; Pendente : criar
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    Pendente --&gt; EmAndamento : iniciar
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    EmAndamento --&gt; Pendente : devolver
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    EmAndamento --&gt; Concluida : concluir
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    Concluida --&gt; EmAndamento : reabrir
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    state "Em andamento" as EmAndamento
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    state "Concluída" as Concluida
+</code></pre></div>
+</details>
+<p>Cada caixa é um <strong>estado</strong>; cada seta, uma <strong>transição</strong>, rotulada com o <strong>evento</strong> que a dispara (<em>iniciar</em>, <em>concluir</em>). O ponto preto é o <strong>estado inicial</strong>; quando o objeto deixa de existir, usa-se um <strong>estado final</strong>, um círculo com borda. Uma transição pode ter também uma <strong>condição de guarda</strong>, entre colchetes, que precisa ser verdadeira para ela ocorrer: num pedido de compra, <code>cancelar [antes do envio]</code>.</p>
 <p>O que <strong>não</strong> está desenhado também é regra: uma tarefa pendente não pode ser concluída direto. Cada transição ausente pode virar um teste; no TaskFlow, essa recebe a resposta 409.</p>
 <div class="admonition tip">
 <p class="admonition-title">Quando vale a pena</p>
@@ -1873,34 +1889,39 @@
 </div>
 <h2 id="modelando-os-dados">🗄️ Modelando os dados<a class="headerlink" href="#modelando-os-dados" title="Permanent link">&para;</a></h2>
 <p>Código se reescreve; dados gravados ficam. Por isso o modelo de dados merece decisão própria. No modelo <strong>relacional</strong>, proposto por Codd (1970), os dados ficam em tabelas ligadas por valores. Partindo do diagrama de classes, o TaskFlow chegou a estas tabelas (a de sessões ficou de fora do desenho):</p>
-<pre class="mermaid"><code>erDiagram
-    usuarios ||--o{ projetos : "é dono de"
-    usuarios ||--o{ membros : "participa como"
-    projetos ||--o{ membros : tem
-    projetos ||--o{ tarefas : "contém"
-    membros |o--o{ tarefas : "responde por"
-    usuarios {
-        int id PK
-        text login UK
-        text nome
-        text senha_hash
-    }
-    projetos {
-        int id PK
-        text nome
-        int dono_id FK
-    }
-    membros {
-        int projeto_id PK, FK
-        int usuario_id PK, FK
-    }
-    tarefas {
-        int id PK
-        int projeto_id FK
-        text titulo
-        text status
-        int responsavel_id FK
-    }</code></pre>
+<p><img alt="Diagrama entidade-relacionamento com as tabelas usuarios, projetos, membros e tarefas, suas colunas e chaves primárias e estrangeiras." class="diagrama" src="../diagramas/04-modelo-de-dados.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>erDiagram
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    usuarios ||--o{ projetos : "é dono de"
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    usuarios ||--o{ membros : "participa como"
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    projetos ||--o{ membros : tem
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    projetos ||--o{ tarefas : "contém"
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    membros |o--o{ tarefas : "responde por"
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    usuarios {
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        int id PK
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        text login UK
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        text nome
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        text senha_hash
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    }
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    projetos {
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        int id PK
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>        text nome
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        int dono_id FK
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    }
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    membros {
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>        int projeto_id PK, FK
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>        int usuario_id PK, FK
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    }
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    tarefas {
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>        int id PK
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>        int projeto_id FK
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>        text titulo
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>        text status
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>        int responsavel_id FK
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>    }
+</code></pre></div>
+</details>
 <p>Algumas regras de passagem:</p>
 <ul>
 <li>cada classe vira, em geral, uma <strong>tabela</strong>, e cada atributo, uma coluna;</li>
@@ -1911,15 +1932,15 @@
 </ul>
 <p>Guarde cada fato em um só lugar. Se o nome do dono fosse copiado em cada projeto, uma correção teria de alterar várias linhas, e esquecer uma criaria duas versões. Organizar as tabelas para evitar esse tipo de redundância chama-se <strong>normalização</strong>.</p>
 <p>O banco também pode garantir regras, mesmo que o código tenha um defeito (trecho de <code>app/db.py</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">tarefas</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">id</span><span class="w">             </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">projeto_id</span><span class="w">     </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">projetos</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">,</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">titulo</span><span class="w">         </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="k">length</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">200</span><span class="p">),</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">status</span><span class="w">         </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">'pendente'</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">                   </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'pendente'</span><span class="p">,</span><span class="w"> </span><span class="s1">'em_andamento'</span><span class="p">,</span><span class="w"> </span><span class="s1">'concluida'</span><span class="p">)),</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="n">responsavel_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">projeto_id</span><span class="p">,</span><span class="w"> </span><span class="n">responsavel_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">membros</span><span class="p">(</span><span class="n">projeto_id</span><span class="p">,</span><span class="w"> </span><span class="n">usuario_id</span><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">tarefas</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">id</span><span class="w">             </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">projeto_id</span><span class="w">     </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">projetos</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">titulo</span><span class="w">         </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="k">length</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">200</span><span class="p">),</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="n">status</span><span class="w">         </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">'pendente'</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">                   </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'pendente'</span><span class="p">,</span><span class="w"> </span><span class="s1">'em_andamento'</span><span class="p">,</span><span class="w"> </span><span class="s1">'concluida'</span><span class="p">)),</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="n">responsavel_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">projeto_id</span><span class="p">,</span><span class="w"> </span><span class="n">responsavel_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">membros</span><span class="p">(</span><span class="n">projeto_id</span><span class="p">,</span><span class="w"> </span><span class="n">usuario_id</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="p">);</span>
 </code></pre></div>
 <p>A última restrição impede atribuir uma tarefa a quem não é membro do projeto. No SQLite, as chaves estrangeiras só são verificadas se a conexão executar <a href="https://www.sqlite.org/foreignkeys.html"><code>PRAGMA foreign_keys = ON</code></a>, o que o TaskFlow faz ao conectar.</p>
 <p>Quando uma operação grava em mais de um lugar, use uma <strong>transação</strong>: ou tudo é gravado, ou nada. Ao criar um projeto, o TaskFlow insere o projeto e o primeiro membro juntos. Mudar o esquema depois que há dados exige migração (<a href="../08_evolucao_manutencao/">Capítulo 8</a>).</p>
@@ -1943,14 +1964,19 @@
 <li>Fizemos um trabalho bom o suficiente?</li>
 </ol>
 <p>Para a primeira, basta um diagrama de por onde os dados passam, marcando as <strong>fronteiras de confiança</strong>: os pontos em que um dado vem de alguém em quem o sistema não deve confiar. Na API de tarefas, a fronteira é a linha tracejada:</p>
-<pre class="mermaid"><code>flowchart TB
-    cliente["Cliente (navegador, script)"]
-    subgraph confiavel["Dentro da fronteira de confiança"]
-        direction LR
-        api["API (FastAPI)"] --&gt; dados[("Armazenamento&lt;br/&gt;(hoje, um dicionário em memória)")]
-    end
-    cliente -- "HTTP: título, identificador da tarefa" --&gt; api
-    style confiavel stroke-dasharray: 6 4</code></pre>
+<p><img alt="O cliente envia por HTTP o título e o identificador da tarefa à API. A API e o armazenamento, hoje um dicionário em memória, ficam dentro da fronteira de confiança, desenhada com linha tracejada." class="diagrama" src="../diagramas/04-fronteira-de-confianca.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>flowchart TB
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    cliente["Cliente (navegador, script)"]
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    subgraph confiavel["Dentro da fronteira de confiança"]
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        direction LR
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        api["API (FastAPI)"] --&gt; dados[("Armazenamento&lt;br/&gt;(hoje, um dicionário em memória)")]
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    end
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    cliente -- "HTTP: título, identificador da tarefa" --&gt; api
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    style confiavel stroke-dasharray: 6 4
+</code></pre></div>
+</details>
 <p>Para a segunda, o acrônimo <strong>STRIDE</strong>, proposto na Microsoft por Kohnfelder e Garg em 1999, serve de lista de conferência. Aplicado à primeira versão da API:</p>
 <table>
 <thead>
@@ -2061,53 +2087,63 @@
 </ul>
 <h3 id="c4-no-taskflow">C4 no TaskFlow<a class="headerlink" href="#c4-no-taskflow" title="Permanent link">&para;</a></h3>
 <p>Os dois primeiros níveis costumam bastar. O de <strong>contexto</strong> mostra o sistema, quem o usa e com que outros sistemas conversa (o TaskFlow não depende de nenhum):</p>
-<pre class="mermaid"><code>flowchart TB
-    membro["Membro&lt;br/&gt;[pessoa]&lt;br/&gt;Cuida das suas tarefas"]
-    dono["Dono do projeto&lt;br/&gt;[pessoa]&lt;br/&gt;Monta a equipe e atribui tarefas"]
-    sistema["TaskFlow&lt;br/&gt;[sistema]&lt;br/&gt;Gerencia tarefas de equipe"]
-    membro -- "usa" --&gt; sistema
-    dono -- "usa" --&gt; sistema</code></pre>
+<p><img alt="Diagrama de contexto C4: Membro e Dono do projeto usam o sistema TaskFlow." class="diagrama" src="../diagramas/04-c4-contexto.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>flowchart TB
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    membro["Membro&lt;br/&gt;[pessoa]&lt;br/&gt;Cuida das suas tarefas"]
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    dono["Dono do projeto&lt;br/&gt;[pessoa]&lt;br/&gt;Monta a equipe e atribui tarefas"]
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    sistema["TaskFlow&lt;br/&gt;[sistema]&lt;br/&gt;Gerencia tarefas de equipe"]
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    membro -- "usa" --&gt; sistema
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    dono -- "usa" --&gt; sistema
+</code></pre></div>
+</details>
 <p>O de <strong>contêineres</strong> abre o sistema nas partes que executam ou guardam dados. No C4, <em>contêiner</em> não é sinônimo de contêiner Docker: um banco de dados ou um aplicativo móvel também é um.</p>
-<pre class="mermaid"><code>flowchart LR
-    cliente["Cliente&lt;br/&gt;(navegador em /docs, script)"]
-    subgraph sistema["TaskFlow"]
-        proxy["Proxy&lt;br/&gt;[Caddy]&lt;br/&gt;Cifra o tráfego"]
-        api["API&lt;br/&gt;[Python, FastAPI]&lt;br/&gt;Regras e permissões"]
-        banco[("Banco&lt;br/&gt;[SQLite]&lt;br/&gt;Usuários, sessões, projetos, tarefas")]
-    end
-    cliente -- "HTTPS" --&gt; proxy
-    proxy -- "HTTP" --&gt; api
-    api -- "SQL" --&gt; banco</code></pre>
+<p><img alt="Diagrama de contêineres C4: o cliente fala HTTPS com o proxy Caddy, que repassa por HTTP à API em Python e FastAPI, que guarda os dados no banco SQLite." class="diagrama" src="../diagramas/04-c4-conteineres.svg" /></p>
+<details class="note">
+<summary>Código Mermaid do diagrama</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>flowchart LR
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    cliente["Cliente&lt;br/&gt;(navegador em /docs, script)"]
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    subgraph sistema["TaskFlow"]
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        proxy["Proxy&lt;br/&gt;[Caddy]&lt;br/&gt;Cifra o tráfego"]
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        api["API&lt;br/&gt;[Python, FastAPI]&lt;br/&gt;Regras e permissões"]
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        banco[("Banco&lt;br/&gt;[SQLite]&lt;br/&gt;Usuários, sessões, projetos, tarefas")]
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    end
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    cliente -- "HTTPS" --&gt; proxy
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    proxy -- "HTTP" --&gt; api
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    api -- "SQL" --&gt; banco
+</code></pre></div>
+</details>
 <p>Os desenhos usam o fluxograma do Mermaid com as informações que o C4 pede em cada caixa: nome, tipo ou tecnologia e responsabilidade. O proxy é o do <code>compose.yaml</code> (<a href="../07_integracao_entrega_continua/">Capítulo 7</a>).</p>
 <h3 id="um-adr-preenchido">Um ADR preenchido<a class="headerlink" href="#um-adr-preenchido" title="Permanent link">&para;</a></h3>
 <p>Um exemplo no modelo de Nygard, escrito para este livro sobre uma escolha que se vê no código do TaskFlow:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gh"># ADR 1: sessão guardada no servidor</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="gu">## Situação</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Aceito.
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="gu">## Contexto</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>Quase toda requisição precisa identificar o usuário. Há uma única instância da API, que já
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>consulta o banco em quase todo pedido. Sair do sistema deve valer na hora.
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="gu">## Decisão</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>No login, geraremos um token aleatório e guardaremos no banco apenas o seu hash, com
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>validade de 8 horas. Cada requisição autenticada consulta essa tabela.
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="gu">## Consequências</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="k">-</span><span class="w"> </span>Encerrar uma sessão é apagar uma linha, com efeito imediato.
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="k">-</span><span class="w"> </span>Quem copiar o banco não obtém tokens utilizáveis.
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="k">-</span><span class="w"> </span>Cada requisição autenticada faz uma consulta a mais.
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="k">-</span><span class="w"> </span>Com várias instâncias da API, todas precisarão do mesmo banco de sessões.
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="gu">## Alternativas consideradas</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>Token assinado (JWT): dispensa a consulta, mas revogar antes de expirar exigiria uma
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>lista de tokens revogados.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gh"># ADR 1: sessão guardada no servidor</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="gu">## Situação</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>Aceito.
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="gu">## Contexto</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>Quase toda requisição precisa identificar o usuário. Há uma única instância da API, que já
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>consulta o banco em quase todo pedido. Sair do sistema deve valer na hora.
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="gu">## Decisão</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>No login, geraremos um token aleatório e guardaremos no banco apenas o seu hash, com
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>validade de 8 horas. Cada requisição autenticada consulta essa tabela.
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="gu">## Consequências</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="k">-</span><span class="w"> </span>Encerrar uma sessão é apagar uma linha, com efeito imediato.
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="k">-</span><span class="w"> </span>Quem copiar o banco não obtém tokens utilizáveis.
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="k">-</span><span class="w"> </span>Cada requisição autenticada faz uma consulta a mais.
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="k">-</span><span class="w"> </span>Com várias instâncias da API, todas precisarão do mesmo banco de sessões.
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>
+<a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a><span class="gu">## Alternativas consideradas</span>
+<a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a>
+<a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a>Token assinado (JWT): dispensa a consulta, mas revogar antes de expirar exigiria uma
+<a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a>lista de tokens revogados.
 </code></pre></div>
 <p>Repare que o registro diz também o que se perde. Guarde os ADRs numerados no repositório (por exemplo, em <code>docs/adr/</code>).</p>
 <h3 id="o-adr-ao-longo-do-tempo">O ADR ao longo do tempo<a class="headerlink" href="#o-adr-ao-longo-do-tempo" title="Permanent link">&para;</a></h3>

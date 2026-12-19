@@ -471,3 +471,17 @@ input:focus-visible {
     margin-right: 1.25rem;
   }
 }
+
+/* ---------------------------------------------------------------- *
+ * Diagramas: imagens SVG geradas do código Mermaid
+ * (scripts/gerar_diagramas.py). Fundo branco também no modo escuro.
+ * ---------------------------------------------------------------- */
+.md-typeset img.diagrama {
+  display: block;
+  margin: 1.2em auto 0.6em;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: var(--lg-radius-sm);
+  padding: 0.5rem;
+}
