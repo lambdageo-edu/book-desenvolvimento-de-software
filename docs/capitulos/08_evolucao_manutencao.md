@@ -2,15 +2,15 @@
 
 ## ♻️ O software não termina no deploy
 
-Um erro comum de percepção — inclusive fora da equipe de engenharia — é tratar o lançamento de um software como o "fim" do projeto. Na prática, para qualquer sistema usado por um tempo relevante, a fase de **operação e manutenção** costuma consumir mais tempo, esforço e orçamento do que o desenvolvimento inicial. Um sistema em uso real está sujeito a mudanças constantes: o negócio muda, a legislação muda, novos concorrentes aparecem, a infraestrutura sobre a qual ele roda evolui — e o software precisa acompanhar, ou se torna um passivo em vez de um ativo.
+Um erro comum de percepção, inclusive fora da equipe de engenharia, é tratar o lançamento de um software como o "fim" do projeto. Na prática, para qualquer sistema usado por um tempo relevante, a fase de **operação e manutenção** costuma consumir mais tempo, esforço e orçamento do que o desenvolvimento inicial. Um sistema em uso real está sujeito a mudanças constantes: o negócio muda, a legislação muda, novos concorrentes aparecem, a infraestrutura sobre a qual ele roda evolui. O software precisa acompanhar, ou se torna um passivo em vez de um ativo.
 
 ## 📨 Solicitações de mudança
 
 Toda mudança em um sistema em produção começa, formal ou informalmente, como uma **solicitação de mudança**: um bug reportado por um usuário, uma nova funcionalidade pedida pelo time de produto, uma atualização de segurança exigida por uma dependência vulnerável. Um processo saudável de gestão de mudanças garante que cada solicitação seja:
 
-* **Registrada e rastreável** — normalmente em uma ferramenta de gestão de trabalho (Jira, Linear, GitHub Issues), nunca apenas em uma conversa informal que se perde.
-* **Avaliada quanto a impacto e risco** — uma mudança em um componente crítico, com muitas dependências, merece mais cautela do que uma mudança isolada.
-* **Priorizada junto com o restante do trabalho do time** — manutenção compete por tempo com novas funcionalidades, e ignorar essa competição sistematicamente é uma das causas mais comuns de acúmulo de débito técnico.
+* **Registrada e rastreável**: normalmente em uma ferramenta de gestão de trabalho (Jira, Linear, GitHub Issues), nunca apenas em uma conversa informal que se perde.
+* **Avaliada quanto a impacto e risco**: uma mudança em um componente crítico, com muitas dependências, merece mais cautela do que uma mudança isolada.
+* **Priorizada junto com o restante do trabalho do time**: manutenção compete por tempo com novas funcionalidades, e ignorar essa competição sistematicamente é uma das causas mais comuns de acúmulo de débito técnico.
 
 ## 🔧 Tipos de manutenção
 
@@ -26,13 +26,13 @@ A classificação clássica de tipos de manutenção de software, ainda amplamen
 !!! note "O que diz a norma"
     A [ISO/IEC/IEEE 14764:2022](https://standards.iteh.ai/catalog/standards/iso/70aa2449-ac83-46d7-84c2-fe73a5a2efcc/iso-iec-ieee-14764-2022) usa seis tipos e recorta alguns de outro modo. Acrescentar funcionalidade é manutenção **aditiva**; a **perfectiva** trata de melhorias para o usuário, de desempenho e de manutenibilidade; a **preventiva** corrige falhas latentes antes que apareçam; e a **emergencial** é a modificação não planejada que mantém o sistema funcionando até a correção definitiva. Corretiva e adaptativa completam a lista. Ao usar esses nomes em um contrato ou relatório, diga qual classificação adotou.
 
-Historicamente, a manutenção corretiva costumava ser tratada como prioridade única — "primeiro apagamos incêndio, depois pensamos em melhorar". A prática moderna, especialmente em times que seguem princípios de DevOps (Capítulo 2), tende a dar peso deliberado também à manutenção preventiva: tratá-la como investimento contínuo, e não como um projeto especial que só acontece quando o sistema já está insustentável.
+Historicamente, a manutenção corretiva costumava ser tratada como prioridade única: "primeiro apagamos incêndio, depois pensamos em melhorar". A prática moderna, especialmente em times que seguem princípios de DevOps ([Capítulo 2](02_processos_desenvolvimento.md)), tende a dar peso deliberado também à manutenção preventiva: tratá-la como investimento contínuo, e não como um projeto especial que só acontece quando o sistema já está insustentável.
 
 ## 💳 Débito técnico
 
-O termo **débito técnico**, cunhado por Ward Cunningham, é uma metáfora poderosa: assim como uma dívida financeira, tomar um atalho técnico (pular testes, copiar e colar código em vez de abstrair, adiar uma refatoração necessária) pode ser uma decisão racional de curto prazo — mas, como qualquer dívida, acumula "juros": cada mudança futura naquele código fica mais lenta e mais arriscada até que a dívida seja paga (refatorada) ou o custo dos juros se torne insustentável.
+O termo **débito técnico**, cunhado por Ward Cunningham, é uma metáfora poderosa: assim como uma dívida financeira, tomar um atalho técnico (pular testes, copiar e colar código em vez de abstrair, adiar uma refatoração necessária) pode ser uma decisão racional de curto prazo. Mas, como qualquer dívida, acumula "juros": cada mudança futura naquele código fica mais lenta e mais arriscada até que a dívida seja paga (refatorada) ou o custo dos juros se torne insustentável.
 
-Débito técnico não é, por si só, um mal absoluto — boas equipes também o assumem deliberadamente, como uma escolha de compromisso consciente (ex: lançar rápido uma funcionalidade experimental, aceitando que uma versão mais robusta virá depois se a experiência validar a ideia de negócio). O problema não é a dívida em si; é a dívida **não intencional e não rastreada** — código que acumula complexidade silenciosamente, sem que ninguém decida conscientemente aceitar esse custo.
+Débito técnico não é, por si só, um mal absoluto: boas equipes também o assumem deliberadamente, como uma escolha de compromisso consciente (ex: lançar rápido uma funcionalidade experimental, aceitando que uma versão mais robusta virá depois se a experiência validar a ideia de negócio). O problema não é a dívida em si; é a dívida **não intencional e não rastreada**: código que acumula complexidade silenciosamente, sem que ninguém decida conscientemente aceitar esse custo.
 
 !!! tip "O quadrante do débito técnico"
     Martin Fowler cruza duas perguntas: a dívida foi assumida de propósito (**deliberada** ou **inadvertida**)? E houve cuidado na decisão (**prudente** ou **imprudente**)? O resultado são quatro situações:
@@ -46,15 +46,15 @@ Débito técnico não é, por si só, um mal absoluto — boas equipes também o
 
 ## 🔨 Refatoração
 
-**Refatoração** (*refactoring*), no sentido formalizado por Martin Fowler, é o processo de melhorar a estrutura interna do código **sem alterar seu comportamento externo observável** — uma distinção importante em relação a simplesmente "reescrever" um componente, que costuma envolver risco muito maior.
+**Refatoração** (*refactoring*), no sentido formalizado por Martin Fowler, é o processo de melhorar a estrutura interna do código **sem alterar seu comportamento externo observável**. É uma distinção importante em relação a simplesmente "reescrever" um componente, que costuma envolver risco muito maior.
 
-Refatoração segura depende diretamente da suíte de testes automatizados (Capítulo 6): sem testes que confirmem que o comportamento não mudou, refatoração vira uma aposta, não uma prática disciplinada. Por isso, débito técnico e cobertura de testes estão intimamente ligados — um dos investimentos mais eficazes contra o acúmulo de débito técnico é justamente garantir que exista uma rede de segurança de testes antes de mexer em código antigo e frágil.
+Refatoração segura depende diretamente da suíte de testes automatizados ([Capítulo 6](06_testes_validacao.md)): sem testes que confirmem que o comportamento não mudou, refatoração vira uma aposta, não uma prática disciplinada. Por isso, débito técnico e cobertura de testes estão intimamente ligados: um dos investimentos mais eficazes contra o acúmulo de débito técnico é justamente garantir que exista uma rede de segurança de testes antes de mexer em código antigo e frágil.
 
 Sinais comuns de que um trecho de código pede refatoração (os chamados *code smells*, também catalogados por Fowler):
 
 * **Código duplicado** em múltiplos lugares;
 * **Métodos ou classes longos demais**, fazendo muitas coisas ao mesmo tempo;
-* **Nomes que não revelam intenção** (Capítulo 5);
+* **Nomes que não revelam intenção** ([Capítulo 5](05_implementacao_qualidade.md));
 * **Acoplamento excessivo** entre módulos que deveriam ser independentes;
 * **Comentários que compensam código confuso**, em vez de explicar decisões não óbvias.
 
@@ -283,18 +283,18 @@ Um conjunto inicial suficiente para um projeto pequeno:
 
 * **`README.md`**: o que é, como instalar, rodar e testar;
 * **referência da API**: o FastAPI a gera a partir do código (`/docs`), o que reduz o risco de ficar desatualizada;
-* **registros de decisão** (ADRs, Capítulo 4): o porquê das escolhas;
+* **registros de decisão** (ADRs, [Capítulo 4](04_projeto_arquitetura.md)): o porquê das escolhas;
 * **`SECURITY.md`**: como relatar uma vulnerabilidade.
 
 Mantenha a documentação no mesmo repositório e altere-a no mesmo *pull request* que muda o comportamento. Texto gerado por IA a partir do código descreve bem *o que* ele faz, mas pode inventar a intenção: o *porquê* precisa vir de quem decidiu.
 
 ## 🔭 Observabilidade: entendendo um sistema vivo
 
-Manter e evoluir um sistema em produção com segurança depende de conseguir **observar** seu comportamento real — não apenas assumir que ele funciona como planejado. Três pilares, hoje tratados como parte essencial da manutenção de qualquer sistema relevante:
+Manter e evoluir um sistema em produção com segurança depende de conseguir **observar** seu comportamento real, e não apenas assumir que ele funciona como planejado. Três pilares, hoje tratados como parte essencial da manutenção de qualquer sistema relevante:
 
 * **Logs estruturados**: registros de eventos relevantes, em formato pesquisável (tipicamente JSON), em vez de texto livre difícil de filtrar em escala.
 * **Métricas**: séries temporais numéricas (taxa de erro, latência, uso de recursos) coletadas continuamente, tipicamente visualizadas em painéis (Grafana, Datadog) e usadas para alertar a equipe automaticamente quando algo sai do esperado.
-* **Tracing distribuído**: rastreamento do caminho completo de uma requisição através de múltiplos serviços (especialmente relevante em arquiteturas de microsserviços — Capítulo 4), essencial para diagnosticar problemas de desempenho ou falhas que atravessam fronteiras de serviço.
+* **Tracing distribuído**: rastreamento do caminho completo de uma requisição através de múltiplos serviços (especialmente relevante em arquiteturas de microsserviços, vistas no [Capítulo 4](04_projeto_arquitetura.md)), essencial para diagnosticar problemas de desempenho ou falhas que atravessam fronteiras de serviço.
 
 Sem observabilidade adequada, manutenção corretiva vira um exercício de tentativa e erro: descobrir o que está errado em produção depende de conseguir enxergar, com dados reais, o que o sistema está de fato fazendo.
 

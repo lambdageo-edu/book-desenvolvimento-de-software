@@ -2,17 +2,17 @@
 
 ## ⌨️ Da arquitetura ao código
 
-Implementação é o processo de traduzir um projeto em um programa executável. Parece a etapa mais "mecânica" do processo de software, mas é aqui que a maior parte das decisões do dia a dia acontece — e onde a qualidade acumulada (ou a falta dela) determina o quão fácil (ou doloroso) será manter o sistema nos próximos anos.
+Implementação é o processo de traduzir um projeto em um programa executável. Parece a etapa mais "mecânica" do processo de software, mas é aqui que a maior parte das decisões do dia a dia acontece, e é onde a qualidade acumulada (ou a falta dela) determina o quão fácil (ou doloroso) será manter o sistema nos próximos anos.
 
 ## 🧹 Clean code: por que importa
 
-O termo *clean code* foi popularizado pelo livro homônimo de Robert C. Martin (2008), mas a ideia é anterior e simples: **código é lido muito mais vezes do que é escrito**. Um desenvolvedor gasta boa parte do seu tempo lendo e entendendo código existente — próprio ou de outros — antes de conseguir modificá-lo com segurança. Código difícil de ler tem um custo real e recorrente, mesmo quando "funciona".
+O termo *clean code* foi popularizado pelo livro homônimo de Robert C. Martin (2008), mas a ideia é anterior e simples: **código é lido muito mais vezes do que é escrito**. Um desenvolvedor gasta boa parte do seu tempo lendo e entendendo código existente, próprio ou de outros, antes de conseguir modificá-lo com segurança. Código difícil de ler tem um custo real e recorrente, mesmo quando "funciona".
 
 Algumas práticas amplamente aceitas de código limpo:
 
 * **Nomes que revelam intenção**: `dias_desde_ultimo_login` comunica mais que `d`. O tempo economizado por nomes ruins na hora de escrever é pago, com juros, por quem lê depois.
 * **Funções pequenas e com um único propósito**: uma função que faz "uma coisa" é mais fácil de testar, entender e reutilizar do que uma função de 200 linhas que faz cinco coisas.
-* **Evitar duplicação (princípio DRY — *Don't Repeat Yourself*, de Hunt e Thomas)**: lógica duplicada em vários lugares significa que uma correção precisa ser lembrada e replicada em todos eles.
+* **Evitar duplicação (princípio DRY, *Don't Repeat Yourself*, de Hunt e Thomas)**: lógica duplicada em vários lugares significa que uma correção precisa ser lembrada e replicada em todos eles.
 * **Comentários que explicam o "porquê", não o "o quê"**: se o código precisa de um comentário para explicar o que ele faz, muitas vezes é sinal de que ele poderia ser reescrito de forma mais clara. Comentários são mais valiosos quando explicam uma decisão não óbvia ("usamos X em vez de Y por causa da limitação Z da API externa").
 
 ### Efeitos colaterais
@@ -34,7 +34,7 @@ Quem chama `senha_confere` para confirmar uma operação não espera abrir uma s
 Robert C. Martin propõe deixar o código um pouco mais limpo do que o encontrou: um nome melhor, uma duplicação removida, um comentário desatualizado apagado. Assim a limpeza não fica para um grande dia que não chega. Mantenha o passo pequeno e coberto por testes, e separe-o em um *commit* próprio: misturar limpeza ampla com mudança de comportamento dificulta a revisão. O [Capítulo 8](08_evolucao_manutencao.md) trata de refatoração e débito técnico.
 
 !!! warning "Clean code não é dogma"
-    Regras de estilo (como "funções devem ter no máximo N linhas") são heurísticas úteis, não leis absolutas. O objetivo final é sempre a legibilidade e a manutenibilidade — se seguir uma regra à risca torna o código pior, a regra perde.
+    Regras de estilo (como "funções devem ter no máximo N linhas") são heurísticas úteis, não leis absolutas. O objetivo final é sempre a legibilidade e a manutenibilidade: se seguir uma regra à risca torna o código pior, a regra perde.
 
 ## 👀 Revisão de código (code review)
 
@@ -42,7 +42,7 @@ Revisão de código é a prática de um ou mais colegas lerem e comentarem uma m
 
 Benefícios da revisão de código (um estudo na Microsoft mostra que, além de achar defeitos, ela serve à troca de conhecimento: [Bacchelli e Bird, 2013](https://www.microsoft.com/en-us/research/?p=164195)):
 
-* **Detecção de defeitos** antes que cheguem à produção — mais barata do que corrigir depois.
+* **Detecção de defeitos** antes que cheguem à produção, quando corrigir custa menos.
 * **Disseminação de conhecimento** sobre o sistema entre os membros do time, reduzindo o risco de conhecimento concentrado em uma única pessoa (*bus factor* baixo). Também apoia a **propriedade coletiva** do código, prática do XP ([Capítulo 2](02_processos_desenvolvimento.md)).
 * **Consistência de estilo e de decisões de projeto** ao longo do código.
 * **Aprendizado mútuo**, especialmente entre desenvolvedores mais e menos experientes.
@@ -50,7 +50,7 @@ Benefícios da revisão de código (um estudo na Microsoft mostra que, além de 
 Boas práticas de revisão:
 
 * Mudanças pequenas e focadas são mais fáceis (e mais rápidas) de revisar bem do que um *pull request* gigante que mistura várias funcionalidades.
-* Comentários devem ser específicos e, idealmente, sugerir uma alternativa — não apenas apontar um problema.
+* Comentários devem ser específicos e, idealmente, sugerir uma alternativa, e não apenas apontar um problema.
 * Separar comentários bloqueantes ("isso precisa mudar antes de aprovar") de sugestões ("isso é uma ideia, mas não bloqueio por causa disso") evita fricção desnecessária.
 
 ## 🔐 Código seguro
@@ -444,15 +444,15 @@ Um assistente de IA pode ajudar a interpretar um *traceback*. Antes de colá-lo,
 
 ## 🤖 Revisando código gerado por IA
 
-Assistentes e agentes de codificação (GitHub Copilot, Claude Code, Cursor e equivalentes) já fazem parte do dia a dia de boa parte dos times de desenvolvimento, gerando desde trechos pontuais até *pull requests* inteiros. Isso não elimina a necessidade de revisão de código — pelo contrário, muda o que a revisão precisa verificar:
+Assistentes e agentes de codificação (GitHub Copilot, Claude Code, Cursor e equivalentes) já fazem parte do dia a dia de boa parte dos times de desenvolvimento, gerando desde trechos pontuais até *pull requests* inteiros. Isso não elimina a necessidade de revisão de código. Pelo contrário, muda o que a revisão precisa verificar:
 
 * **O volume de código por *pull request* tende a aumentar** quando parte dele é gerada por IA, o que reforça (não enfraquece) a boa prática de manter mudanças pequenas e focadas.
 * **Código gerado pode "parecer" correto sem ser**: sintaticamente limpo, bem nomeado, mas resolvendo um problema ligeiramente diferente do pedido, ou ignorando uma restrição de negócio que não estava explícita no prompt. Revisar significa validar a lógica contra o requisito real, não apenas a legibilidade do código.
-* **Rastreabilidade da autoria não substitui responsabilidade**: quem abre o *pull request* — humano ou agente supervisionado por um humano — continua responsável por entender e defender a mudança na revisão, não apenas por tê-la solicitado a uma ferramenta.
-* **Análise estática (próxima seção) se torna ainda mais importante** como primeira linha de defesa mecânica, liberando a revisão humana para focar em design, lógica de negócio e nas armadilhas acima — a mesma divisão entre máquina e pessoa explicada a seguir, agora com mais volume de código passando por ela.
+* **Rastreabilidade da autoria não substitui responsabilidade**: quem abre o *pull request*, humano ou agente supervisionado por um humano, continua responsável por entender e defender a mudança na revisão, não apenas por tê-la solicitado a uma ferramenta.
+* **Análise estática (próxima seção) se torna ainda mais importante** como primeira linha de defesa mecânica, liberando a revisão humana para focar em design, lógica de negócio e nas armadilhas acima. É a mesma divisão entre máquina e pessoa explicada a seguir, agora com mais volume de código passando por ela.
 
 !!! tip "IA muda o \"como\", não o \"porquê\" da revisão"
-    Os benefícios listados na seção [Revisão de código](#revisao-de-codigo-code-review) — detecção de defeitos, disseminação de conhecimento, consistência, aprendizado — continuam os mesmos independentemente de quem (ou o quê) escreveu o código. O que muda é o volume e o tipo de atenção que o revisor precisa dedicar a cada mudança.
+    Os benefícios listados na seção [Revisão de código](#revisao-de-codigo-code-review) (detecção de defeitos, disseminação de conhecimento, consistência, aprendizado) continuam os mesmos independentemente de quem (ou o quê) escreveu o código. O que muda é o volume e o tipo de atenção que o revisor precisa dedicar a cada mudança.
 
 ### O que a pesquisa já mostrou
 
@@ -469,7 +469,7 @@ Antes de colar algo num assistente, ou de dar a um agente acesso a uma pasta, ve
 
 ## 🔍 Análise estática de código
 
-Ferramentas de **análise estática** examinam o código sem executá-lo, procurando por padrões problemáticos: bugs comuns, padrões inseguros, violações de estilo, complexidade excessiva. Elas complementam — não substituem — a revisão humana, automatizando a detecção de problemas mecânicos e liberando revisores para focar em design e lógica de negócio. Quando o foco é segurança, esse tipo de análise é chamado de **SAST** (*Static Application Security Testing*).
+Ferramentas de **análise estática** examinam o código sem executá-lo, procurando por padrões problemáticos: bugs comuns, padrões inseguros, violações de estilo, complexidade excessiva. Elas complementam a revisão humana, sem substituí-la, automatizando a detecção de problemas mecânicos e liberando revisores para focar em design e lógica de negócio. Quando o foco é segurança, esse tipo de análise é chamado de **SAST** (*Static Application Security Testing*).
 
 Categorias comuns de ferramentas, com exemplos do ecossistema Python:
 
@@ -487,7 +487,7 @@ Duas outras verificações automáticas complementam a análise do código e nã
 | **Análise de dependências (SCA)** | Vulnerabilidades conhecidas nas bibliotecas que o projeto usa | `pip-audit`, GitHub Dependabot |
 | **Varredura de segredos** | Senhas, tokens e chaves gravados no repositório | `gitleaks`, GitHub secret scanning |
 
-A maioria dos times integra essas ferramentas diretamente no pipeline de CI (Capítulo 7), rejeitando automaticamente mudanças que violem regras mínimas de qualidade — tirando a discussão de estilo (tabs vs. espaços, aspas simples vs. duplas) da revisão humana e deixando-a para a ferramenta decidir de forma consistente.
+A maioria dos times integra essas ferramentas diretamente no pipeline de CI ([Capítulo 7](07_integracao_entrega_continua.md)), rejeitando automaticamente mudanças que violem regras mínimas de qualidade. Assim, a discussão de estilo (tabs vs. espaços, aspas simples vs. duplas) sai da revisão humana e fica para a ferramenta decidir de forma consistente.
 
 ## 📏 Medir a qualidade do código
 
@@ -568,7 +568,7 @@ Quando agentes escrevem muito mais código do que alguém consegue ler, quanto c
 * **Robert C. Martin** diz que já não lê o código dos seus agentes e confia nas barreiras que ele precisa atravessar: testes unitários e de aceitação, procedimentos de qualidade, limites de complexidade e de tamanho de módulo, análise de dependências, cobertura e teste de mutação.
 * **Grady Booch** discorda e revisa todo o código gerado. Para ele, métricas não revelam vulnerabilidades, código morto nem oportunidades de refatoração perdidas.
 
-A posição de Martin pressupõe testes e limites que alguém soube definir e que são cobrados de fato. A pesquisa ainda é recente. Um [estudo não revisado por pares](https://arxiv.org/abs/2603.24755), com tarefas em Python, observou que a repetição e a concentração de complexidade tendem a crescer quando agentes estendem várias vezes o próprio código. Um [relatório da GitClear](https://gitclear.com/the_ai_code_quality_maintainability_gap), empresa que vende ferramentas de análise, registra mais blocos duplicados e menos código movido por refatoração entre 2023 e 2026; são tendências simultâneas à adoção da IA, e não prova de que ela as causou.
+A posição de Martin pressupõe testes e limites que alguém soube definir e que são cobrados de fato. A pesquisa ainda é recente. Um [estudo apresentado na NeurIPS 2026](https://arxiv.org/abs/2603.24755), com tarefas em Python, observou que a repetição e a concentração de complexidade tendem a crescer quando agentes estendem várias vezes o próprio código. Um [relatório da GitClear](https://gitclear.com/the_ai_code_quality_maintainability_gap), empresa que vende ferramentas de análise, registra mais blocos duplicados e menos código movido por refatoração entre 2023 e 2026; são tendências simultâneas à adoção da IA, e não prova de que ela as causou.
 
 !!! warning "Métrica que vira meta"
     Quando um número passa a ser cobrado por si só, pessoas e agentes aprendem a satisfazê-lo sem melhorar o código: testes sem asserção sobem a cobertura, e funções fatiadas sem critério baixam a complexidade. É a ideia conhecida como **lei de Goodhart**. Use as métricas para fazer perguntas, acompanhe a tendência e continue revisando o que é crítico.
@@ -604,7 +604,7 @@ Para escolher, pergunte: quantas versões precisam de correção ao mesmo tempo?
 * **Convenção de commits semânticos** (ex: `feat:`, `fix:`, `docs:`, `refactor:`), útil para gerar *changelogs* e comunicar a natureza de uma mudança.
 
 !!! tip "Qualidade de código é um investimento, não um luxo"
-    Times sob pressão de prazo frequentemente cortam revisão de código, testes ou análise estática como forma de "ir mais rápido". Na prática, as pesquisas da DORA (relatórios *State of DevOps*, até 2024) indicam o oposto: times de alto desempenho entregam **mais rápido e com mais qualidade simultaneamente** — a disciplina de qualidade reduz o retrabalho que, no médio prazo, é o que realmente desacelera um time.
+    Times sob pressão de prazo frequentemente cortam revisão de código, testes ou análise estática como forma de "ir mais rápido". Na prática, as pesquisas da DORA (relatórios *State of DevOps*, até 2024) indicam o oposto: times de alto desempenho entregam **mais rápido e com mais qualidade simultaneamente**, porque a disciplina de qualidade reduz o retrabalho que, no médio prazo, é o que realmente desacelera um time.
 
 ---
 
@@ -659,4 +659,4 @@ Para escolher, pergunte: quantas versões precisam de correção ao mesmo tempo?
 * LONG, Tom. *Good Code, Bad Code*. Manning, 2021.
 * BACCHELLI, Alberto; BIRD, Christian. *Expectations, Outcomes, and Challenges of Modern Code Review*. ICSE, 2013 — [microsoft.com/research](https://www.microsoft.com/en-us/research/?p=164195)
 * MCCABE, Thomas J. *A Complexity Measure*. IEEE Transactions on Software Engineering, 1976 — [doi.org](https://doi.org/10.1109/TSE.1976.233837)
-* ORLANSKI, Gabriel et al. *SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon Iterative Tasks*. 2026, não revisado por pares — [arxiv.org/abs/2603.24755](https://arxiv.org/abs/2603.24755)
+* ORLANSKI, Gabriel et al. *SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon Iterative Tasks*. NeurIPS, 2026 — [arxiv.org/abs/2603.24755](https://arxiv.org/abs/2603.24755)

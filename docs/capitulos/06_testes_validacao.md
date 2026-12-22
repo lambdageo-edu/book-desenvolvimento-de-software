@@ -15,15 +15,15 @@ As duas podem discordar. Se o requisito diz que qualquer membro conclui qualquer
 
 Antes de falar em testes, vale distinguir três termos que costumam ser usados de forma intercambiável, mas que têm significados técnicos distintos (a distinção é detalhada por Avizienis e coautores, 2004):
 
-* **Defeito (*fault*/*bug*)**: uma característica estática e incorreta do código-fonte — uma linha escrita errada, uma condição invertida.
+* **Defeito (*fault*/*bug*)**: uma característica estática e incorreta do código-fonte, como uma linha escrita errada ou uma condição invertida.
 * **Erro (*error*)**: um estado interno incorreto do sistema em tempo de execução, causado por um defeito ao ser exercitado.
-* **Falha (*failure*)**: o comportamento observável e incorreto do sistema, visível para o usuário ou para outro sistema — a consequência externa de um erro.
+* **Falha (*failure*)**: o comportamento observável e incorreto do sistema, visível para o usuário ou para outro sistema. É a consequência externa de um erro.
 
 Um defeito pode existir no código por anos sem nunca causar uma falha, se o caminho de código que o contém nunca for exercitado com as condições certas. Testes automatizados existem justamente para aumentar a chance de descobrir defeitos **antes** que eles se tornem falhas em produção.
 
 ## 🔬 Inspeções e revisões
 
-Nem todo defeito é encontrado executando o código. **Inspeções** e **revisões** (Capítulo 5) são técnicas de verificação estática — analisar o código sem executá-lo — e são complementares aos testes: uma inspeção pode encontrar um problema de lógica que um teste mal escrito não cobriria, e vice-versa. Times maduros combinam as duas abordagens: revisão de código para design e lógica, análise estática (Capítulo 5) para padrões mecânicos, e testes automatizados para comportamento em tempo de execução.
+Nem todo defeito é encontrado executando o código. **Inspeções** e **revisões** ([Capítulo 5](05_implementacao_qualidade.md)) são técnicas de verificação estática, que analisam o código sem executá-lo, e são complementares aos testes: uma inspeção pode encontrar um problema de lógica que um teste mal escrito não cobriria, e vice-versa. Times maduros combinam as duas abordagens: revisão de código para design e lógica, análise estática para padrões mecânicos, e testes automatizados para comportamento em tempo de execução.
 
 ## 🔺 A pirâmide de testes
 
@@ -40,12 +40,12 @@ A **pirâmide de testes**, popularizada por Mike Cohn, organiza os testes automa
         unit["Unitários<br/>muitos, rápidos e isolados"]:6
     ```
 
-* **Testes unitários** verificam uma unidade de código isolada (uma função, um método), sem dependências externas reais (banco de dados, rede). São rápidos, numerosos e baratos de manter — a base da pirâmide.
+* **Testes unitários** verificam uma unidade de código isolada (uma função, um método), sem dependências externas reais (banco de dados, rede). São rápidos, numerosos e baratos de manter: são a base da pirâmide.
 * **Testes de integração** verificam a colaboração entre algumas unidades reais, ou entre a aplicação e uma dependência externa real (um banco de dados de teste, por exemplo).
-* **Testes de sistema (ponta a ponta, ou E2E)** verificam o sistema completo, muitas vezes através de suas interfaces externas (API, UI), simulando um uso real de ponta a ponta. São os mais caros de escrever e manter, e os mais lentos de executar — por isso devem ser relativamente poucos, cobrindo os fluxos mais críticos.
+* **Testes de sistema (ponta a ponta, ou E2E)** verificam o sistema completo, muitas vezes através de suas interfaces externas (API, UI), simulando um uso real de ponta a ponta. São os mais caros de escrever e manter, e os mais lentos de executar. Por isso devem ser relativamente poucos, cobrindo os fluxos mais críticos.
 
 !!! warning "O antipadrão do 'cone de sorvete'"
-    Um erro comum é ter muitos testes de ponta a ponta (lentos, frágeis, caros de manter) e poucos testes unitários — o oposto da pirâmide. Isso é chamado de "cone de sorvete", porque o formato é o da pirâmide virada de ponta-cabeça: a suíte de testes fica lenta, instável e cara de manter, exatamente o oposto do que se espera de uma boa suíte de testes.
+    Um erro comum é ter muitos testes de ponta a ponta (lentos, frágeis, caros de manter) e poucos testes unitários, o oposto da pirâmide. Isso é chamado de "cone de sorvete", porque o formato é o da pirâmide virada de ponta-cabeça: a suíte de testes fica lenta, instável e cara de manter, exatamente o oposto do que se espera de uma boa suíte de testes.
 
 !!! note "Nível e objetivo são coisas diferentes"
     Unitário, integração e sistema são **níveis**: dizem quanto do software o teste exercita. **Aceitação** é um **objetivo**: confirmar que o software atende ao que foi combinado. Um teste de aceitação pode ser escrito em mais de um nível.
@@ -54,18 +54,18 @@ A **pirâmide de testes**, popularizada por Mike Cohn, organiza os testes automa
 
 Além da divisão por escopo, testes também se distinguem por **quem** os executa e **quando**, ao longo do ciclo de vida:
 
-* **Testes em desenvolvimento**: escritos e executados pelos próprios desenvolvedores, continuamente, enquanto o código é escrito — testes unitários, de integração e de sistema.
+* **Testes em desenvolvimento**: escritos e executados pelos próprios desenvolvedores, continuamente, enquanto o código é escrito: testes unitários, de integração e de sistema.
 * **Testes de release**: executados por um time (ou processo automatizado) separado, validando uma versão candidata a ser lançada antes de ir para produção.
 * **Testes de usuário**: envolvem usuários reais ou representantes do cliente, tipicamente perto do fim do ciclo:
     * **Teste alfa**: usuários selecionados testam o sistema no ambiente de desenvolvimento, com a equipe observando.
     * **Teste beta**: uma versão é liberada a um grupo maior de usuários reais, em seu próprio ambiente, coletando feedback antes do lançamento geral.
-    * **Teste de aceitação**: o cliente (ou seu representante) valida formalmente que o sistema atende aos requisitos acordados — muitas vezes usando os próprios critérios de aceitação escritos junto com os requisitos (Capítulo 3).
+    * **Teste de aceitação**: o cliente (ou seu representante) valida formalmente que o sistema atende aos requisitos acordados, muitas vezes usando os próprios critérios de aceitação escritos junto com os requisitos ([Capítulo 3](03_especificacao_requisitos.md)).
 
 **Teste de aceitação** e **teste de usabilidade** respondem a perguntas diferentes. O primeiro confere se o sistema faz o que foi combinado. O segundo confere se as pessoas conseguem fazer isso sem ajuda. O teste de usabilidade é tratado no fim deste capítulo.
 
 ### De critério de aceitação a teste
 
-O formato *Dado/Quando/Então* (Gherkin), visto no Capítulo 3, descreve um cenário que pode ser automatizado. Para a API de tarefas usada neste capítulo:
+O formato *Dado/Quando/Então* (Gherkin), visto no [Capítulo 3](03_especificacao_requisitos.md), descreve um cenário que pode ser automatizado. Para a API de tarefas usada neste capítulo:
 
 ```gherkin
 # language: pt
@@ -84,10 +84,10 @@ Ferramentas como Behave ou pytest-bdd ligam cada linha do cenário a uma funçã
 TDD é uma prática (não apenas uma técnica de teste) em que o teste é escrito **antes** do código de produção, seguindo um ciclo curto e repetitivo:
 
 1. **🔴 Red**: escreva um teste para uma funcionalidade que ainda não existe. Ele deve falhar (o código ainda não existe para satisfazê-lo).
-2. **🟢 Green**: escreva o código mínimo necessário para o teste passar — sem se preocupar ainda com elegância.
-3. **🔵 Refactor**: com o teste passando como rede de segurança, melhore o código (Capítulo 5) sem mudar seu comportamento externo.
+2. **🟢 Green**: escreva o código mínimo necessário para o teste passar, sem se preocupar ainda com elegância.
+3. **🔵 Refactor**: com o teste passando como rede de segurança, melhore o código ([Capítulo 5](05_implementacao_qualidade.md)) sem mudar seu comportamento externo.
 
-A promessa do TDD não é "ter mais testes" — é que escrever o teste primeiro força a pensar na interface e no comportamento esperado antes dos detalhes de implementação, e garante que todo código de produção tenha, desde o nascimento, um teste que o cubra.
+A promessa do TDD não é "ter mais testes". É que escrever o teste primeiro força a pensar na interface e no comportamento esperado antes dos detalhes de implementação, e garante que todo código de produção tenha, desde o nascimento, um teste que o cubra.
 
 ---
 
@@ -106,7 +106,7 @@ pip install fastapi "uvicorn[standard]" pytest httpx2 pytest-cov
 ```
 
 !!! note "Por que `httpx2`?"
-    O `TestClient` do FastAPI (usado nos testes abaixo) é construído sobre o `httpx2` — a continuação, sob nova manutenção, do projeto `httpx`, que hoje está com atividade limitada. É essa biblioteca que permite simular requisições à API sem precisar de um servidor rodando de verdade durante os testes. Instalar apenas o `httpx` (sem o `httpx2`) ainda funciona, mas gera um aviso de depreciação a cada execução da suíte de testes.
+    O `TestClient` do FastAPI (usado nos testes abaixo) é construído sobre o `httpx2`. Ele é a continuação, sob nova manutenção, do projeto `httpx`, que hoje está com atividade limitada. É essa biblioteca que permite simular requisições à API sem precisar de um servidor rodando de verdade durante os testes. Instalar apenas o `httpx` (sem o `httpx2`) ainda funciona, mas gera um aviso de depreciação a cada execução da suíte de testes.
 
 ### A aplicação: `app/main.py`
 
@@ -237,7 +237,7 @@ def test_concluir_tarefa_muda_status():
     assert resposta.json()["concluida"] is True
 ```
 
-Repare que cada teste segue implicitamente o padrão **Arrange-Act-Assert**: prepara os dados de entrada, executa a ação sob teste, e verifica o resultado — uma estrutura que vale a pena manter explícita mesmo quando o código não a nomeia.
+Repare que cada teste segue implicitamente o padrão **Arrange-Act-Assert**: prepara os dados de entrada, executa a ação sob teste, e verifica o resultado. É uma estrutura que vale a pena manter explícita mesmo quando o código não a nomeia.
 
 Esses testes fazem requisições à API inteira, por meio do `TestClient`. São, portanto, **testes de API**, que atravessam rota, validação e regra juntas, e não testes unitários. Como a aplicação guarda as tarefas em memória, a *fixture* `estado_limpo` zera esse estado antes de cada teste, para que o resultado de um não dependa dos anteriores.
 
@@ -269,7 +269,7 @@ TOTAL                32      2    94%
 94% de cobertura é um bom resultado, mas repare que o relatório aponta exatamente **quais** linhas não foram exercitadas (`Missing: 41, 48`). A linha 41 é o retorno de sucesso de `obter_tarefa`: nenhum teste busca por `id` uma tarefa que existe. A linha 48 é o erro 404 de `concluir_tarefa`: nenhum teste tenta concluir uma tarefa inexistente. A cobertura conta qualquer execução da linha, direta ou indireta, portanto uma linha listada como `Missing` não foi executada por teste algum. Esse é o valor de medir cobertura: não é uma meta a perseguir por si só, mas um mapa de quais partes do comportamento ainda não têm uma rede de segurança.
 
 !!! danger "Cobertura alta não é sinônimo de bons testes"
-    100% de cobertura significa apenas que toda linha foi **executada** por algum teste — não que o comportamento foi **verificado** corretamente. É possível ter cobertura total com testes que não fazem nenhuma asserção significativa. Use cobertura para encontrar código não testado, nunca como meta isolada de qualidade.
+    100% de cobertura significa apenas que toda linha foi **executada** por algum teste, e não que o comportamento foi **verificado** corretamente. É possível ter cobertura total com testes que não fazem nenhuma asserção significativa. Use cobertura para encontrar código não testado, nunca como meta isolada de qualidade.
 
 ### Praticando TDD nesta API
 
@@ -281,9 +281,9 @@ Com a API montada, como exercício de TDD, tente adicionar um endpoint `DELETE /
 
 ## 🤖 Testes gerados por IA
 
-Assistentes de codificação são cada vez mais usados para gerar testes automaticamente a partir do código de produção — uma forma rápida de aumentar cobertura numérica. O alerta acima vale com ainda mais força nesse caso: um teste gerado a partir do código existente tende a **confirmar o que o código já faz**, inclusive quando o código tem um defeito, em vez de verificar o que o código **deveria** fazer segundo o requisito. É o oposto do espírito do TDD (visto acima), em que o teste nasce do requisito, antes do código existir.
+Assistentes de codificação são cada vez mais usados para gerar testes automaticamente a partir do código de produção, uma forma rápida de aumentar a cobertura numérica. O alerta acima vale com ainda mais força nesse caso: um teste gerado a partir do código existente tende a **confirmar o que o código já faz**, inclusive quando o código tem um defeito, em vez de verificar o que o código **deveria** fazer segundo o requisito. É o oposto do espírito do TDD (visto acima), em que o teste nasce do requisito, antes do código existir.
 
-Isso não invalida o uso de IA para gerar testes — apenas desloca a responsabilidade do desenvolvedor: ler e validar cada teste gerado contra o comportamento esperado (não contra o comportamento atual do código) continua sendo indispensável antes de aceitar a mudança na suíte.
+Isso não invalida o uso de IA para gerar testes. Apenas desloca a responsabilidade do desenvolvedor: ler e validar cada teste gerado contra o comportamento esperado (não contra o comportamento atual do código) continua sendo indispensável antes de aceitar a mudança na suíte.
 
 ## 🔐 Da história de abuso ao teste
 

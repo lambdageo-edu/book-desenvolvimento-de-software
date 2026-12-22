@@ -2,28 +2,28 @@
 
 ## 🔗 Por que integração contínua
 
-**Integração contínua (CI — *Continuous Integration*)** é a prática de integrar mudanças de código na branch principal com frequência (idealmente, várias vezes ao dia), com cada integração validada automaticamente por um pipeline que compila, analisa e testa o código.
+**Integração contínua (CI, *Continuous Integration*)** é a prática de integrar mudanças de código na branch principal com frequência (idealmente, várias vezes ao dia), com cada integração validada automaticamente por um pipeline que compila, analisa e testa o código.
 
-A motivação original, descrita por Martin Fowler há mais de duas décadas, é simples: quanto mais tempo uma mudança fica isolada em uma branch separada, mais ela diverge do resto do código, e mais doloroso (e arriscado) se torna integrá-la depois — o clássico problema de "*merge hell*". Integrar cedo e com frequência transforma um grande risco ocasional em um risco pequeno e constante, muito mais fácil de gerenciar.
+A motivação original, descrita por Martin Fowler há mais de duas décadas, é simples: quanto mais tempo uma mudança fica isolada em uma branch separada, mais ela diverge do resto do código, e mais doloroso (e arriscado) se torna integrá-la depois: é o clássico problema de "*merge hell*". Integrar cedo e com frequência transforma um grande risco ocasional em um risco pequeno e constante, muito mais fácil de gerenciar.
 
-**Entrega contínua (CD — *Continuous Delivery*)** estende essa ideia: se toda mudança validada no pipeline está, por definição, em um estado potencialmente pronto para produção, o processo de colocá-la em produção também pode — e deve — ser automatizado. A diferença entre *Continuous Delivery* e *Continuous Deployment* é sutil, mas importante:
+**Entrega contínua (CD, *Continuous Delivery*)** estende essa ideia: se toda mudança validada no pipeline está, por definição, em um estado potencialmente pronto para produção, o processo de colocá-la em produção também pode, e deve, ser automatizado. A diferença entre *Continuous Delivery* e *Continuous Deployment* é sutil, mas importante:
 
 * **Continuous Delivery**: toda mudança aprovada pelo pipeline está pronta para ir a produção a qualquer momento, mas o deploy em si ainda pode exigir uma aprovação manual (ex: um ambiente protegido do GitHub com revisores obrigatórios), útil quando há razões de negócio, como janelas de manutenção ou *compliance*, para controlar o momento.
-* **Continuous Deployment**: toda mudança aprovada pelo pipeline vai para produção **automaticamente**, sem intervenção humana — o nível mais alto de automação, e o que exige a suíte de testes mais confiável, além de formas de reduzir o risco, como *feature flags* e liberação gradual (veja adiante).
+* **Continuous Deployment**: toda mudança aprovada pelo pipeline vai para produção **automaticamente**, sem intervenção humana. É o nível mais alto de automação, e o que exige a suíte de testes mais confiável, além de formas de reduzir o risco, como *feature flags* e liberação gradual (veja adiante).
 
 ## 🏗️ Anatomia de um pipeline
 
-Um pipeline de CI/CD típico encadeia estágios, cada um servindo de "portão de qualidade" para o próximo — se um estágio falha, o pipeline para ali, e a mudança não avança:
+Um pipeline de CI/CD típico encadeia estágios, cada um servindo de "portão de qualidade" para o próximo: se um estágio falha, o pipeline para ali, e a mudança não avança:
 
 1. **Build**: compilar o código (ou, em linguagens interpretadas como Python, instalar dependências e validar que o pacote pode ser construído).
-2. **Análise estática**: rodar linters, formatadores e verificadores de tipo (Capítulo 5).
-3. **Testes automatizados**: rodar a suíte de testes (Capítulo 6), tipicamente com um limite mínimo de cobertura.
-4. **Empacotamento**: construir um artefato de deploy — no ecossistema moderno, quase sempre uma imagem de contêiner.
+2. **Análise estática**: rodar linters, formatadores e verificadores de tipo ([Capítulo 5](05_implementacao_qualidade.md)).
+3. **Testes automatizados**: rodar a suíte de testes ([Capítulo 6](06_testes_validacao.md)), tipicamente com um limite mínimo de cobertura.
+4. **Empacotamento**: construir um artefato de deploy, hoje quase sempre uma imagem de contêiner.
 5. **Deploy**: publicar o artefato em um ambiente (homologação, produção), com estratégia de rollout controlada.
 
 ## 🧑‍💻 Hands-on: pipeline de CI para a API de tarefas
 
-Vamos construir um pipeline de GitHub Actions para a API de tarefas do Capítulo 6, cobrindo lint, formatação, verificação de tipos, testes com cobertura mínima obrigatória e build de uma imagem de contêiner.
+Vamos construir um pipeline de GitHub Actions para a API de tarefas do [Capítulo 6](06_testes_validacao.md), cobrindo lint, formatação, verificação de tipos, testes com cobertura mínima obrigatória e build de uma imagem de contêiner.
 
 ### Estrutura do projeto
 
@@ -124,7 +124,7 @@ jobs:
 
 Repare na estrutura: `on` define os gatilhos (aqui, todo `push` ou `pull_request` para `main`); `jobs.test.steps` é a sequência de passos executados em uma máquina virtual limpa do GitHub a cada execução. O job `imagem` declara `needs: test`, portanto só roda se o job de testes passar. A *action* `actions/setup-python` com `cache: "pip"` acelera execuções futuras reaproveitando o cache de dependências entre pipelines.
 
-O parâmetro `--cov-fail-under=80` faz o próprio comando de teste **falhar** se a cobertura cair abaixo de 80% — transformando um limite de qualidade em um portão automático do pipeline, em vez de depender de alguém checar o relatório manualmente.
+O parâmetro `--cov-fail-under=80` faz o próprio comando de teste **falhar** se a cobertura cair abaixo de 80%. Assim, um limite de qualidade vira um portão automático do pipeline, em vez de depender de alguém conferir o relatório.
 
 ### Empacotando em um contêiner: `Dockerfile`
 
@@ -163,7 +163,7 @@ __pycache__/
 Alguns cuidados de boas práticas embutidos neste `Dockerfile`:
 
 * **Imagem base `slim`**: reduz o tamanho da imagem final e a superfície de ataque, evitando pacotes desnecessários presentes na imagem completa.
-* **Copiar `requirements.txt` antes do código da aplicação**: aproveita o cache de camadas do Docker — se apenas o código muda (e não as dependências), a camada de instalação de dependências não precisa ser refeita a cada build.
+* **Copiar `requirements.txt` antes do código da aplicação**: aproveita o cache de camadas do Docker: se apenas o código muda (e não as dependências), a camada de instalação de dependências não precisa ser refeita a cada build.
 * **`--no-cache-dir`**: evita que o `pip` guarde um cache de pacotes dentro da imagem, mantendo-a menor.
 * **Usuário sem privilégios (`USER appuser`)**: por padrão o processo roda como `root` dentro do contêiner. Trocar o usuário limita o estrago caso a aplicação seja comprometida.
 * **Só as dependências de execução**: a imagem instala `requirements.txt`, sem `pytest` nem `ruff`.
@@ -189,12 +189,12 @@ Para ir além deste `Dockerfile`, veja o tutorial [Otimização de imagens: dese
 
 Automatizar o deploy não significa "publicar tudo de uma vez para todo mundo". Estratégias comuns para reduzir o risco de um deploy automatizado:
 
-* **[Blue-Green Deployment](https://www.martinfowler.com/bliki/BlueGreenDeployment.html)**: mantém dois ambientes de produção idênticos (azul e verde); o tráfego é roteado para um deles enquanto o outro recebe a nova versão, e a troca de tráfego é uma operação quase instantânea — com rollback igualmente rápido, se necessário.
+* **[Blue-Green Deployment](https://www.martinfowler.com/bliki/BlueGreenDeployment.html)**: mantém dois ambientes de produção idênticos (azul e verde); o tráfego é roteado para um deles enquanto o outro recebe a nova versão, e a troca de tráfego é uma operação quase instantânea, com rollback igualmente rápido, se necessário.
 * **[Canary Release](https://www.martinfowler.com/bliki/CanaryRelease.html)**: a nova versão é liberada para uma pequena fatia do tráfego real (ex: 5%) antes de ser expandida gradualmente para 100%, monitorando métricas de erro a cada passo.
-* **[Feature Flags](https://martinfowler.com/articles/feature-toggles.html)**: o código de uma nova funcionalidade já está em produção, mas desligado por uma configuração — permitindo separar o **deploy** do código (uma operação técnica) do **lançamento** da funcionalidade (uma decisão de produto), e habilitar a funcionalidade gradualmente ou apenas para usuários específicos.
+* **[Feature Flags](https://martinfowler.com/articles/feature-toggles.html)**: o código de uma nova funcionalidade já está em produção, mas desligado por uma configuração. Isso permite separar o **deploy** do código (uma operação técnica) do **lançamento** da funcionalidade (uma decisão de produto), e habilitar a funcionalidade gradualmente ou apenas para usuários específicos.
 
 !!! tip "Deploy frequente reduz risco, não aumenta"
-    É comum a intuição de que "fazer deploy com mais frequência é mais arriscado". A evidência das pesquisas da DORA (relatórios *State of DevOps*, até 2024) aponta o contrário: deploys pequenos e frequentes são mais fáceis de testar, mais fáceis de reverter e mais fáceis de depurar (menos mudanças acumuladas por deploy) do que grandes lançamentos espaçados — que concentram risco em vez de distribuí-lo.
+    É comum a intuição de que "fazer deploy com mais frequência é mais arriscado". A evidência das pesquisas da DORA (relatórios *State of DevOps*, até 2024) aponta o contrário: deploys pequenos e frequentes são mais fáceis de testar, mais fáceis de reverter e mais fáceis de depurar (menos mudanças acumuladas por deploy) do que grandes lançamentos espaçados, que concentram risco em vez de distribuí-lo.
 
 ## 🛡️ Segurança no pipeline
 
@@ -412,9 +412,9 @@ O `compose.yaml` é um exemplo de **infraestrutura como código**: o ambiente é
 
 ## 🤖 Agentes de codificação e o pipeline
 
-Uma tendência recente é a de agentes de codificação que não apenas sugerem trechos de código, mas abrem *pull requests* completos de forma autônoma — recebendo uma tarefa (ex: uma *issue* do GitHub), explorando o repositório, implementando a mudança, e submetendo-a para revisão. Do ponto de vista do pipeline de CI/CD, isso não muda a arquitetura discutida neste capítulo: um *pull request* aberto por um agente passa pelos mesmos portões de qualidade — lint, testes, cobertura mínima — que um *pull request* aberto por uma pessoa.
+Uma tendência recente é a de agentes de codificação que não apenas sugerem trechos de código, mas abrem *pull requests* completos de forma autônoma: recebem uma tarefa (ex: uma *issue* do GitHub), exploram o repositório, implementam a mudança e a submetem para revisão. Do ponto de vista do pipeline de CI/CD, isso não muda a arquitetura discutida neste capítulo: um *pull request* aberto por um agente passa pelos mesmos portões de qualidade (lint, testes, cobertura mínima) que um *pull request* aberto por uma pessoa.
 
-O que muda é a importância desses portões automatizados como linha de defesa: se o volume de *pull requests* aumenta porque parte deles é gerada por agentes (Capítulo 5), o pipeline de CI se torna a garantia consistente de que nenhuma mudança — humana ou não — chega à branch principal sem passar pelos mesmos critérios mínimos de qualidade.
+O que muda é a importância desses portões automatizados como linha de defesa: se o volume de *pull requests* aumenta porque parte deles é gerada por agentes ([Capítulo 5](05_implementacao_qualidade.md)), o pipeline de CI se torna a garantia consistente de que nenhuma mudança, humana ou não, chega à branch principal sem passar pelos mesmos critérios mínimos de qualidade.
 
 Um agente com acesso ao repositório traz um risco novo. Ele lê *issues*, comentários, páginas e arquivos, e um texto malicioso nesses lugares pode ser interpretado como instrução (*prompt injection*). Se o agente tiver permissões demais (*excessive agency*), o estrago é maior. Esses dois riscos estão entre os três primeiros do [OWASP Top 10 para aplicações com LLM, edição de 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/). Medidas práticas:
 
