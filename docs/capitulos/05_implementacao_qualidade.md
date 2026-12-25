@@ -430,11 +430,22 @@ Com `pytest --pdb`, o depurador abre no ponto em que um teste falha. Editores co
 
 ### Quando começou?
 
-Se funcionava e deixou de funcionar, o [`git bisect`](https://git-scm.com/docs/git-bisect/2.52.0) procura, por busca binária, o *commit* que introduziu o problema:
+Se funcionava e deixou de funcionar, o [`git bisect`](https://git-scm.com/docs/git-bisect/2.52.0) procura, por busca binária, o *commit* que introduziu o problema. Ele precisa de um teste de **regressão**: um que passava no *commit* bom e falha no ruim. O `test_resumo.py` acima não serve, porque descreve um comportamento que ainda não existe e falharia em todos os *commits*, levando a busca a apontar o errado.
+
+Suponha que, na versão `v1.2.0`, um projeto com quatro tarefas e dois membros mostrava "2.0 tarefas por membro", e hoje mostra outra coisa. Grave essa expectativa em `test_regressao.py`:
+
+```python
+from relatorio import resumo
+
+
+def test_media_de_projeto_com_membros():
+    projeto = {"tarefas": ["a", "b", "c", "d"], "membros": ["ana", "bia"]}
+    assert resumo(projeto) == "2.0 tarefas por membro"
+```
 
 ```bash
 git bisect start HEAD v1.2.0 --   # HEAD tem o defeito; v1.2.0 não tinha
-git bisect run pytest -q test_resumo.py
+git bisect run pytest -q test_regressao.py
 git bisect reset                  # volta para onde você estava
 ```
 
