@@ -314,14 +314,17 @@ E acrescente, depois do passo do Trivy:
         if: github.event_name == 'push'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IMAGEM: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          REPOSITORIO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
         run: |
+          # O registro só aceita minúsculas, e o nome do dono pode ter maiúsculas.
+          IMAGEM="ghcr.io/${REPOSITORIO,,}:$COMMIT"
           echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker tag api-tarefas "$IMAGEM"
           docker push "$IMAGEM"
 ```
 
-Assim, só é publicada a imagem que passou pelos testes e pela varredura, e apenas em `push` para a `main`. A etiqueta com o identificador do *commit* diz de que código ela saiu. O nome da imagem precisa estar em minúsculas.
+Assim, só é publicada a imagem que passou pelos testes e pela varredura, e apenas em `push` para a `main`. A etiqueta com o identificador do *commit* diz de que código ela saiu. O nome da imagem precisa estar em minúsculas, e um dono como `LambdaGeo` não está: `${REPOSITORIO,,}`, recurso do Bash, converte o nome antes de usá-lo.
 
 ### Versões e releases
 
