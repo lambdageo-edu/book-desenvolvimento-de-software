@@ -1743,13 +1743,16 @@
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">github.event_name == 'push'</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">        </span><span class="nt">env</span><span class="p">:</span>
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">          </span><span class="nt">TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.GITHUB_TOKEN }}</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">          </span><span class="nt">IMAGEM</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/${{ github.repository }}:${{ github.sha }}</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">          </span><span class="no">echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">          </span><span class="no">docker tag api-tarefas "$IMAGEM"</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">          </span><span class="no">docker push "$IMAGEM"</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">          </span><span class="nt">REPOSITORIO</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ github.repository }}</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">          </span><span class="nt">COMMIT</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ github.sha }}</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">          </span><span class="no"># O registro só aceita minúsculas, e o nome do dono pode ter maiúsculas.</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">          </span><span class="no">IMAGEM="ghcr.io/${REPOSITORIO,,}:$COMMIT"</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">          </span><span class="no">echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">          </span><span class="no">docker tag api-tarefas "$IMAGEM"</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">          </span><span class="no">docker push "$IMAGEM"</span>
 </code></pre></div>
-<p>Assim, só é publicada a imagem que passou pelos testes e pela varredura, e apenas em <code>push</code> para a <code>main</code>. A etiqueta com o identificador do <em>commit</em> diz de que código ela saiu. O nome da imagem precisa estar em minúsculas.</p>
+<p>Assim, só é publicada a imagem que passou pelos testes e pela varredura, e apenas em <code>push</code> para a <code>main</code>. A etiqueta com o identificador do <em>commit</em> diz de que código ela saiu. O nome da imagem precisa estar em minúsculas, e um dono como <code>LambdaGeo</code> não está: <code>${REPOSITORIO,,}</code>, recurso do Bash, converte o nome antes de usá-lo.</p>
 <h3 id="versoes-e-releases">Versões e releases<a class="headerlink" href="#versoes-e-releases" title="Permanent link">&para;</a></h3>
 <p>Quem usa o sistema precisa saber o que mudou. O <a href="https://semver.org/lang/pt-BR/">versionamento semântico</a> usa três números, <code>MAIOR.MENOR.CORREÇÃO</code>:</p>
 <table>

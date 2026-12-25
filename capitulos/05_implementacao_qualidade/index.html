@@ -2251,10 +2251,18 @@
 </table>
 <p>Com <code>pytest --pdb</code>, o depurador abre no ponto em que um teste falha. Editores costumam oferecer os mesmos recursos com uma interface gráfica. Remova os <code>breakpoint()</code> antes do <em>commit</em>. Em produção não se depura parando o programa: usam-se os <em>logs</em> (<a href="../08_evolucao_manutencao/">Capítulo 8</a>).</p>
 <h3 id="quando-comecou">Quando começou?<a class="headerlink" href="#quando-comecou" title="Permanent link">&para;</a></h3>
-<p>Se funcionava e deixou de funcionar, o <a href="https://git-scm.com/docs/git-bisect/2.52.0"><code>git bisect</code></a> procura, por busca binária, o <em>commit</em> que introduziu o problema:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git<span class="w"> </span>bisect<span class="w"> </span>start<span class="w"> </span>HEAD<span class="w"> </span>v1.2.0<span class="w"> </span>--<span class="w">   </span><span class="c1"># HEAD tem o defeito; v1.2.0 não tinha</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>git<span class="w"> </span>bisect<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_resumo.py
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>git<span class="w"> </span>bisect<span class="w"> </span>reset<span class="w">                  </span><span class="c1"># volta para onde você estava</span>
+<p>Se funcionava e deixou de funcionar, o <a href="https://git-scm.com/docs/git-bisect/2.52.0"><code>git bisect</code></a> procura, por busca binária, o <em>commit</em> que introduziu o problema. Ele precisa de um teste de <strong>regressão</strong>: um que passava no <em>commit</em> bom e falha no ruim. O <code>test_resumo.py</code> acima não serve, porque descreve um comportamento que ainda não existe e falharia em todos os <em>commits</em>, levando a busca a apontar o errado.</p>
+<p>Suponha que, na versão <code>v1.2.0</code>, um projeto com quatro tarefas e dois membros mostrava "2.0 tarefas por membro", e hoje mostra outra coisa. Grave essa expectativa em <code>test_regressao.py</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">relatorio</span><span class="w"> </span><span class="kn">import</span> <span class="n">resumo</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_media_de_projeto_com_membros</span><span class="p">():</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="n">projeto</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"tarefas"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">],</span> <span class="s2">"membros"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ana"</span><span class="p">,</span> <span class="s2">"bia"</span><span class="p">]}</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="k">assert</span> <span class="n">resumo</span><span class="p">(</span><span class="n">projeto</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2.0 tarefas por membro"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>git<span class="w"> </span>bisect<span class="w"> </span>start<span class="w"> </span>HEAD<span class="w"> </span>v1.2.0<span class="w"> </span>--<span class="w">   </span><span class="c1"># HEAD tem o defeito; v1.2.0 não tinha</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>git<span class="w"> </span>bisect<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_regressao.py
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>git<span class="w"> </span>bisect<span class="w"> </span>reset<span class="w">                  </span><span class="c1"># volta para onde você estava</span>
 </code></pre></div>
 <p>O teste precisa continuar disponível nos <em>commits</em> antigos. Um arquivo novo, ainda não adicionado ao Git, permanece no lugar durante a busca. <em>Commits</em> pequenos fazem o resultado apontar para poucas linhas.</p>
 <p>Um assistente de IA pode ajudar a interpretar um <em>traceback</em>. Antes de colá-lo, retire segredos e dados pessoais, e confirme a explicação reproduzindo o erro.</p>
@@ -2391,39 +2399,39 @@
 <p>Em Python, a complexidade pode ser limitada pelo próprio <code>ruff</code> (regra <a href="https://docs.astral.sh/ruff/rules/complex-structure/"><code>C901</code></a>) e listada pelo <a href="https://radon.readthedocs.io/"><code>radon</code></a>.</p>
 <h3 id="cobertura-total-e-testes-fracos">Cobertura total e testes fracos<a class="headerlink" href="#cobertura-total-e-testes-fracos" title="Permanent link">&para;</a></h3>
 <p>Em <code>prazo.py</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">situacao</span><span class="p">(</span><span class="n">dias_restantes</span><span class="p">):</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="k">if</span> <span class="n">dias_restantes</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>        <span class="k">return</span> <span class="s2">"atrasada"</span>
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="k">if</span> <span class="n">dias_restantes</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>        <span class="k">return</span> <span class="s2">"urgente"</span>
-<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="k">return</span> <span class="s2">"normal"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">situacao</span><span class="p">(</span><span class="n">dias_restantes</span><span class="p">):</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="k">if</span> <span class="n">dias_restantes</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>        <span class="k">return</span> <span class="s2">"atrasada"</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="k">if</span> <span class="n">dias_restantes</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>        <span class="k">return</span> <span class="s2">"urgente"</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="k">return</span> <span class="s2">"normal"</span>
 </code></pre></div>
 <p>E em <code>tests/test_prazo.py</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">prazo</span><span class="w"> </span><span class="kn">import</span> <span class="n">situacao</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_situacoes</span><span class="p">():</span>
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"atrasada"</span>
-<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"urgente"</span>
-<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"normal"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">prazo</span><span class="w"> </span><span class="kn">import</span> <span class="n">situacao</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_situacoes</span><span class="p">():</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"atrasada"</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"urgente"</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"normal"</span>
 </code></pre></div>
 <p>O teste passa e cobre 100% das linhas e dos desvios. O teste de mutação faz pequenas alterações no código, os <strong>mutantes</strong>, e roda os testes contra cada uma. Se os testes falham, o mutante foi morto; se passam, sobreviveu. Com o <a href="https://github.com/boxed/mutmut"><code>mutmut</code></a> 3.8.1, quatro dos dez mutantes deste exemplo sobrevivem, entre eles:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="gd">-    if dias_restantes &lt;= 2:</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="gi">+    if dias_restantes &lt; 2:</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="gd">-    if dias_restantes &lt;= 2:</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="gi">+    if dias_restantes &lt; 2:</span>
 </code></pre></div>
 <p>Os quatro mexem nos limites das faixas, que o teste não visita. Acrescentando os casos de fronteira (<a href="../06_testes_validacao/">Capítulo 6</a>), os dez são mortos:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_limites</span><span class="p">():</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"atrasada"</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"urgente"</span>
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"urgente"</span>
-<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"normal"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_limites</span><span class="p">():</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"atrasada"</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"urgente"</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"urgente"</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    <span class="k">assert</span> <span class="n">situacao</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"normal"</span>
 </code></pre></div>
 <p>Para repetir o experimento, indique o arquivo no <code>pyproject.toml</code> e rode <code>mutmut run</code> e <code>mutmut results</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">[tool.pytest.ini_options]</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">pythonpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"."</span><span class="p">]</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="k">[tool.mutmut]</span>
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">source_paths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"prazo.py"</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">[tool.pytest.ini_options]</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">pythonpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"."</span><span class="p">]</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="k">[tool.mutmut]</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="n">source_paths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"prazo.py"</span><span class="p">]</span>
 </code></pre></div>
 <p>O <code>mutmut</code> depende de um recurso do Unix (<code>fork</code>): no Windows, é preciso usar o <a href="https://learn.microsoft.com/windows/wsl/">WSL</a>.</p>
 <h3 id="metricas-e-codigo-gerado-por-ia">Métricas e código gerado por IA<a class="headerlink" href="#metricas-e-codigo-gerado-por-ia" title="Permanent link">&para;</a></h3>
